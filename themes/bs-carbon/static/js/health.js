@@ -439,18 +439,26 @@
   function renderHeart(data, today) {
     var el = $("heart");
     var weeks = (data.heart || []).filter(function (h) { return h && h.week; }).sort(function (a, b) { return a.week < b.week ? -1 : 1; });
+    // Same order as the reference: resting, walking, cardio fitness; then the extra series we have.
     var METRICS = [
       { key: "resting", title: "Resting heart rate", unit: "bpm", lowerIsBetter: true },
-      { key: "average", title: "Average heart rate", unit: "bpm", lowerIsBetter: true },
-      { key: "vo2Max", title: "Cardio fitness (VO₂ max)", unit: "mL/kg/min", lowerIsBetter: false }
+      { key: "walking", title: "Walking heart rate average", unit: "bpm", lowerIsBetter: true },
+      { key: "vo2Max", title: "Cardio fitness (VO₂ max)", unit: "mL/kg/min", lowerIsBetter: false },
+      { key: "sleeping", title: "Sleeping heart rate", unit: "bpm", lowerIsBetter: true },
+      { key: "average", title: "Average heart rate", unit: "bpm", lowerIsBetter: true }
     ].filter(function (m) { return weeks.some(function (w) { return isNum(w[m.key]); }); });
 
     if (!METRICS.length) { el.innerHTML = empty("No heart data yet."); return; }
 
     var weekEnd = addDays(weeks[weeks.length - 1].week, 6);
     $("heart-meta").textContent = fmtShort(weeks[0].week) + " – " + fmtDate(weekEnd > today ? today : weekEnd) + " · Weekly averages";
-    var col = METRICS.length === 1 ? "col-12" : METRICS.length === 2 ? "col-12 col-lg-6" : "col-12 col-lg-4";
+    var n = METRICS.length;
+    var col = n === 1 ? "col-12" : n === 2 ? "col-12 col-lg-6" : n === 4 ? "col-12 col-md-6 col-xl-3" : "col-12 col-md-6 col-lg-4";
     var keys = weeks.map(function (w) { return w.week; });
+    // Few weeks: label individual weeks. A longer history: label the first week of each month.
+    var weekLabel = keys.length > 10
+      ? function (i) { return i === 0 || keys[i].slice(0, 7) !== keys[i - 1].slice(0, 7) ? dfMonth.format(toUTC(keys[i])) : null; }
+      : null;
 
     el.innerHTML = '<div class="row g-3 g-lg-4">' + METRICS.map(function (m) {
       var vals = weeks.map(function (w) { return isNum(w[m.key]) ? w[m.key] : null; });
@@ -470,14 +478,15 @@
         var every = Math.max(1, Math.ceil(keys.length / Math.max(2, Math.floor(w / 70))));
         return xyChart(w, {
           n: keys.length, yTicks: ticks, yFmt: function (v) { return nf1.format(v); }, label: m.title + " by week",
-          xLabel: spacedLabels(keys, every, fmtShort), lines: [{ values: vals, cls: "heart" }], refs: [{ y: avg }],
+          xLabel: weekLabel || spacedLabels(keys, every, fmtShort), minLabelGap: weekLabel ? 34 : 44,
+          lines: [{ values: vals, cls: "heart" }], refs: [{ y: avg }],
           tips: vals.map(function (v, i) { return isNum(v) ? "Week of " + fmtDate(keys[i]) + "\n" + nf1.format(v) + " " + m.unit : null; })
         });
       });
       return '<div class="' + col + '">' + card({
         title: m.title,
         body: '<div class="hx-stats hx-stats--split">' +
-          stat("Latest week", nf1.format(latest), { size: "lg", color: "heart", unit: m.unit, extra: trend, note: "Week of " + fmtDate(keys[li]) }) +
+          stat("Latest measurement", nf1.format(latest), { size: "lg", color: "heart", unit: m.unit, extra: trend, note: "Week of " + fmtDate(keys[li]) }) +
           stat("Period average", nf1.format(avg), { unit: m.unit }) + "</div>" + chartBox("heart-" + m.key)
       }) + "</div>";
     }).join("") + "</div>";
