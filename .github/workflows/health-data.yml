@@ -1,0 +1,58 @@
+# Once a day, copies the public health data into the branch "health-data". The health page reads it
+# from there, so visitors never call the source, and the site does not have to be rebuilt.
+name: health-data
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # UTC
+  workflow_dispatch:
+  # Also when this file changes, which shows whether the change works.
+  push:
+    paths: [.github/workflows/health-data.yml]
+
+permissions:
+  contents: write
+
+concurrency: health-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Download
+        env:
+          HEALTH_URL: ${{ secrets.HEALTH_URL }}
+        run: |
+          mkdir out
+          status=$(curl -sS --retry 5 --retry-delay 35 --max-time 60 -o answer.json -w '%{http_code}' "$HEALTH_URL")
+          case "$status" in
+            200)
+              # An answer that is not what the page expects must not replace the last good one.
+              jq -e 'type == "object" and has("timezone") and has("steps")' answer.json > /dev/null
+              mv answer.json out/health.json
+              ;;
+            404)
+              # Everything is switched off in the app. Then nothing may stay here either.
+              echo '{"timezone":null,"updatedAt":null,"steps":null,"sleep":null,"lastNight":null,"heart":null,"workouts":null}' > out/health.json
+              ;;
+            *)
+              echo "::error::The data could not be loaded (status $status). The last file stays."
+              exit 1
+              ;;
+          esac
+      - name: Publish
+        working-directory: out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          # A new branch with one commit each time, so that no archive of old data builds up.
+          git init -q -b health-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add health.json
+          git commit -q -m 'chore: update health data [skip netlify]'
+          git push -q --force "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" health-data
