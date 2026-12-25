@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $endpoint := .Params.healthEndpoint | default .Site.Params.healthEndpoint -}}
+<link href="{{ "css/health.css" | relURL }}" rel="stylesheet">
+<main id="health-app" class="hx" data-endpoint="{{ $endpoint }}">
+  {{- /* ===== Header ===== */ -}}
+  <section class="cds-hero" style="padding-block: clamp(2.5rem, 7vw, 5rem)">
+    <div class="container-xl">
+      <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ i18n "healthPageEyebrowTR" | default "Quantified self" }}</p>
+      <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ i18n "healthPageTitleTR" | default "Health" }}</h1>
+      <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ i18n "healthPageLeadTR" | default "Sleep, heart rate, training and daily steps, pulled live from my health data." }}</p>
+      <p class="cds-mono small text-body-secondary mb-0 mt-3 cds-reveal cds-reveal-4" data-hx="sync">&nbsp;</p>
+    </div>
+  </section>
+
+  {{- /* ===== Sleep ===== */ -}}
+  <section class="container-xl hx-section" aria-labelledby="hx-sleep-title">
+    <div class="hx-section-head">
+      <h2 id="hx-sleep-title" class="h1 fw-light mb-0">{{ i18n "healthSleepTR" | default "Sleep" }}</h2>
+      <p class="hx-meta" data-hx="sleep-meta"></p>
+    </div>
+    <div data-hx="sleep">
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading sleep data…</p><div class="hx-skeleton"></div></div></div>
+    </div>
+  </section>
+
+  {{- /* ===== Heart ===== */ -}}
+  <section class="container-xl hx-section" aria-labelledby="hx-heart-title">
+    <div class="hx-section-head">
+      <h2 id="hx-heart-title" class="h1 fw-light mb-0">{{ i18n "healthHeartTR" | default "Heart" }}</h2>
+      <p class="hx-meta" data-hx="heart-meta"></p>
+    </div>
+    <div data-hx="heart">
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading heart data…</p><div class="hx-skeleton"></div></div></div>
+    </div>
+  </section>
+
+  {{- /* ===== Training ===== */ -}}
+  <section class="container-xl hx-section" aria-labelledby="hx-training-title">
+    <div class="hx-section-head">
+      <h2 id="hx-training-title" class="h1 fw-light mb-0">{{ i18n "healthTrainingTR" | default "Training" }}</h2>
+      <p class="hx-meta" data-hx="training-meta"></p>
+    </div>
+    <div data-hx="training">
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading training data…</p><div class="hx-skeleton"></div></div></div>
+    </div>
+  </section>
+
+  {{- /* ===== Steps ===== */ -}}
+  <section class="container-xl hx-section" aria-labelledby="hx-steps-title">
+    <div class="hx-section-head">
+      <h2 id="hx-steps-title" class="h1 fw-light mb-0">{{ i18n "healthStepsTR" | default "Steps" }}</h2>
+      <p class="hx-meta" data-hx="steps-meta"></p>
+    </div>
+    <div data-hx="steps">
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading steps data…</p><div class="hx-skeleton"></div></div></div>
+    </div>
+  </section>
+
+  <section class="container-xl pb-5">
+    <p class="hx-meta text-lg-end mb-0" data-hx="footnote"></p>
+  </section>
+</main>
+<script defer src="{{ "js/health.js" | relURL }}"></script>
+{{ end }}
