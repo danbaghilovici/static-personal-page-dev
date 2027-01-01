@@ -315,8 +315,18 @@ infoPageStackSectionNetlifyTextTR:
 # LISTS, POSTS & SHARED LABELS
 aboutSkillsEyebrowTR:
   other: 'Capabilities'
-backToBlogTR:
-  other: 'All writing'
+homeTR:
+  other: "Home"
+breadcrumbTR:
+  other: "Breadcrumb"
+codeCopyTR:
+  other: "Copy code"
+codeCopiedTR:
+  other: "Copied"
+relatedPostsTR:
+  other: "Related posts"
+backToTopTR:
+  other: "Back to top"
 onThisPageTR:
   other: 'On this page'
 referencesTR:
@@ -353,6 +363,12 @@ postDateFormatTR:
   other: '2 January 2006'
 minReadTR:
   other: 'min read'
+paginationPageTR:
+  other: "Page"
+paginationPostsTR:
+  other: "{{ .From }}–{{ .To }} of {{ .Total }} posts"
+paginationProjectsTR:
+  other: "{{ .From }}–{{ .To }} of {{ .Total }} projects"
 paginationLabelTR:
   other: 'Page navigation'
 paginationPreviousTR:

@@ -11,6 +11,17 @@ tags:
 - React
 - JavaScript
 - Tutorial
+references:
+- title: "Server Components"
+  url: https://react.dev/reference/rsc/server-components
+- title: "'use client' directive"
+  url: https://react.dev/reference/rsc/use-client
+- title: "Server and Client Components in Next.js"
+  url: https://nextjs.org/docs/app/getting-started/server-and-client-components
+- title: "fetch and revalidation in Next.js"
+  url: https://nextjs.org/docs/app/api-reference/functions/fetch
+- title: "Migrating from Pages to the App Router"
+  url: https://nextjs.org/docs/app/guides/migrating/app-router-migration
 draft: true
 ---
 

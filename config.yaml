@@ -255,7 +255,19 @@ params:
       info:
     - language: resumeResumeRawLangEsTR
       info:
+# Which posts are related: shared tags count most.
+related:
+  includeNewer: true
+  threshold: 10
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+    - name: keywords
+      weight: 80
 markup:
+  highlight:
+    noClasses: false # colours are in static/css/site.css
   tableOfContents:
     endLevel: 2
     ordered: false

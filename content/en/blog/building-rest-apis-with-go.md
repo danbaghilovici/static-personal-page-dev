@@ -11,6 +11,17 @@ tags:
 - Go
 - Tutorial
 - REST API
+references:
+- title: "chi, router for Go HTTP services"
+  url: https://github.com/go-chi/chi
+- title: "net/http package"
+  url: https://pkg.go.dev/net/http
+- title: "httptest package"
+  url: https://pkg.go.dev/net/http/httptest
+- title: "validator package"
+  url: https://pkg.go.dev/github.com/go-playground/validator/v10
+- title: "Error handling and Go"
+  url: https://go.dev/blog/error-handling-and-go
 draft: true
 ---
 

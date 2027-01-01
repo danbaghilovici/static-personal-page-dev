@@ -11,6 +11,17 @@ tags:
 - Serverless
 - Backend
 - Best Practices
+references:
+- title: "Best practices for working with AWS Lambda functions"
+  url: https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+- title: "Configuring provisioned concurrency"
+  url: https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html
+- title: "Configure Lambda function memory"
+  url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html
+- title: "AWS Lambda Power Tuning"
+  url: https://github.com/alexcasalboni/aws-lambda-power-tuning
+- title: "Idempotency, Powertools for AWS Lambda"
+  url: https://docs.aws.amazon.com/powertools/typescript/latest/features/idempotency/
 draft: true
 ---
 

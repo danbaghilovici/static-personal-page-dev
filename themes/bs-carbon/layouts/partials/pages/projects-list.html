@@ -30,7 +30,7 @@
     <div class="col-12 col-md-6 col-lg-4">{{ partial "components/project-card.html" . }}</div>
     {{ end }}
   </div>
-  {{- partial "components/pagination" (dict "ctx" . "paginator" $paginator) -}}
+  {{- partial "components/pagination" (dict "paginator" $paginator "rangeLabel" "paginationProjectsTR") -}}
   {{ else }}
   {{- $githubURL := "" -}}
   {{- range where .ctx.Site.Params.ownerSocialLinks "id" "git" }}{{ $githubURL = .link }}{{ end -}}

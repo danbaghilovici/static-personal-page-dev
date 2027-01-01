@@ -10,6 +10,15 @@ tags:
 - TypeScript
 - Frontend
 - Tutorial
+references:
+- title: "Generics"
+  url: https://www.typescriptlang.org/docs/handbook/2/generics.html
+- title: "Conditional types"
+  url: https://www.typescriptlang.org/docs/handbook/2/conditional-types.html
+- title: "Mapped types"
+  url: https://www.typescriptlang.org/docs/handbook/2/mapped-types.html
+- title: "Utility types"
+  url: https://www.typescriptlang.org/docs/handbook/utility-types.html
 draft: true
 ---
 

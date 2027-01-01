@@ -10,6 +10,17 @@ tags:
 - Kubernetes
 - Cloud
 - Tutorial
+references:
+- title: "Deployments"
+  url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+- title: "Service"
+  url: https://kubernetes.io/docs/concepts/services-networking/service/
+- title: "Configure liveness, readiness and startup probes"
+  url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+- title: "Horizontal Pod Autoscaling"
+  url: https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/
+- title: "Specifying a disruption budget"
+  url: https://kubernetes.io/docs/tasks/run-application/configure-pdb/
 draft: true
 ---
 

@@ -24,13 +24,13 @@
 ) }}
 <section class="container-xl cds-section">
   {{ if gt (len $blogPosts) 0 }}
-  {{ $paginator := .ctx.Paginate $blogPosts 20 }}
+  {{ $paginator := .ctx.Paginate $blogPosts 9 }}
   <div class="row g-0">
     {{ range $paginator.Pages }}
     <div class="col-12 col-md-6 col-lg-4">{{ partial "components/post-card.html" . }}</div>
     {{ end }}
   </div>
-  {{- partial "components/pagination" (dict "ctx" . "paginator" $paginator) -}}
+  {{- partial "components/pagination" (dict "paginator" $paginator "rangeLabel" "paginationPostsTR") -}}
   {{ else }}
   {{- partial "components/empty-state.html" (dict
     "title" (i18n "blogSectionNoDataHeaderTr")

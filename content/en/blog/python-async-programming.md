@@ -11,6 +11,15 @@ tags:
 - Backend
 - Tutorial
 - Performance
+references:
+- title: "Coroutines and tasks"
+  url: https://docs.python.org/3/library/asyncio-task.html
+- title: "Synchronization primitives"
+  url: https://docs.python.org/3/library/asyncio-sync.html
+- title: "Queues"
+  url: https://docs.python.org/3/library/asyncio-queue.html
+- title: "aiohttp client quickstart"
+  url: https://docs.aiohttp.org/en/stable/client_quickstart.html
 draft: true
 ---
 
