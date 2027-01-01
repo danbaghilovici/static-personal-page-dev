@@ -1,9 +1,10 @@
 {{- $page := . -}}
 <nav class="navbar navbar-expand-md sticky-top" data-bs-theme="dark">
   <div class="container-xl">
-    <a class="navbar-brand" href="{{ "/" | relLangURL }}">{{ .Site.Params.ownerFirstName | upper }}<b>.</b>{{ .Site.Params.ownerLastName | upper }}</a>
+    <a class="navbar-brand me-0 me-md-3" href="{{ "/" | relLangURL }}">{{ .Site.Params.ownerFirstName | upper }}<b>.</b>{{ .Site.Params.ownerLastName | upper }}</a>
 
     <div class="d-flex align-items-center order-md-3">
+      {{ partial "components/language-switcher.html" . }}
       {{ partial "components/theme-switcher.html" . }}
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav"
               aria-controls="primaryNav" aria-expanded="false" aria-label="{{ i18n "navbarToggleNavigationTR" }}">
@@ -14,20 +15,20 @@
     <div class="collapse navbar-collapse order-md-2" id="primaryNav">
       <ul class="navbar-nav ms-md-4">
         {{ range .Site.Menus.main }}
-        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "main" . }} active{{ end }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }} href="{{ .URL | relLangURL }}">{{ title (i18n .Name) }}</a></li>
+        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "main" . }} active{{ end }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }} href="{{ .URL | relLangURL }}">{{ partial "func/title.html" (i18n .Name) }}</a></li>
         {{ end }}
         {{ range .Site.Menus.contact }}
-        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "contact" . }} active{{ end }}" href="{{ .URL | relLangURL }}">{{ title (i18n .Name) }}</a></li>
+        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "contact" . }} active{{ end }}" href="{{ .URL | relLangURL }}">{{ partial "func/title.html" (i18n .Name) }}</a></li>
         {{ end }}
         {{ range .Site.Menus.more }}
-        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "more" . }} active{{ end }}" href="{{ .URL | relLangURL }}">{{ title (i18n .Name) }}</a></li>
+        <li class="nav-item"><a class="nav-link{{ if $page.IsMenuCurrent "more" . }} active{{ end }}" href="{{ .URL | relLangURL }}">{{ partial "func/title.html" (i18n .Name) }}</a></li>
         {{ end }}
-        {{ if not hugo.IsProduction }}
+        {{ if and (not hugo.IsProduction) .Site.Menus.debug }}
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Debug</a>
           <ul class="dropdown-menu cds-theme-menu">
             {{ range .Site.Menus.debug }}
-            <li><a class="dropdown-item" href="{{ .URL | relLangURL }}">{{ title (i18n .Name) }}</a></li>
+            <li><a class="dropdown-item" href="{{ .URL | relLangURL }}">{{ partial "func/title.html" (i18n .Name) }}</a></li>
             {{ end }}
           </ul>
         </li>

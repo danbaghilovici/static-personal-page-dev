@@ -2,39 +2,42 @@
 {{ $blogPosts := (where $allBlogs ".IsPage" true).ByDate.Reverse }}
 {{ if .onHome }}
 {{ if gt (len $blogPosts) 0 }}
+<section class="container-xl cds-section pt-0">
 <div class="mb-5">
-  <p class="cds-eyebrow">{{ i18n "homeBlogMiniHeader" | default "Writing" | title }}</p>
-  <h2 class="h1 fw-light mb-0">{{ i18n "homeBlogHeaderTextTranslation" | default "Latest posts" | title }}</h2>
+  <p class="cds-eyebrow">{{ i18n "homeBlogMiniHeader" | default "Writing" | partial "func/title.html" }}</p>
+  <h2 class="h1 fw-light mb-0">{{ i18n "homeBlogHeaderTextTranslation" | partial "func/title.html" }}</h2>
 </div>
 <div class="row g-0">
   {{ range first 5 $blogPosts }}
   <div class="col-12 col-md-6 col-lg-4">{{ partial "components/post-card.html" . }}</div>
   {{ end }}
   {{ with .ctx.Site.GetPage "/blog" }}
-  <div class="col-12 col-md-6 col-lg-4">{{ partial "components/view-all-card.html" (dict "url" .RelPermalink "label" (i18n "viewAllTR" | default "View all posts")) }}</div>
+  <div class="col-12 col-md-6 col-lg-4">{{ partial "components/view-all-card.html" (dict "url" .RelPermalink "label" (i18n "viewAllTR")) }}</div>
   {{ end }}
 </div>
+</section>
 {{ end }}
 {{ else }}
-{{ if gt (len $blogPosts) 0 }}
-{{ $paginator := .ctx.Paginate $blogPosts 20 }}
-<section class="container-xl cds-section min-vh-no-navbar">
-  <div class="mb-5">
-    <p class="cds-eyebrow">{{ i18n "homeBlogMiniHeader" | default "Writing" | title }}</p>
-    <h2 class="display-3 fw-light mb-0">{{ i18n "blogListHeaderTextTR" | default "Notes & long-form" | title }}</h2>
-  </div>
+{{ partial "sections/page-header.html" (dict
+  "eyebrow" (i18n "homeBlogMiniHeader" | default "Writing" | partial "func/title.html")
+  "title" (i18n "blogListHeaderTextTR" | partial "func/title.html")
+) }}
+<section class="container-xl cds-section">
+  {{ if gt (len $blogPosts) 0 }}
+  {{ $paginator := .ctx.Paginate $blogPosts 20 }}
   <div class="row g-0">
     {{ range $paginator.Pages }}
     <div class="col-12 col-md-6 col-lg-4">{{ partial "components/post-card.html" . }}</div>
     {{ end }}
   </div>
   {{- partial "components/pagination" (dict "ctx" . "paginator" $paginator) -}}
+  {{ else }}
+  {{- partial "components/empty-state.html" (dict
+    "title" (i18n "blogSectionNoDataHeaderTr")
+    "body" (i18n "blogSectionNoDataContentTr")
+    "url" ("/" | relLangURL)
+    "label" (i18n "blogSectionNoDataCTATr")
+  ) -}}
+  {{ end }}
 </section>
-{{ else }}
-{{- partial "components/newsletter"
-(dict "ctx" .
-"header" "There is no data available for the selected category."
-"description" "There are no available blog posts imported."
-) -}}
-{{ end }}
 {{ end }}

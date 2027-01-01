@@ -1,0 +1,20 @@
+{{- /* Language switcher. Links to this page in each language; if it is not
+       translated, to its section, and failing that to that language's home.
+       Context (.) = the current page. Renders inside the navbar. */ -}}
+{{- $page := . -}}
+<div class="dropdown">
+  <button class="cds-icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ i18n "languageSwitcherLabelTR" }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end cds-theme-menu">
+    {{- range .Sites }}
+    {{- $lang := .Language.Lang }}
+    {{- $url := .Home.RelPermalink }}
+    {{- if ne $page.Kind "404" }}
+      {{- with $page.CurrentSection }}{{ range .AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+      {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+    {{- end }}
+    <li><a class="dropdown-item{{ if eq $lang $page.Language.Lang }} active{{ end }}" href="{{ $url }}" lang="{{ $lang }}" hreflang="{{ $lang }}"{{ if eq $lang $page.Language.Lang }} aria-current="true"{{ end }}>{{ .Language.LanguageName }}</a></li>
+    {{- end }}
+  </ul>
+</div>

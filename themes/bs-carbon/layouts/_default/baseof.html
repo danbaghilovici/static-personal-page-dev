@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ .Language }}" data-bs-theme="light">
     {{- partial "head.html" . -}}
-    <body>
+    {{- /* Column layout: main grows to fill what the header and footer leave. */ -}}
+    <body class="d-flex flex-column min-vh-100">
         {{- partial "components/cookies-banner.html" . -}}
         {{- partial "header.html" . -}}
-        <div id="main-wrapper" class="min-vh-no-navbar" >
+        <div id="main-wrapper" class="flex-grow-1">
             {{- block "main" . }} {{- end }}
             {{- partial "alert.html" . -}}
         </div>

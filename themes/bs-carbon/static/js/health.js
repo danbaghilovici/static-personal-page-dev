@@ -21,6 +21,19 @@
   function mean(a) { return a.length ? sum(a) / a.length : null; }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // Texts come from i18n/*.yaml through the page template. {name} parts are filled from vars.
+  var TEXTS = JSON.parse(document.getElementById("health-i18n").textContent);
+  function tr(key, vars) {
+    return (TEXTS[key] || "").replace(/\{(\w+)\}/g, function (m, k) { return vars && k in vars ? vars[k] : m; });
+  }
+  // Plural text: picks keyOne / keyFew / keyOther for n, and shows n formatted.
+  var plurals = new Intl.PluralRules(LOCALE);
+  function trn(key, n) {
+    var form = key + cap(plurals.select(n));
+    return tr(TEXTS[form] ? form : key + "Other", { n: nf.format(n) });
+  }
 
   // Date keys are "YYYY-MM-DD" and are handled as UTC midnights.
   function toUTC(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
@@ -45,6 +58,7 @@
   var dfShort = df({ day: "numeric", month: "short" });
   var dfMonth = df({ month: "short" });
   var dfWeekday = df({ weekday: "long" });
+  var dfWeekdayShort = df({ weekday: "short" });
   function fmtDate(s) { return dfFull.format(toUTC(s)); }
   function fmtShort(s) { return dfShort.format(toUTC(s)); }
   function fmtTime(iso) {
@@ -60,7 +74,7 @@
     return Math.floor(m / 60) + "h " + String(m % 60).padStart(2, "0") + "m";
   }
   function fmtMinutes(min) {
-    return min >= 60 ? nf1.format(min / 60) + " hr" : Math.round(min) + " min";
+    return min >= 60 ? tr("hoursShort", { n: nf1.format(min / 60) }) : Math.round(min) + " min";
   }
   function fmtK(v) { return v >= 1000 ? nf1.format(v / 1000) + "k" : String(v); }
   function tzOffset() {
@@ -96,8 +110,8 @@
   }
 
   function typeLabel(t) {
-    var s = String(t || "workout").replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
-    return s.charAt(0).toUpperCase() + s.slice(1);
+    var s = cap(String(t || "workout").replace(/[_-]+/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase());
+    return tr("type" + s) || s; // types without a translation keep their original name
   }
 
   var ICONS = {
@@ -273,8 +287,8 @@
     var step = clamp(Math.floor((w - labelW) / cols), 11, 18), cell = step - 3;
     var W = labelW + cols * step, H = top + 7 * step;
     var s = '<div class="hx-scroll"><svg class="' + o.cls + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(o.label) + '">';
-    [["Mon", 0], ["Wed", 2], ["Fri", 4]].forEach(function (r) {
-      s += '<text class="hx-axis" x="0" y="' + (top + r[1] * step + cell / 2) + '" dy="0.32em">' + r[0] + "</text>";
+    [0, 2, 4].forEach(function (r) { // Monday, Wednesday, Friday
+      s += '<text class="hx-axis" x="0" y="' + (top + r * step + cell / 2) + '" dy="0.32em">' + esc(dfWeekdayShort.format(toUTC(addDays(first, r)))) + "</text>";
     });
     var lastMonth = null, lastLabelCol = -9;
     for (var c = 0; c < cols; c++) {
@@ -317,7 +331,7 @@
     var el = $("sleep");
     var sleep = (data.sleep || []).filter(function (s) { return s && s.date; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var ln = data.lastNight;
-    if (!sleep.length && !(ln && ln.stages && ln.stages.length)) { el.innerHTML = empty("No sleep data yet."); return; }
+    if (!sleep.length && !(ln && ln.stages && ln.stages.length)) { el.innerHTML = empty(tr("noSleepData")); return; }
 
     var byDate = {};
     sleep.forEach(function (s) { byDate[s.date] = s; });
@@ -338,28 +352,28 @@
     var wake = lnEntry && lnEntry.wake ? lnEntry.wake : (stages.length ? fmtTime(stages[stages.length - 1].end) : "—");
 
     var lastNightCard = card({
-      title: "Last night", sub: fmtDate(lnDate),
-      body: '<div class="mt-3">' + stat("", asleep ? fmtDur(asleep) : "—", { size: "hero", color: "sleep", note: "Time asleep" }) + "</div>" +
-        '<div class="hx-divider"></div><div class="hx-stats mt-0">' + stat("Bedtime", esc(bed)) + stat("Wake-up", esc(wake)) + "</div>"
+      title: tr("lastNight"), sub: fmtDate(lnDate),
+      body: '<div class="mt-3">' + stat("", asleep ? fmtDur(asleep) : "—", { size: "hero", color: "sleep", note: tr("timeAsleep") }) + "</div>" +
+        '<div class="hx-divider"></div><div class="hx-stats mt-0">' + stat(tr("bedtime"), esc(bed)) + stat(tr("wakeUp"), esc(wake)) + "</div>"
     });
 
-    var STAGES = [["awake", "Awake"], ["rem", "REM"], ["light", "Light"], ["deep", "Deep"]];
+    var STAGES = [["awake", tr("stageAwake")], ["rem", tr("stageRem")], ["light", tr("stageLight")], ["deep", tr("stageDeep")]];
     var known = STAGES.map(function (s) { return s[0]; });
     Object.keys(stageMin).forEach(function (k) { if (known.indexOf(k) < 0) { STAGES.push([k, esc(typeLabel(k))]); known.push(k); } });
 
     var stagesCard = stages.length ? card({
-      title: "Sleep stages", sub: fmtDate(lnDate),
+      title: tr("sleepStages"), sub: fmtDate(lnDate),
       body: chartBox("stages") + '<div class="hx-legend">' + STAGES.filter(function (s) { return stageMin[s[0]]; }).map(function (s) {
         return '<span class="hx-legend-item"><svg width="10" height="10"><rect class="hx-s-' + s[0] + '" width="10" height="10"/></svg>' + s[1] + " <b>" + fmtDur(stageMin[s[0]]) + "</b></span>";
       }).join("") + "</div>"
-    }) : card({ title: "Sleep stages", body: '<p class="hx-muted mt-3 mb-0">No stage data for last night.</p>' });
+    }) : card({ title: tr("sleepStages"), body: '<p class="hx-muted mt-3 mb-0">' + tr("noStageData") + "</p>" });
 
     mount("stages", function (w) {
       var t0 = new Date(stages[0].start).getTime(), t1 = new Date(stages[stages.length - 1].end).getTime();
-      var labelW = 46, rowH = 14, gap = 9, top = 4, H = top + STAGES.length * (rowH + gap) + 16;
+      var labelW = Math.max(46, 8 + 6.4 * Math.max.apply(null, STAGES.map(function (st) { return st[1].length; }))), rowH = 14, gap = 9, top = 4, H = top + STAGES.length * (rowH + gap) + 16;
       var pw = Math.max(10, w - labelW), span = Math.max(1, t1 - t0);
       function x(t) { return labelW + (t - t0) / span * pw; }
-      var s = '<svg width="' + w + '" height="' + H + '" role="img" aria-label="Sleep stages timeline">';
+      var s = '<svg width="' + w + '" height="' + H + '" role="img" aria-label="' + esc(tr("sleepStagesTimeline")) + '">';
       STAGES.forEach(function (st, r) {
         var yy = top + r * (rowH + gap);
         s += '<text class="hx-axis" x="0" y="' + (yy + rowH / 2) + '" dy="0.32em">' + st[1] + "</text>";
@@ -390,7 +404,7 @@
     var avgDur = mean(durations.filter(isNum));
     var avgBed = mean(bedVals.filter(isNum)), avgWake = mean(wakeVals.filter(isNum));
     var tips = rows.map(function (r, i) {
-      return r ? fmtDate(keys[i]) + "\nAsleep " + fmtDur(r.asleepMinutes || 0) + "\nBedtime " + (r.bedtime || "—") + " · Wake-up " + (r.wake || "—") : null;
+      return r ? fmtDate(keys[i]) + "\n" + tr("tipAsleep", { duration: fmtDur(r.asleepMinutes || 0) }) + "\n" + tr("tipBedtimeWakeUp", { bedtime: r.bedtime || "—", wake: r.wake || "—" }) : null;
     });
     var xLab = spacedLabels(keys, 6, fmtShort);
 
@@ -398,7 +412,7 @@
       var maxH = Math.max(9, Math.ceil(Math.max.apply(null, durations.filter(isNum).concat([0])) / 3) * 3);
       var ticks = []; for (var t = 0; t <= maxH; t += 3) ticks.push(t);
       return xyChart(w, {
-        n: keys.length, yTicks: ticks, yFmt: function (v) { return v + "h"; }, xLabel: xLab, label: "Sleep duration, last 30 nights",
+        n: keys.length, yTicks: ticks, yFmt: function (v) { return v + "h"; }, xLabel: xLab, label: tr("sleepDurationChart"),
         bars: { values: durations, cls: "sleep" }, refs: [{ y: avgDur }], tips: tips
       });
     });
@@ -409,29 +423,29 @@
       lo = Math.floor(lo / stepH) * stepH; hi = Math.ceil(hi / stepH) * stepH;
       for (var t = lo; t <= hi; t += stepH) ticks.push(t);
       return xyChart(w, {
-        n: keys.length, yTicks: ticks, invert: true, ml: 42, yFmt: fmtClock, xLabel: xLab, label: "Bedtime and wake-up, last 30 nights",
+        n: keys.length, yTicks: ticks, invert: true, ml: 42, yFmt: fmtClock, xLabel: xLab, label: tr("bedtimeAndWakeUpChart"),
         refs: [{ y: avgBed, cls: "sleep" }, { y: avgWake, cls: "wake" }],
         lines: [{ values: bedVals, cls: "sleep" }, { values: wakeVals, cls: "wake", dashed: true }], tips: tips
       });
     });
 
-    $("sleep-meta").textContent = recorded.length ? "Last night " + fmtShort(lnDate) : "";
+    $("sleep-meta").textContent = recorded.length ? tr("lastNightOn", { date: fmtShort(lnDate) }) : "";
     el.innerHTML =
       '<div class="row g-3 g-lg-4">' +
       '<div class="col-12 col-lg-5">' + lastNightCard + "</div>" +
       '<div class="col-12 col-lg-7">' + stagesCard + "</div></div>" +
       (recorded.length ?
-        '<div class="hx-sub-head"><h3>Last 30 nights</h3><p class="hx-meta">' + fmtShort(keys[0]) + " – " + fmtShort(end) + " · " + recorded.length + " of 30 nights recorded</p></div>" +
+        '<div class="hx-sub-head"><h3>' + tr("last30Nights") + '</h3><p class="hx-meta">' + fmtShort(keys[0]) + " – " + fmtShort(end) + " · " + tr("nightsRecorded", { n: recorded.length }) + "</p></div>" +
         '<div class="row g-3 g-lg-4">' +
         '<div class="col-12 col-lg-6">' + card({
-          title: "Sleep duration",
-          body: '<div class="hx-stats">' + stat("Average duration", avgDur ? fmtDur(avgDur * 60) : "—") + "</div>" + chartBox("sleep-duration") +
-            '<div class="hx-legend"><span class="hx-legend-item"><span class="hx-swatch hx-c-sleep"></span>Asleep</span><span class="hx-legend-item"><span class="hx-swatch-line hx-swatch-line--dashed"></span>Average</span></div>'
+          title: tr("sleepDuration"),
+          body: '<div class="hx-stats">' + stat(tr("averageDuration"), avgDur ? fmtDur(avgDur * 60) : "—") + "</div>" + chartBox("sleep-duration") +
+            '<div class="hx-legend"><span class="hx-legend-item"><span class="hx-swatch hx-c-sleep"></span>' + tr("asleep") + '</span><span class="hx-legend-item"><span class="hx-swatch-line hx-swatch-line--dashed"></span>' + tr("average") + '</span></div>'
         }) + "</div>" +
         '<div class="col-12 col-lg-6">' + card({
-          title: "Bedtime and wake-up",
-          body: '<div class="hx-stats">' + stat("Average bedtime", avgBed != null ? fmtClock(avgBed) : "—") + stat("Average wake-up", avgWake != null ? fmtClock(avgWake) : "—") + "</div>" + chartBox("sleep-clock") +
-            '<div class="hx-legend"><span class="hx-legend-item hx-c-sleep"><span class="hx-swatch-line"></span><span class="text-body-secondary">Bedtime</span></span><span class="hx-legend-item hx-c-wake" style="color:var(--hx-wake)"><span class="hx-swatch-line hx-swatch-line--dashed"></span><span class="text-body-secondary">Wake-up</span></span></div>'
+          title: tr("bedtimeAndWakeUp"),
+          body: '<div class="hx-stats">' + stat(tr("averageBedtime"), avgBed != null ? fmtClock(avgBed) : "—") + stat(tr("averageWakeUp"), avgWake != null ? fmtClock(avgWake) : "—") + "</div>" + chartBox("sleep-clock") +
+            '<div class="hx-legend"><span class="hx-legend-item hx-c-sleep"><span class="hx-swatch-line"></span><span class="text-body-secondary">' + tr("bedtime") + '</span></span><span class="hx-legend-item hx-c-wake" style="color:var(--hx-wake)"><span class="hx-swatch-line hx-swatch-line--dashed"></span><span class="text-body-secondary">' + tr("wakeUp") + '</span></span></div>'
         }) + "</div></div>" : "");
     flushCharts(el);
   }
@@ -441,17 +455,17 @@
     var weeks = (data.heart || []).filter(function (h) { return h && h.week; }).sort(function (a, b) { return a.week < b.week ? -1 : 1; });
     // Same order as the reference: resting, walking, cardio fitness; then the extra series we have.
     var METRICS = [
-      { key: "resting", title: "Resting heart rate", unit: "bpm", lowerIsBetter: true },
-      { key: "walking", title: "Walking heart rate average", unit: "bpm", lowerIsBetter: true },
-      { key: "vo2Max", title: "Cardio fitness (VO₂ max)", unit: "mL/kg/min", lowerIsBetter: false },
-      { key: "sleeping", title: "Sleeping heart rate", unit: "bpm", lowerIsBetter: true },
-      { key: "average", title: "Average heart rate", unit: "bpm", lowerIsBetter: true }
+      { key: "resting", title: tr("restingHeartRate"), unit: tr("bpm"), lowerIsBetter: true },
+      { key: "walking", title: tr("walkingHeartRate"), unit: tr("bpm"), lowerIsBetter: true },
+      { key: "vo2Max", title: tr("cardioFitness"), unit: "mL/kg/min", lowerIsBetter: false },
+      { key: "sleeping", title: tr("sleepingHeartRate"), unit: tr("bpm"), lowerIsBetter: true },
+      { key: "average", title: tr("averageHeartRate"), unit: tr("bpm"), lowerIsBetter: true }
     ].filter(function (m) { return weeks.some(function (w) { return isNum(w[m.key]); }); });
 
-    if (!METRICS.length) { el.innerHTML = empty("No heart data yet."); return; }
+    if (!METRICS.length) { el.innerHTML = empty(tr("noHeartData")); return; }
 
     var weekEnd = addDays(weeks[weeks.length - 1].week, 6);
-    $("heart-meta").textContent = fmtShort(weeks[0].week) + " – " + fmtDate(weekEnd > today ? today : weekEnd) + " · Weekly averages";
+    $("heart-meta").textContent = fmtShort(weeks[0].week) + " – " + fmtDate(weekEnd > today ? today : weekEnd) + " · " + tr("weeklyAverages");
     var n = METRICS.length;
     var col = n === 1 ? "col-12" : n === 2 ? "col-12 col-lg-6" : n === 4 ? "col-12 col-md-6 col-xl-3" : "col-12 col-md-6 col-lg-4";
     var keys = weeks.map(function (w) { return w.week; });
@@ -469,7 +483,7 @@
       if (prev != null) {
         var d = latest - prev, dir = Math.abs(d) < 0.05 ? "flat" : d > 0 ? "up" : "down";
         var good = dir === "flat" ? "flat" : (dir === "down") === m.lowerIsBetter ? "down" : "up";
-        trend = '<span class="hx-trend hx-trend--' + good + '" title="Change vs previous week">' + (dir === "up" ? "▲" : dir === "down" ? "▼" : "■") + " " + (d > 0 ? "+" : "") + nf1.format(d) + "</span>";
+        trend = '<span class="hx-trend hx-trend--' + good + '" title="' + esc(tr("changeVsPreviousWeek")) + '">' + (dir === "up" ? "▲" : dir === "down" ? "▼" : "■") + " " + (d > 0 ? "+" : "") + nf1.format(d) + "</span>";
       }
       var avg = mean(vals.filter(isNum));
       mount("heart-" + m.key, function (w) {
@@ -477,17 +491,17 @@
         var ticks = niceTicks(Math.min.apply(null, nums) - 1, Math.max.apply(null, nums) + 1, 4);
         var every = Math.max(1, Math.ceil(keys.length / Math.max(2, Math.floor(w / 70))));
         return xyChart(w, {
-          n: keys.length, yTicks: ticks, yFmt: function (v) { return nf1.format(v); }, label: m.title + " by week",
+          n: keys.length, yTicks: ticks, yFmt: function (v) { return nf1.format(v); }, label: tr("metricByWeek", { metric: m.title }),
           xLabel: weekLabel || spacedLabels(keys, every, fmtShort), minLabelGap: weekLabel ? 34 : 44,
           lines: [{ values: vals, cls: "heart" }], refs: [{ y: avg }],
-          tips: vals.map(function (v, i) { return isNum(v) ? "Week of " + fmtDate(keys[i]) + "\n" + nf1.format(v) + " " + m.unit : null; })
+          tips: vals.map(function (v, i) { return isNum(v) ? tr("weekOf", { date: fmtDate(keys[i]) }) + "\n" + nf1.format(v) + " " + m.unit : null; })
         });
       });
       return '<div class="' + col + '">' + card({
         title: m.title,
         body: '<div class="hx-stats hx-stats--split">' +
-          stat("Latest measurement", nf1.format(latest), { size: "lg", color: "heart", unit: m.unit, extra: trend, note: "Week of " + fmtDate(keys[li]) }) +
-          stat("Period average", nf1.format(avg), { unit: m.unit }) + "</div>" + chartBox("heart-" + m.key)
+          stat(tr("latestMeasurement"), nf1.format(latest), { size: "lg", color: "heart", unit: m.unit, extra: trend, note: tr("weekOf", { date: fmtDate(keys[li]) }) }) +
+          stat(tr("periodAverage"), nf1.format(avg), { unit: m.unit }) + "</div>" + chartBox("heart-" + m.key)
       }) + "</div>";
     }).join("") + "</div>";
     flushCharts(el);
@@ -498,10 +512,10 @@
     var all = (data.workouts || []).filter(function (w) { return w && w.date; });
     var start = addDays(today, -364);
     var yearW = all.filter(function (w) { return w.date >= start && w.date <= today; });
-    if (!all.length) { el.innerHTML = empty("No workouts recorded yet."); return; }
+    if (!all.length) { el.innerHTML = empty(tr("noWorkouts")); return; }
 
     var totalMin = sum(yearW.map(function (w) { return w.minutes || 0; }));
-    $("training-meta").textContent = yearW.length + " workout" + (yearW.length === 1 ? "" : "s") + ", " + nf1.format(totalMin / 60) + " hours in 12 months";
+    $("training-meta").textContent = tr("trainingSummary", { workouts: trn("workouts", yearW.length), hours: trn("hours", +(totalMin / 60).toFixed(1)) });
 
     var byDay = {};
     yearW.forEach(function (w) {
@@ -511,14 +525,14 @@
     });
     mount("train-heat", function (w) {
       return heatmap(w, {
-        start: start, end: today, cls: "hx-heat-train", label: "Workouts per day, last 12 months",
+        start: start, end: today, cls: "hx-heat-train", label: tr("workoutsChart"),
         level: function (d) {
           var v = byDay[d]; if (!v) return "";
           return v.min >= 60 ? "hx-l4" : v.min >= 40 ? "hx-l3" : v.min >= 20 ? "hx-l2" : "hx-l1";
         },
         tip: function (d) {
           var v = byDay[d];
-          return fmtDate(d) + "\n" + (v ? v.types.join(", ") + " · " + Math.round(v.min) + " min" : "Rest day");
+          return fmtDate(d) + "\n" + (v ? v.types.join(", ") + " · " + Math.round(v.min) + " min" : tr("restDay"));
         }
       });
     });
@@ -528,19 +542,19 @@
     var maxMin = Math.max.apply(null, recent.map(function (w) { return w.minutes || 0; }).concat([1]));
     function rel(d) {
       var n = diffDays(d, today);
-      if (n === 0) return "Today";
-      if (n === 1) return "Yesterday";
-      if (n > 1 && n < 7) return dfWeekday.format(toUTC(d));
+      if (n === 0) return tr("today");
+      if (n === 1) return tr("yesterday");
+      if (n > 1 && n < 7) return cap(dfWeekday.format(toUTC(d)));
       return d.slice(0, 4) === today.slice(0, 4) ? fmtShort(d) : fmtDate(d);
     }
     var lastDay = null, list = "";
     recent.forEach(function (w) {
       if (w.date !== lastDay) { list += '<li class="hx-timeline-day">' + esc(rel(w.date)) + "</li>"; lastDay = w.date; }
       var meta = [isNum(w.minutes) ? Math.round(w.minutes) + " min" : null, isNum(w.distanceKm) ? nf.format(+w.distanceKm.toFixed(2)) + " km" : null,
-        isNum(w.averageHeartRate) ? Math.round(w.averageHeartRate) + " bpm" : null].filter(Boolean).join(" · ");
+        isNum(w.averageHeartRate) ? Math.round(w.averageHeartRate) + " " + tr("bpm") : null].filter(Boolean).join(" · ");
       list += '<li class="hx-activity"><span class="hx-activity-icon">' + icon(w.type) + "</span>" +
         '<span class="d-block text-truncate"><span class="hx-activity-name d-block">' + esc(typeLabel(w.type)) + '</span><span class="hx-activity-meta">' + esc(meta) + "</span></span>" +
-        '<span class="hx-activity-bar" title="Duration relative to the longest recent session"><span class="hx-meter"><span style="width:' + Math.round((w.minutes || 0) / maxMin * 100) + '%"></span></span></span></li>';
+        '<span class="hx-activity-bar" title="' + esc(tr("relativeDuration")) + '"><span class="hx-meter"><span style="width:' + Math.round((w.minutes || 0) / maxMin * 100) + '%"></span></span></span></li>';
     });
 
     // By sport
@@ -552,20 +566,20 @@
     var sportList = Object.keys(sports).map(function (k) { return Object.assign({ name: k }, sports[k]); }).sort(function (a, b) { return b.min - a.min; });
     var maxSport = Math.max.apply(null, sportList.map(function (s) { return s.min; }).concat([1]));
     var sportHtml = sportList.map(function (s) {
-      return '<div class="hx-sport"><div class="hx-sport-head">' + icon(s.type) + '<span class="hx-sport-name">' + esc(s.name) + '</span><span class="hx-tag">' + s.n + " session" + (s.n === 1 ? "" : "s") + "</span>" +
+      return '<div class="hx-sport"><div class="hx-sport-head">' + icon(s.type) + '<span class="hx-sport-name">' + esc(s.name) + '</span><span class="hx-tag">' + trn("sessions", s.n) + "</span>" +
         '<span class="hx-sport-total">' + fmtMinutes(s.min) + "</span></div>" +
         '<div class="hx-meter"><span style="width:' + Math.max(1, Math.round(s.min / maxSport * 100)) + '%"></span></div>' +
-        (s.km ? '<div class="hx-activity-meta mt-1">' + nf1.format(s.km) + " km total</div>" : "") + "</div>";
+        (s.km ? '<div class="hx-activity-meta mt-1">' + tr("kmTotal", { n: nf1.format(s.km) }) + "</div>" : "") + "</div>";
     }).join("");
 
     el.innerHTML =
       card({
-        title: "Every day",
-        body: chartBox("train-heat") + '<div class="hx-legend hx-legend--end">' + scaleLegend("hx-heat-train", { lo: "Rest", hi: "60+ min" }) + "</div>"
+        title: tr("everyDay"),
+        body: chartBox("train-heat") + '<div class="hx-legend hx-legend--end">' + scaleLegend("hx-heat-train", { lo: tr("rest"), hi: "60+ min" }) + "</div>"
       }) +
       '<div class="row g-3 g-lg-4 mt-0">' +
-      '<div class="col-12 col-lg-7">' + card({ title: "Recent activities", body: '<ul class="hx-timeline">' + list + "</ul>" }) + "</div>" +
-      '<div class="col-12 col-lg-5">' + card({ title: "By sport", sub: "Last 12 months", body: '<div class="mt-3">' + (sportHtml || '<p class="hx-muted mb-0">No workouts in the last 12 months.</p>') + "</div>", cls: "h-auto" }) + "</div>" +
+      '<div class="col-12 col-lg-7">' + card({ title: tr("recentActivities"), body: '<ul class="hx-timeline">' + list + "</ul>" }) + "</div>" +
+      '<div class="col-12 col-lg-5">' + card({ title: tr("bySport"), sub: tr("last12Months"), body: '<div class="mt-3">' + (sportHtml || '<p class="hx-muted mb-0">' + tr("noWorkouts12Months") + "</p>") + "</div>", cls: "h-auto" }) + "</div>" +
       "</div>";
     flushCharts(el);
   }
@@ -573,7 +587,7 @@
   function renderSteps(data, today) {
     var el = $("steps");
     var steps = (data.steps || []).filter(function (s) { return s && s.date && isNum(s.steps); }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    if (!steps.length) { el.innerHTML = empty("No step data yet."); return; }
+    if (!steps.length) { el.innerHTML = empty(tr("noStepData")); return; }
     var byDate = {};
     steps.forEach(function (s) { byDate[s.date] = s.steps; });
     function val(d) { return byDate.hasOwnProperty(d) ? byDate[d] : null; }
@@ -588,9 +602,9 @@
     var latest = steps[steps.length - 1];
     var isToday = latest.date === today;
     var todayCard = card({
-      title: isToday ? "Today’s steps" : "Latest day", sub: fmtDate(latest.date),
+      title: isToday ? tr("todaysSteps") : tr("latestDay"), sub: fmtDate(latest.date),
       body: '<div class="mt-3">' + stat("", num(latest.steps), { size: "hero", color: "steps" }) + "</div>" +
-        (isToday ? '<p class="hx-card-note mt-2">Partial total · may increase after the next sync</p>' : "")
+        (isToday ? '<p class="hx-card-note mt-2">' + tr("partialTotal") + "</p>" : "")
     });
 
     // Last 30 completed days
@@ -601,19 +615,19 @@
       var vals = dKeys.map(val);
       var ticks = niceTicks(0, Math.max.apply(null, vals.filter(isNum).concat([1000])), 5);
       return xyChart(w, {
-        n: dKeys.length, yTicks: ticks, yFmt: fmtK, height: 200, label: "Daily steps, last 30 completed days",
+        n: dKeys.length, yTicks: ticks, yFmt: fmtK, height: 200, label: tr("dailyStepsChart"),
         xLabel: spacedLabels(dKeys, 5, fmtShort), bars: { values: vals, cls: "steps" }, refs: [{ y: cur.avg }],
-        tips: dKeys.map(function (k) { var v = val(k); return fmtDate(k) + "\n" + (isNum(v) ? num(v) + " steps" : "No data"); })
+        tips: dKeys.map(function (k) { var v = val(k); return fmtDate(k) + "\n" + (isNum(v) ? trn("stepsCount", Math.round(v)) : tr("noData")); })
       });
     });
     var dailyCard = card({
-      title: "Daily steps", sub: "Last 30 completed days · " + fmtShort(dKeys[0]) + " – " + fmtDate(dEnd),
+      title: tr("dailySteps"), sub: tr("last30CompletedDays") + " · " + fmtShort(dKeys[0]) + " – " + fmtDate(dEnd),
       body: '<div class="hx-stats">' +
-        stat("Average daily steps", cur.avg != null ? num(cur.avg) : "—", { size: "lg", color: "steps" }) +
-        stat("vs. previous 30 days", vs != null ? (vs > 0 ? "+" : "") + vs + "%" : "—", { note: vs == null ? "Not enough history" : "" }) +
-        stat("Total steps", num(cur.total)) +
-        stat("Highest day", cur.best ? num(cur.best.v) : "—", { note: cur.best ? fmtDate(cur.best.d) : "" }) + "</div>" +
-        chartBox("steps-daily") + '<p class="hx-card-note">A dash marks a recorded zero. Gaps indicate missing data.</p>'
+        stat(tr("averageDailySteps"), cur.avg != null ? num(cur.avg) : "—", { size: "lg", color: "steps" }) +
+        stat(tr("vsPrevious30Days"), vs != null ? (vs > 0 ? "+" : "") + vs + "%" : "—", { note: vs == null ? tr("notEnoughHistory") : "" }) +
+        stat(tr("totalSteps"), num(cur.total)) +
+        stat(tr("highestDay"), cur.best ? num(cur.best.v) : "—", { note: cur.best ? fmtDate(cur.best.d) : "" }) + "</div>" +
+        chartBox("steps-daily") + '<p class="hx-card-note">' + tr("dashNote") + "</p>"
     });
 
     // Monthly averages, last 12 months (completed days only)
@@ -631,46 +645,46 @@
       var vals = monthAvg.map(function (m) { return m ? m.avg : null; });
       var ticks = niceTicks(0, Math.max.apply(null, vals.filter(isNum).concat([1000])), 5);
       return xyChart(w, {
-        n: months.length, yTicks: ticks, yFmt: fmtK, label: "Monthly average steps, last 12 months", minLabelGap: 30,
+        n: months.length, yTicks: ticks, yFmt: fmtK, label: tr("monthlyStepsChart"), minLabelGap: 30,
         xLabel: function (i) { return dfMonth.format(toUTC(months[i] + "-01")); }, bars: { values: vals, cls: "steps" },
         tips: months.map(function (m, i) {
           var label = df({ month: "long", year: "numeric" }).format(toUTC(m + "-01"));
-          return label + "\n" + (monthAvg[i] ? num(monthAvg[i].avg) + " steps/day · " + monthAvg[i].n + " day" + (monthAvg[i].n === 1 ? "" : "s") : "No data");
+          return cap(label) + "\n" + (monthAvg[i] ? tr("stepsPerDay", { n: num(monthAvg[i].avg) }) + " · " + trn("days", monthAvg[i].n) : tr("noData"));
         })
       });
     });
     var monthlyCard = card({
-      title: "Monthly average steps", sub: "Last 12 months · completed days only",
-      body: chartBox("steps-monthly") + '<p class="hx-card-note">Gaps indicate missing data.</p>'
+      title: tr("monthlySteps"), sub: tr("last12MonthsCompleted"),
+      body: chartBox("steps-monthly") + '<p class="hx-card-note">' + tr("gapsNote") + "</p>"
     });
 
     // Heatmap, last 365 days
     var hStart = addDays(today, -364), year = statsFor(range(hStart, today));
     mount("steps-heat", function (w) {
       return heatmap(w, {
-        start: hStart, end: today, cls: "hx-heat-steps", label: "Daily steps, last 365 days",
+        start: hStart, end: today, cls: "hx-heat-steps", label: tr("stepHeatmapChart"),
         level: function (d) {
           var v = val(d);
           if (!isNum(v)) return "hx-cell--none";
           if (v === 0) return "hx-cell--zero";
           return v >= 10000 ? "hx-l4" : v >= 7000 ? "hx-l3" : v >= 4000 ? "hx-l2" : "hx-l1";
         },
-        tip: function (d) { var v = val(d); return fmtDate(d) + "\n" + (isNum(v) ? num(v) + " steps" : "No data"); }
+        tip: function (d) { var v = val(d); return fmtDate(d) + "\n" + (isNum(v) ? trn("stepsCount", Math.round(v)) : tr("noData")); }
       });
     });
     var heatCard = card({
-      title: "Daily step heatmap", sub: "Last 365 days",
+      title: tr("stepHeatmap"), sub: tr("last365Days"),
       body: '<div class="hx-stats">' +
-        stat("Average daily steps", year.avg != null ? num(year.avg) : "—", { size: "lg", color: "steps" }) +
-        stat("Total steps", num(year.total)) +
-        stat("Highest day", year.best ? num(year.best.v) : "—", { note: year.best ? fmtDate(year.best.d) : "" }) +
-        stat("Days recorded", num(year.n)) + "</div>" +
+        stat(tr("averageDailySteps"), year.avg != null ? num(year.avg) : "—", { size: "lg", color: "steps" }) +
+        stat(tr("totalSteps"), num(year.total)) +
+        stat(tr("highestDay"), year.best ? num(year.best.v) : "—", { note: year.best ? fmtDate(year.best.d) : "" }) +
+        stat(tr("daysRecorded"), num(year.n)) + "</div>" +
         chartBox("steps-heat") +
-        '<div class="hx-legend hx-legend--end">' + swatchLegend("hx-heat-steps", ["hx-cell--none", "No data"]) + swatchLegend("hx-heat-steps", ["hx-cell--zero", "0 steps"]) +
-        scaleLegend("hx-heat-steps", { lo: "Less", hi: "10k+" }) + "</div>"
+        '<div class="hx-legend hx-legend--end">' + swatchLegend("hx-heat-steps", ["hx-cell--none", tr("noData")]) + swatchLegend("hx-heat-steps", ["hx-cell--zero", trn("stepsCount", 0)]) +
+        scaleLegend("hx-heat-steps", { lo: tr("less"), hi: "10k+" }) + "</div>"
     });
 
-    $("steps-meta").textContent = "Since " + fmtDate(steps[0].date);
+    $("steps-meta").textContent = tr("since", { date: fmtDate(steps[0].date) });
     el.innerHTML =
       '<div class="row g-3 g-lg-4">' +
       '<div class="col-12 col-lg-5 d-flex flex-column gap-3 gap-lg-4"><div>' + todayCard + "</div><div class=\"flex-grow-1\">" + monthlyCard + "</div></div>" +
@@ -684,7 +698,7 @@
     ["sleep", "heart", "training", "steps"].forEach(function (k) { $(k).innerHTML = empty(msg); });
   }
 
-  if (!ENDPOINT) { fail("Health data source is not configured."); return; }
+  if (!ENDPOINT) { fail(tr("notConfigured")); return; }
 
   fetch(ENDPOINT, { headers: { Accept: "application/json" } })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -693,17 +707,17 @@
         try { new Intl.DateTimeFormat("en", { timeZone: data.timezone }); TZ = data.timezone; } catch (e) { /* keep UTC */ }
       }
       var today = todayKey();
-      if (data.updatedAt) $("sync").textContent = "Last sync " + fmtDateTime(data.updatedAt);
-      $("footnote").textContent = "Times shown in " + TZ.replace(/_/g, " ") + " time (currently " + tzOffset() + ").";
+      if (data.updatedAt) $("sync").textContent = tr("lastSync", { date: fmtDateTime(data.updatedAt) });
+      $("footnote").textContent = tr("timezoneNote", { zone: TZ.replace(/_/g, " "), offset: tzOffset() });
       [["sleep", renderSleep], ["heart", renderHeart], ["training", renderTraining], ["steps", renderSteps]].forEach(function (s) {
         try { s[1](data, today); } catch (e) {
           console.error("health: failed to render " + s[0], e);
-          $(s[0]).innerHTML = empty("Could not display " + s[0] + " data.");
+          $(s[0]).innerHTML = empty(tr("renderError", { section: tr(s[0]).toLowerCase() }));
         }
       });
     })
     .catch(function (e) {
       console.error("health: failed to load data", e);
-      fail("Health data is unavailable right now. Please try again later.");
+      fail(tr("unavailable"));
     });
 })();

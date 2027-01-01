@@ -8,8 +8,8 @@
   <div class="row g-5">
     <div class="col-12 col-lg-9">
       <div class="mb-5">
-        <p class="cds-eyebrow">{{ i18n "aboutAboutSectionSubHeaderTextTR" | title }}</p>
-        <h2 class="h1 fw-light mb-0" style="max-width: 24ch">{{ i18n "aboutAboutSectionHeaderTextTR" | title }}</h2>
+        <p class="cds-eyebrow">{{ i18n "aboutAboutSectionSubHeaderTextTR" | partial "func/title.html" }}</p>
+        <h2 class="h1 fw-light mb-0" style="max-width: 24ch">{{ i18n "aboutAboutSectionHeaderTextTR" | partial "func/title.html" }}</h2>
       </div>
       <p class="lead text-body-secondary">{{ i18n "aboutAboutSectionSummaryOneTextTR" | safeHTML }}</p>
       <p class="text-body-secondary">{{ i18n "aboutAboutSectionSummaryTwoTextTR" | safeHTML }}</p>
@@ -19,8 +19,8 @@
     {{ with $skills }}
     <div class="col-12 col-lg-3">
       <div class="mb-5">
-        <p class="cds-eyebrow">{{ i18n "aboutSkillsEyebrowTR" | default "Capabilities" }}</p>
-        <h2 class="h1 fw-light mb-0">{{ i18n "resumeWorkSectionSkillsText" | default "Skills" | title }}</h2>
+        <p class="cds-eyebrow">{{ i18n "aboutSkillsEyebrowTR" }}</p>
+        <h2 class="h1 fw-light mb-0">{{ i18n "resumeWorkSectionSkillsText" | default "Skills" | partial "func/title.html" }}</h2>
       </div>
       {{ range . }}
       <div class="mb-4">
@@ -37,10 +37,6 @@
   </div>
 </section>
 
-<section class="container-xl cds-section pt-0">
-  {{- partial "pages/blog-list.html" (dict "ctx" . "onHome" true) -}}
-</section>
-<section class="container-xl cds-section pt-0">
-  {{- partial "pages/projects-list.html" (dict "ctx" . "onHome" true) -}}
-</section>
+{{ partial "pages/blog-list.html" (dict "ctx" . "onHome" true) }}
+{{ partial "pages/projects-list.html" (dict "ctx" . "onHome" true) }}
 {{ end }}

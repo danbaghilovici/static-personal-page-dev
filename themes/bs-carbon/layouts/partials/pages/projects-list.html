@@ -2,39 +2,44 @@
 {{ $projects := (where $allProjects ".IsPage" true).ByDate.Reverse }}
 {{ if .onHome }}
 {{ if gt (len $projects) 0 }}
+<section class="container-xl cds-section pt-0">
 <div class="mb-5">
-  <p class="cds-eyebrow">{{ i18n "headerPortfolioSectionTr" | default "Projects" | title }}</p>
-  <h2 class="h1 fw-light mb-0">{{ i18n "homePortfolioHeaderTextTranslation" | default "Recent projects" | title }}</h2>
+  <p class="cds-eyebrow">{{ i18n "headerPortfolioSectionTr" | default "Projects" | partial "func/title.html" }}</p>
+  <h2 class="h1 fw-light mb-0">{{ i18n "homePortfolioHeaderTextTranslation" | default "Recent projects" | partial "func/title.html" }}</h2>
 </div>
 <div class="row g-0">
   {{ range first 5 $projects }}
   <div class="col-12 col-md-6 col-lg-4">{{ partial "components/project-card.html" . }}</div>
   {{ end }}
   {{ with .ctx.Site.GetPage "/portfolio" }}
-  <div class="col-12 col-md-6 col-lg-4">{{ partial "components/view-all-card.html" (dict "url" .RelPermalink "label" (i18n "viewAllProjectsTR" | default "View all projects")) }}</div>
+  <div class="col-12 col-md-6 col-lg-4">{{ partial "components/view-all-card.html" (dict "url" .RelPermalink "label" (i18n "viewAllProjectsTR")) }}</div>
   {{ end }}
 </div>
+</section>
 {{ end }}
 {{ else }}
-{{ if gt (len $projects) 0 }}
-{{ $paginator := .ctx.Paginate $projects 9 }}
-<section class="container-xl cds-section min-vh-no-navbar">
-  <div class="mb-5">
-    <p class="cds-eyebrow">{{ i18n "headerPortfolioSectionTr" | default "Projects" | title }}</p>
-    <h2 class="display-3 fw-light mb-0">{{ i18n "portfolioListHeaderTextTR" | default "Projects & case studies" | title }}</h2>
-  </div>
+{{ partial "sections/page-header.html" (dict
+  "eyebrow" (i18n "headerPortfolioSectionTr" | default "Projects" | partial "func/title.html")
+  "title" (i18n "portfolioListHeaderTextTR" | partial "func/title.html")
+) }}
+<section class="container-xl cds-section">
+  {{ if gt (len $projects) 0 }}
+  {{ $paginator := .ctx.Paginate $projects 9 }}
   <div class="row g-0">
     {{ range $paginator.Pages }}
     <div class="col-12 col-md-6 col-lg-4">{{ partial "components/project-card.html" . }}</div>
     {{ end }}
   </div>
   {{- partial "components/pagination" (dict "ctx" . "paginator" $paginator) -}}
+  {{ else }}
+  {{- $githubURL := "" -}}
+  {{- range where .ctx.Site.Params.ownerSocialLinks "id" "git" }}{{ $githubURL = .link }}{{ end -}}
+  {{- partial "components/empty-state.html" (dict
+    "title" (i18n "projectsSectionNoDataHeaderTr")
+    "body" (i18n "projectsSectionNoDataContentTr")
+    "url" $githubURL
+    "label" (i18n "projectsSectionNoDataCTATr")
+  ) -}}
+  {{ end }}
 </section>
-{{ else }}
-{{- partial "components/newsletter"
-(dict "ctx" .
-"header" "Projects case studies have not been imported yet"
-"description" "There are no available case studies imported."
-) -}}
-{{ end }}
 {{ end }}

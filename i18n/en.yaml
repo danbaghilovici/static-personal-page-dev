@@ -8,6 +8,8 @@ siteMetaOwnerTitleTR:
 # NAVBAR
 navbarToggleNavigationTR:
   other: Toggle navigation
+languageSwitcherLabelTR:
+  other: Choose language
 navbarMoreTR:
   other: Toggle navigation
 alertOne:
@@ -52,6 +54,8 @@ moreSectionLanguagesHeaderTr:
   other: site language
 debugSectionDemoHeaderTr:
   other: demo
+debugSectionHealthHeaderTr:
+  other: health
 # FOOTER
 footerSectionTR:
   other: Sections
@@ -83,14 +87,18 @@ projectsectionlinkmainpagelinktr:
 projectsectionlinkdemopagelinktr:
   other: demo
 projectsSectionNoDataHeaderTr:
-  other: no projects have been imported yet!
+  other: Case studies will appear here
 projectsSectionNoDataContentTr:
-  other: you can sign up with your email in order to receive updates about my newest projects.
+  other: None are published yet. In the meantime, you can browse my code on GitHub.
+projectsSectionNoDataCTATr:
+  other: View GitHub profile
 # BLOG
 blogSectionNoDataHeaderTr:
-  other: no blogs have been imported yet!
+  other: Posts will appear here
 blogSectionNoDataContentTr:
-  other: you can sign up with your email in order to receive updates about my newest blog posts.
+  other: None are published yet. In the meantime, you can read about my background and skills.
+blogSectionNoDataCTATr:
+  other: Go to the main page
 #---
 # HOME PORTFOLIO
 homePortfolioMiniHeaderTextTranslation:
@@ -224,6 +232,8 @@ resumeResumeSubHeaderTextTR:
   other: access my detailed resume for a comprehensive overview of my capabilities and accomplishments.
 resumeResumeCTATextTR:
   other: download resume
+resumeResumeFileInfoTextTR:
+  other: PDF, 0.42 MB
 resumeResumeRawWorkExperienceHeaderTextTR:
   other: work experience
 resumeResumeRawSkillsHeaderTextTR:
@@ -261,17 +271,21 @@ notFoundHeaderTextTR:
   other: the page you requested could not be found.
 
 # cookies
-infoTextTR:
-  other: This website employs cookies and other tracking technologies to enhance your browsing experience. Additionally, these tools assist in analyzing website traffic and gaining insights into our visitors' origins.
-agreeNavigationTextTR:
-  other: By accessing and navigating this website, you acknowledge and consent to the utilization of cookies and other tracking technologies.
-learnMoreLinkTextTR:
-  other: lear more
+cookieDialogTitleTR:
+  other: "Analytics cookies"
+cookieDialogTextTR:
+  other: "I'd like to use Google Analytics to see how visitors use this site. It stays off unless you allow it."
+cookieDialogDetailsTR:
+  other: "Cookie details"
 refuseCookiesBtnTextTR:
-  other: refuse cookies
+  other: "Refuse cookies"
 allowCookiesBtnTextTR:
-  other: allow cookies
+  other: "Allow cookies"
+cookiePreferencesTR:
+  other: "cookie preferences"
 # INFO
+infoPageEyebrowTextTR:
+  other: Info
 infoPageTitleTextTR:
   other: website information
 infoPageCookiesSectionHeaderTextTR:
@@ -296,3 +310,267 @@ infoPageStackSectionBootstrapTextTR:
   other: '<b>Bootstrap</b> framework plays a pivotal role in shaping the visual aesthetics of my software developer website. By harnessing its versatile components and responsive grid system, I can effortlessly create a polished and consistent user experience across diverse devices. This framework''s robust toolkit not only expedites development but also adheres to modern design principles, allowing me to showcase my work in an elegant and accessible manner.'
 infoPageStackSectionNetlifyTextTR:
   other: '<b>Netlify</b> platform, an embodiment of cutting-edge hosting services that prioritize performance, security, and seamless deployment. Netlify''s modern architecture enables rapid loading speeds, automatic scaling, and continuous integration, ensuring an optimal user experience. By leveraging Netlify''s advanced features, I can focus on presenting my portfolio and expertise while trusting in the platform''s robust infrastructure to provide a secure and dependable hosting solution.'
+# LISTS, POSTS & SHARED LABELS
+aboutSkillsEyebrowTR:
+  other: 'Capabilities'
+backToBlogTR:
+  other: 'All writing'
+onThisPageTR:
+  other: 'On this page'
+referencesTR:
+  other: 'References'
+contactReachDirectlyTR:
+  other: 'Or reach me directly'
+locationTR:
+  other: 'Location'
+backToProjectsTR:
+  other: 'All projects'
+caseStudyTR:
+  other: 'Case study'
+tagsTR:
+  other: 'Tags'
+aboutHeroCTAWorkTextTR:
+  other: 'Explore my work'
+projectViewCaseStudyTR:
+  other: 'View case study'
+themeSwitcherLabelTR:
+  other: 'Choose color theme'
+readMoreTR:
+  other: 'Read more'
+viewAllProjectsTR:
+  other: 'View all projects'
+portfolioListHeaderTextTR:
+  other: 'Projects & case studies'
+homeBlogHeaderTextTranslation:
+  other: 'Latest posts'
+viewAllTR:
+  other: 'View all posts'
+blogListHeaderTextTR:
+  other: 'Notes & long-form'
+postDateFormatTR:
+  other: '2 January 2006'
+minReadTR:
+  other: 'min read'
+paginationLabelTR:
+  other: 'Page navigation'
+paginationPreviousTR:
+  other: 'Previous'
+paginationNextTR:
+  other: 'Next'
+# HEALTH PAGE. {name} parts are filled in by the page; One/Few/Other are plural forms (Few: Romanian only)
+healthPageEyebrowTR:
+  other: "Quantified self"
+healthPageTitleTR:
+  other: "Health"
+healthPageLeadTR:
+  other: "Sleep, heart rate, training and daily steps, pulled live from my health data."
+healthSleepTR:
+  other: "Sleep"
+healthHeartTR:
+  other: "Heart"
+healthTrainingTR:
+  other: "Training"
+healthStepsTR:
+  other: "Steps"
+healthLoadingTR:
+  other: "Loading {section} data…"
+healthNotConfiguredTR:
+  other: "Health data source is not configured."
+healthUnavailableTR:
+  other: "Health data is unavailable right now. Please try again later."
+healthRenderErrorTR:
+  other: "Could not display {section} data."
+healthLastSyncTR:
+  other: "Last sync {date}"
+healthTimezoneNoteTR:
+  other: "Times shown in {zone} time (currently {offset})."
+healthNoDataTR:
+  other: "No data"
+healthLast12MonthsTR:
+  other: "Last 12 months"
+healthNoSleepDataTR:
+  other: "No sleep data yet."
+healthLastNightTR:
+  other: "Last night"
+healthLastNightOnTR:
+  other: "Last night {date}"
+healthTimeAsleepTR:
+  other: "Time asleep"
+healthAsleepTR:
+  other: "Asleep"
+healthBedtimeTR:
+  other: "Bedtime"
+healthWakeUpTR:
+  other: "Wake-up"
+healthSleepStagesTR:
+  other: "Sleep stages"
+healthSleepStagesTimelineTR:
+  other: "Sleep stages timeline"
+healthNoStageDataTR:
+  other: "No stage data for last night."
+healthStageAwakeTR:
+  other: "Awake"
+healthStageRemTR:
+  other: "REM"
+healthStageLightTR:
+  other: "Light"
+healthStageDeepTR:
+  other: "Deep"
+healthLast30NightsTR:
+  other: "Last 30 nights"
+healthNightsRecordedTR:
+  other: "{n} of 30 nights recorded"
+healthSleepDurationTR:
+  other: "Sleep duration"
+healthSleepDurationChartTR:
+  other: "Sleep duration, last 30 nights"
+healthAverageDurationTR:
+  other: "Average duration"
+healthAverageTR:
+  other: "Average"
+healthBedtimeAndWakeUpTR:
+  other: "Bedtime and wake-up"
+healthBedtimeAndWakeUpChartTR:
+  other: "Bedtime and wake-up, last 30 nights"
+healthAverageBedtimeTR:
+  other: "Average bedtime"
+healthAverageWakeUpTR:
+  other: "Average wake-up"
+healthTipAsleepTR:
+  other: "Asleep {duration}"
+healthTipBedtimeWakeUpTR:
+  other: "Bedtime {bedtime} · Wake-up {wake}"
+healthNoHeartDataTR:
+  other: "No heart data yet."
+healthRestingHeartRateTR:
+  other: "Resting heart rate"
+healthWalkingHeartRateTR:
+  other: "Walking heart rate average"
+healthCardioFitnessTR:
+  other: "Cardio fitness (VO₂ max)"
+healthSleepingHeartRateTR:
+  other: "Sleeping heart rate"
+healthAverageHeartRateTR:
+  other: "Average heart rate"
+healthBpmTR:
+  other: "bpm"
+healthWeeklyAveragesTR:
+  other: "Weekly averages"
+healthWeekOfTR:
+  other: "Week of {date}"
+healthMetricByWeekTR:
+  other: "{metric} by week"
+healthChangeVsPreviousWeekTR:
+  other: "Change vs previous week"
+healthLatestMeasurementTR:
+  other: "Latest measurement"
+healthPeriodAverageTR:
+  other: "Period average"
+healthNoWorkoutsTR:
+  other: "No workouts recorded yet."
+healthNoWorkouts12MonthsTR:
+  other: "No workouts in the last 12 months."
+healthTrainingSummaryTR:
+  other: "{workouts}, {hours} in 12 months"
+healthWorkoutsOneTR:
+  other: "{n} workout"
+healthWorkoutsOtherTR:
+  other: "{n} workouts"
+healthHoursOneTR:
+  other: "{n} hour"
+healthHoursOtherTR:
+  other: "{n} hours"
+healthSessionsOneTR:
+  other: "{n} session"
+healthSessionsOtherTR:
+  other: "{n} sessions"
+healthHoursShortTR:
+  other: "{n} hr"
+healthKmTotalTR:
+  other: "{n} km total"
+healthWorkoutsChartTR:
+  other: "Workouts per day, last 12 months"
+healthEveryDayTR:
+  other: "Every day"
+healthRestTR:
+  other: "Rest"
+healthRestDayTR:
+  other: "Rest day"
+healthTodayTR:
+  other: "Today"
+healthYesterdayTR:
+  other: "Yesterday"
+healthRecentActivitiesTR:
+  other: "Recent activities"
+healthRelativeDurationTR:
+  other: "Duration relative to the longest recent session"
+healthBySportTR:
+  other: "By sport"
+healthTypeWalkingTR:
+  other: "Walking"
+healthTypeRunningTR:
+  other: "Running"
+healthTypeHikingTR:
+  other: "Hiking"
+healthTypeCyclingTR:
+  other: "Cycling"
+healthTypeSwimmingTR:
+  other: "Swimming"
+healthTypeWorkoutTR:
+  other: "Workout"
+healthNoStepDataTR:
+  other: "No step data yet."
+healthTodaysStepsTR:
+  other: "Today’s steps"
+healthLatestDayTR:
+  other: "Latest day"
+healthPartialTotalTR:
+  other: "Partial total · may increase after the next sync"
+healthStepsCountOneTR:
+  other: "{n} step"
+healthStepsCountOtherTR:
+  other: "{n} steps"
+healthDaysOneTR:
+  other: "{n} day"
+healthDaysOtherTR:
+  other: "{n} days"
+healthStepsPerDayTR:
+  other: "{n} steps/day"
+healthDailyStepsTR:
+  other: "Daily steps"
+healthDailyStepsChartTR:
+  other: "Daily steps, last 30 completed days"
+healthLast30CompletedDaysTR:
+  other: "Last 30 completed days"
+healthAverageDailyStepsTR:
+  other: "Average daily steps"
+healthVsPrevious30DaysTR:
+  other: "vs. previous 30 days"
+healthNotEnoughHistoryTR:
+  other: "Not enough history"
+healthTotalStepsTR:
+  other: "Total steps"
+healthHighestDayTR:
+  other: "Highest day"
+healthDashNoteTR:
+  other: "A dash marks a recorded zero. Gaps indicate missing data."
+healthGapsNoteTR:
+  other: "Gaps indicate missing data."
+healthMonthlyStepsTR:
+  other: "Monthly average steps"
+healthMonthlyStepsChartTR:
+  other: "Monthly average steps, last 12 months"
+healthLast12MonthsCompletedTR:
+  other: "Last 12 months · completed days only"
+healthStepHeatmapTR:
+  other: "Daily step heatmap"
+healthStepHeatmapChartTR:
+  other: "Daily steps, last 365 days"
+healthLast365DaysTR:
+  other: "Last 365 days"
+healthDaysRecordedTR:
+  other: "Days recorded"
+healthLessTR:
+  other: "Less"
+healthSinceTR:
+  other: "Since {date}"

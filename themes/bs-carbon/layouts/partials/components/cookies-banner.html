@@ -1,23 +1,13 @@
-<div class="container-fluid bg-dark text-bg-dark p-3 border-bottom d-none" id="cookiesBanner">
-    <div class="container w-100 ">
-        <div class="row">
-            <div class="col-sm-18 col-md-13">
-                <small class="mt-1">
-                    <span class="d-none d-md-block">
-                        {{i18n "infoTextTR"}}
-                    </span>
-                    {{i18n "agreeNavigationTextTR"}}
-                    <br>
-                    <a href="{{absLangURL "/"}}/info#cookies" class="link-light ">{{ i18n "learnMoreLinkTextTR" | title }}</a>
-                </small>
-            </div>
-            <div class="col-sm-18 col-md-5">
-                <div class="btn-group-vertical bg-light w-100 mt-2 mt-md-0 " role="group" aria-label="Vertical button group">
-                    <a href="https://www.google.com/" class="btn btn-danger">{{i18n "refuseCookiesBtnTextTR" | title}}</a>
-                    <button id="cookieApproveBtn" type="button" class="btn btn-light ">{{i18n "allowCookiesBtnTextTR" | title }}</button>
-                </div>
-            </div>
-        </div>
+{{- /* Carbon modal layout, but non-modal: fixed to the bottom with no backdrop, so the page stays usable.
+       Starts hidden; js/cookie-consent.js shows it until the visitor has answered. */ -}}
+<div class="cds-cookie-dialog d-print-none" id="cookieDialog" role="dialog" aria-modal="false"
+     aria-labelledby="cookieDialogTitle" aria-describedby="cookieDialogText" tabindex="-1" hidden>
+    <div class="cds-cookie-dialog__content">
+        <h2 class="cds-cookie-dialog__title" id="cookieDialogTitle">{{ i18n "cookieDialogTitleTR" }}</h2>
+        <p class="mb-0" id="cookieDialogText">{{ i18n "cookieDialogTextTR" }} <a href="{{ "info/" | relLangURL }}#cookies">{{ i18n "cookieDialogDetailsTR" }}</a></p>
+    </div>
+    <div class="cds-cookie-dialog__actions">
+        <button type="button" class="btn btn-secondary" data-cookie-choice="false">{{ i18n "refuseCookiesBtnTextTR" }}</button>
+        <button type="button" class="btn btn-primary" data-cookie-choice="true">{{ i18n "allowCookiesBtnTextTR" }}</button>
     </div>
 </div>
-

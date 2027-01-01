@@ -1,14 +1,14 @@
-<nav aria-label="Page navigation example" >
+<nav aria-label="{{ i18n "paginationLabelTR" }}" >
     <ul class="pagination justify-content-center">
         {{if .paginator.HasPrev}}
             <li class="page-item">
-                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{sub .paginator.PageNumber 1}}" aria-label="Previous">
+                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{sub .paginator.PageNumber 1}}" aria-label="{{ i18n "paginationPreviousTR" }}">
                     <i class="bi bi-caret-left-fill"></i>
                 </a>
             </li>
         {{else}}
             <li class="page-item">
-                <a class="page-link disabled" href="#" aria-label="Previous">
+                <a class="page-link disabled" href="#" aria-label="{{ i18n "paginationPreviousTR" }}">
                     <i class="bi bi-caret-left-fill"></i>
                 </a>
             </li>
@@ -23,13 +23,13 @@
 
         {{if .paginator.HasNext}}
             <li class="page-item">
-                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{add .paginator.PageNumber 1}}" aria-label="Next">
+                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{add .paginator.PageNumber 1}}" aria-label="{{ i18n "paginationNextTR" }}">
                     <i class="bi bi-caret-right-fill"></i>
                 </a>
             </li>
         {{else}}
             <li class="page-item">
-                <a class="page-link disabled" href="#" aria-label="Next">
+                <a class="page-link disabled" href="#" aria-label="{{ i18n "paginationNextTR" }}">
                     <i class="bi bi-caret-right-fill"></i>
                 </a>
             </li>
