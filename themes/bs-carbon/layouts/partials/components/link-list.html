@@ -1,0 +1,17 @@
+{{- /* Titled list of links to other sites, in the left column of posts and projects.
+       Params: title, links (list of title + url, or plain addresses), host (show the site's name). */ -}}
+{{- $id := printf "%s-title" (anchorize .title) -}}
+<section class="cds-link-list" aria-labelledby="{{ $id }}">
+  <h2 class="cds-aside-title" id="{{ $id }}">{{ .title }}</h2>
+  <ul>
+    {{ $host := .host }}
+    {{ range .links }}
+    {{- $url := . }}{{ $title := . }}
+    {{- if reflect.IsMap . }}{{ $url = .url }}{{ $title = .title | default .url }}{{ end }}
+    <li>
+      <a href="{{ $url }}">{{ $title }}&nbsp;<svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M26 28H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10v2H6v20h20V16h2v10a2 2 0 0 1-2 2Z"/><path d="M20 2v2h6.6L18 12.6l1.4 1.4L28 5.4V12h2V2H20Z"/></svg></a>
+      {{ if $host }}<span>{{ strings.TrimPrefix "www." (urls.Parse $url).Host }}</span>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>

@@ -54,10 +54,6 @@ homePortfolioHeaderTextTranslation:
   other: "Proiecte recente"
 viewAllProjectsTR:
   other: "Vezi toate proiectele"
-projectViewCaseStudyTR:
-  other: "Vezi studiul de caz"
-caseStudyTR:
-  other: "Studiu de caz"
 tagsTR:
   other: "Etichete"
 projectsSectionNoDataHeaderTr:
@@ -75,6 +71,8 @@ blogListHeaderTextTR:
   other: "Note și articole"
 viewAllTR:
   other: "Vezi toate articolele"
+projectViewTR:
+  other: "Vezi proiectul"
 readMoreTR:
   other: "Citește mai mult"
 onThisPageTR:
@@ -270,8 +268,18 @@ relatedPostsTR:
   other: "Articole similare"
 backToTopTR:
   other: "Înapoi sus"
-backToProjectsTR:
-  other: 'Toate proiectele'
+projectOverviewTR:
+  other: "Prezentare"
+projectChallengeTR:
+  other: "Provocarea"
+projectFeaturesTR:
+  other: "Funcționalități"
+projectHowTR:
+  other: "Cum funcționează"
+projectResultsTR:
+  other: "Rezultate"
+projectStackTR:
+  other: "Tehnologie"
 postDateFormatTR:
   other: ':date_long'
 minReadTR:

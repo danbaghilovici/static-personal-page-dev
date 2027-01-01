@@ -129,5 +129,5 @@ File structure, exact code colours within Carbon's palette (readable contrast in
 
 - Carbon pagination bar with page numbers, attached to the cards as one block. Used by the blog and project lists.
 - Left: which posts are shown, out of how many. Right: previous, page numbers, next. More than seven pages are shortened with "…".
-- 9 items per page. Left out when everything fits on one page.
+- 9 posts or 3 projects per page. Left out when everything fits on one page.
 - No "Items per page" menu: it would need JavaScript and adds little for a short list.

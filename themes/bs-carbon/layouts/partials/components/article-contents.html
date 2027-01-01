@@ -1,0 +1,9 @@
+{{- /* Contents of a page, left out below two sections. Folds on small screens.
+       Context (.) = list of "<li><a href="#id">Title</a></li>". */ -}}
+{{ if gt (len .) 1 }}
+<details class="cds-contents" id="contents" open>
+  <summary class="cds-aside-title">{{ i18n "onThisPageTR" }}</summary>
+  <nav aria-label="{{ i18n "onThisPageTR" }}"><ul>{{ delimit . "" | safeHTML }}</ul></nav>
+</details>
+<script>if (matchMedia("(max-width: 991.98px)").matches) document.getElementById("contents").open = false;</script>
+{{ end }}

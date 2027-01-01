@@ -1,58 +1,56 @@
 {{ define "main" }}
+{{- /* Case study after IBM's. The file is plain Markdown with the same second-level headings in
+       every project: Overview, The challenge, Features, How it works, Results, Technology
+       (names per language in i18n). Features, Results and Technology get a look of their own,
+       found by their heading. Start a new one from archetypes/portfolio.md. */ -}}
+{{- $styled := dict
+  (anchorize (i18n "projectFeaturesTR")) "features"
+  (anchorize (i18n "projectResultsTR")) "results"
+  (anchorize (i18n "projectStackTR")) "technology" -}}
+
+{{- /* Say so during the build when a project has other headings than the rest. */ -}}
+{{- $expected := slice -}}
+{{- range slice "projectOverviewTR" "projectChallengeTR" "projectFeaturesTR" "projectHowTR" "projectResultsTR" "projectStackTR" -}}
+  {{- $expected = $expected | append (i18n .) -}}
+{{- end -}}
+{{- $contents := findRE `<li><a href="#.*?</li>` .TableOfContents -}}
+{{- $found := slice -}}
+{{- range $contents }}{{ $found = $found | append (. | plainify | htmlUnescape) }}{{ end -}}
+{{- if ne (delimit $found ", ") (delimit $expected ", ") -}}
+  {{- warnf "%s: the headings are %q, other projects have %q" .File.Path (delimit $found ", ") (delimit $expected ", ") -}}
+{{- end -}}
 <main>
-  {{- /* ===== Case-study header ===== */ -}}
-  <header class="cds-hero" style="padding-block: clamp(2.5rem, 6vw, 4.5rem)">
-    <div class="container-xl">
-      {{ with .Site.GetPage "/portfolio" }}
-      <a class="btn btn-link cds-reveal cds-reveal-1" href="{{ .RelPermalink }}" style="min-width:auto">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        {{ i18n "backToProjectsTR" }}
-      </a>
+  {{ partial "components/article-header.html" . }}
+
+  <div class="container-xl cds-article cds-article--project">
+    <div class="cds-article__aside">
+      {{ partial "components/article-contents.html" $contents }}
+      {{ range $group, $links := .Params.projectLinks }}
+      {{- $list := slice }}
+      {{- range $label, $url := $links }}{{ $list = $list | append (dict "title" (i18n $label | partial "func/title.html") "url" $url) }}{{ end }}
+      {{ partial "components/link-list.html" (dict "title" (i18n $group | strings.FirstUpper) "links" $list) }}
       {{ end }}
-      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "caseStudyTR" | partial "func/title.html" }}</p>
-      <h1 class="display-4 fw-light cds-reveal cds-reveal-2" style="max-width: 18ch">{{ .Title }}</h1>
-      <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ .Description }}</p>
     </div>
-  </header>
 
-  {{ with .Params.media }}
-  <div class="container-xl mt-4 mt-lg-5">
-    <div class="cds-feature"><img src="{{ . }}" alt="{{ $.Title }}" loading="eager"></div>
+    <article class="cds-article__body cds-prose">
+      {{- /* One <section> per second-level heading; in Features also one <div> per third-level heading. */ -}}
+      {{ range $i, $part := split (partial "func/article-content.html" .) "<h2 " }}
+      {{ if eq $i 0 }}{{ $part | safeHTML }}{{ else }}
+      {{- $id := index (findRESubmatch `^id="([^"]*)"` $part 1) 0 1 }}
+      {{- $kind := index $styled $id }}
+      <section{{ with $kind }} class="cds-project-{{ . }}"{{ end }}>
+        {{ if eq $kind "features" }}
+        {{- range $j, $item := split $part "<h3 " }}
+        {{- if eq $j 0 }}{{ printf "<h2 %s" $item | safeHTML }}<div class="cds-content-items">
+        {{- else }}<div>{{ printf "<h3 %s" $item | safeHTML }}</div>{{ end }}
+        {{- end }}</div>
+        {{ else }}{{ printf "<h2 %s" $part | safeHTML }}{{ end }}
+      </section>
+      {{ end }}
+      {{ end }}
+    </article>
   </div>
-  {{ end }}
 
-  {{- /* ===== Body + meta sidebar ===== */ -}}
-  <section class="container-xl cds-section">
-    <div class="row g-5">
-      <div class="col-12 col-lg-8">
-        <article class="cds-prose">{{ .Content }}</article>
-      </div>
-      <aside class="col-12 col-lg-4">
-        <div class="cds-article-sidebar">
-          {{ with .Params.tags }}
-          <dl class="cds-metalist mb-4">
-            <div><dt>{{ i18n "tagsTR" }}</dt>
-              <dd><div class="d-flex flex-wrap gap-2 mt-1">{{ range . }}<span class="badge">{{ . }}</span>{{ end }}</div></dd>
-            </div>
-          </dl>
-          {{ end }}
-          {{ with .Params.projectLinks }}
-          {{ range $group, $links := . }}
-          <p class="cds-eyebrow">{{ partial "func/title.html" (i18n $group) }}</p>
-          <div class="d-flex flex-column gap-2 mb-4">
-            {{ range $label, $url := $links }}
-            <a class="cds-link-row" href="{{ $url }}">
-              <span class="value">{{ partial "func/title.html" (i18n $label) }}
-                <svg class="cds-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </span>
-            </a>
-            {{ end }}
-          </div>
-          {{ end }}
-          {{ end }}
-        </div>
-      </aside>
-    </div>
-  </section>
+  {{ partial "components/article-footer.html" . }}
 </main>
 {{ end }}

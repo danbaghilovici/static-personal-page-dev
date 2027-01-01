@@ -1,0 +1,28 @@
+{{- /* Header of a blog post or project. Context (.) = the page.
+       The cover (media) fills it behind the text, which then uses the dark theme in every theme. */ -}}
+<header class="cds-hero cds-article-header{{ with .Params.media }} cds-article-header--cover" data-bs-theme="g100{{ end }}">
+  {{ with .Params.media }}{{ partial "components/cover.html" (dict "src" . "class" "cds-article-cover") }}{{ end }}
+  <div class="container-xl">
+    <nav aria-label="{{ i18n "breadcrumbTR" }}" class="cds-reveal cds-reveal-1">
+      <ol class="cds-breadcrumb">
+        <li><a href="{{ "/" | relLangURL }}">{{ i18n "homeTR" }}</a></li>
+        {{ with .CurrentSection }}<li><a href="{{ .RelPermalink }}">{{ i18n (printf "header%sSectionTr" (.Section | strings.FirstUpper)) | partial "func/title.html" }}</a></li>{{ end }}
+      </ol>
+    </nav>
+    {{ with .Params.tags }}
+    <ul class="cds-tags cds-reveal cds-reveal-2" aria-label="{{ i18n "tagsTR" }}">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    <h1 class="cds-article-title cds-reveal cds-reveal-2">{{ .Title }}</h1>
+    {{ with .Description }}<p class="cds-article-lead cds-reveal cds-reveal-3">{{ . }}</p>{{ end }}
+    {{ if eq .Section "blog" }}
+    <p class="cds-article-meta cds-reveal cds-reveal-4">
+      {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "postDateFormatTR") }}</time> · {{ end -}}
+      {{ .ReadingTime }} {{ i18n "minReadTR" }}
+    </p>
+    {{ else if not .Date.IsZero }}
+    <p class="cds-article-meta cds-reveal cds-reveal-4">{{ .Date.Format "2006" }}</p>
+    {{ end }}
+  </div>
+</header>

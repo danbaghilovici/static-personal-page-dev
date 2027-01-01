@@ -54,10 +54,6 @@ homePortfolioHeaderTextTranslation:
   other: "Proyectos recientes"
 viewAllProjectsTR:
   other: "Ver todos los proyectos"
-projectViewCaseStudyTR:
-  other: "Ver caso de estudio"
-caseStudyTR:
-  other: "Caso de estudio"
 tagsTR:
   other: "Etiquetas"
 projectsSectionNoDataHeaderTr:
@@ -75,6 +71,8 @@ blogListHeaderTextTR:
   other: "Notas y artículos"
 viewAllTR:
   other: "Ver todas las publicaciones"
+projectViewTR:
+  other: "Ver proyecto"
 readMoreTR:
   other: "Leer más"
 onThisPageTR:
@@ -270,8 +268,18 @@ relatedPostsTR:
   other: "Artículos relacionados"
 backToTopTR:
   other: "Volver arriba"
-backToProjectsTR:
-  other: 'Todos los proyectos'
+projectOverviewTR:
+  other: "Resumen"
+projectChallengeTR:
+  other: "El reto"
+projectFeaturesTR:
+  other: "Funciones"
+projectHowTR:
+  other: "Cómo funciona"
+projectResultsTR:
+  other: "Resultados"
+projectStackTR:
+  other: "Tecnología"
 postDateFormatTR:
   other: ':date_long'
 minReadTR:
