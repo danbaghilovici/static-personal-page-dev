@@ -18,7 +18,7 @@ languages:
     contentDir: content/en
     languageName: English
     languageCode: en-US
-    weight: 0
+    weight: 1
     permalinks:
       blog: /blog-en/:slug
       portfolio: /portfolio-en/:slug
@@ -48,6 +48,9 @@ languages:
         - url: /demo
           name: debugSectionDemoHeaderTr
           weight: 1
+        - url: /health
+          name: debugSectionHealthHeaderTr
+          weight: 2
   es:
     contentDir: content/es
     languageName: Español
@@ -55,25 +58,76 @@ languages:
     weight: 2
     permalinks:
       blog: /blog-es/:slug
+      portfolio: /portfolio-es/:slug
+    params:
+      ownerLocation: Rumanía
     menu:
       main:
         - url: /
           name: headerAboutSectionTr
           weight: 1
-        - url: portfolio-en/
+        - url: portfolio-es/
           name: headerPortfolioSectionTr
           weight: 2
         - url: /blog-es
           name: headerBlogSectionTr
           weight: 3
+      more:
+        - url: /resume
+          name: headerResumeSectionTr
+          weight: 1
       contact:
-        - url: "/contact"
+        - url: /contact
           name: headerContactSectionTr
           weight: 5
+      debug:
+        - url: /demo
+          name: debugSectionDemoHeaderTr
+          weight: 1
+        - url: /health
+          name: debugSectionHealthHeaderTr
+          weight: 2
+  ro:
+    contentDir: content/ro
+    languageName: Română
+    languageCode: ro-RO
+    weight: 3
+    permalinks:
+      blog: /blog-ro/:slug
+      portfolio: /portfolio-ro/:slug
+    params:
+      ownerLocation: România
+    menu:
+      main:
+        - url: /
+          name: headerAboutSectionTr
+          weight: 1
+        - url: portfolio-ro/
+          name: headerPortfolioSectionTr
+          weight: 2
+        - url: /blog-ro
+          name: headerBlogSectionTr
+          weight: 3
+      more:
+        - url: /resume
+          name: headerResumeSectionTr
+          weight: 1
+      contact:
+        - url: /contact
+          name: headerContactSectionTr
+          weight: 5
+      debug:
+        - url: /demo
+          name: debugSectionDemoHeaderTr
+          weight: 1
+        - url: /health
+          name: debugSectionHealthHeaderTr
+          weight: 2
 params:
   description: "siteMetaDescriptionTR"
   title: "siteMetaTitleTR"
   ogimage: "/img/bgs/me3_cropped.jpeg"
+  healthEndpoint: https://raw.githubusercontent.com/danbaghilovici/static-personal-page-dev/health-data/health.json
   alerts:
   useDarkMode: true
   ownerFirstName: Dan

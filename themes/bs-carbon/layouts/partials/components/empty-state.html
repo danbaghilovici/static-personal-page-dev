@@ -1,0 +1,13 @@
+{{- /* Carbon empty state — replaces a list that has no items.
+       Params: title, body, url, label.
+       The action is skipped when url is empty. */ -}}
+<div class="cds-empty">
+  <h2 class="cds-empty__title">{{ .title }}</h2>
+  <p class="cds-empty__body">{{ .body }}</p>
+  {{ with .url }}
+  <a class="btn btn-primary" href="{{ . }}">
+    {{ $.label }}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+  {{ end }}
+</div>

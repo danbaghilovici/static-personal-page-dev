@@ -1,0 +1,5 @@
+{{- /* Heading case for a translated string: title case in English, sentence case
+       in other languages. Usage: {{ i18n "key" | partial "func/title.html" }} */ -}}
+{{- $text := . | strings.FirstUpper -}}
+{{- if eq site.Language.Lang "en" -}}{{- $text = . | title -}}{{- end -}}
+{{- return $text -}}

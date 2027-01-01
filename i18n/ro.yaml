@@ -1,0 +1,501 @@
+# GLOBAL
+siteMetaTitleTR:
+  other: "Dan B. | Transform idei în realități digitale"
+siteMetaDescriptionTR:
+  other: "Software Developer: transform ideile în realitate. Experiență în tehnologii web, mobile și cloud. Hai să colaborăm și să creăm soluții inovatoare."
+siteMetaOwnerTitleTR:
+  other: "Software Developer"
+navbarToggleNavigationTR:
+  other: "Deschide sau închide navigarea"
+themeSwitcherLabelTR:
+  other: "Alege tema de culori"
+languageSwitcherLabelTR:
+  other: "Alege limba"
+# HEADER
+headerAboutSectionTr:
+  other: "despre mine"
+headerPortfolioSectionTr:
+  other: "proiecte"
+headerBlogSectionTr:
+  other: "blog"
+headerResumeSectionTr:
+  other: "CV"
+headerContactSectionTr:
+  other: "contact"
+debugSectionDemoHeaderTr:
+  other: "demo"
+# FOOTER
+footerMainSectionTR:
+  other: "principal"
+footerAdditionalSectionTR:
+  other: "altele"
+footerSocialsSectionTR:
+  other: "rețele sociale"
+# PROJECTS
+googleplaystoredownloadlinktr:
+  other: "Play Store"
+fdroiddownloadlinktr:
+  other: "F-Droid"
+githubdownloadlinktr:
+  other: "GitHub"
+projectsectionsidemenuheaderdownloadstr:
+  other: "linkuri de descărcare"
+projectsectionsidemenuheadersourcetr:
+  other: "cod sursă"
+projectsectionsidemenuheaderlinkstr:
+  other: "linkurile proiectului"
+projectsectionlinkmainpagelinktr:
+  other: "site web"
+projectsectionlinkdemopagelinktr:
+  other: "demo"
+portfolioListHeaderTextTR:
+  other: "Proiecte și studii de caz"
+homePortfolioHeaderTextTranslation:
+  other: "Proiecte recente"
+viewAllProjectsTR:
+  other: "Vezi toate proiectele"
+projectViewCaseStudyTR:
+  other: "Vezi studiul de caz"
+caseStudyTR:
+  other: "Studiu de caz"
+tagsTR:
+  other: "Etichete"
+projectsSectionNoDataHeaderTr:
+  other: "Studiile de caz vor apărea aici"
+projectsSectionNoDataContentTr:
+  other: "Încă nu este publicat niciunul. Între timp, poți explora codul meu pe GitHub."
+projectsSectionNoDataCTATr:
+  other: "Vezi profilul GitHub"
+# BLOG
+homeBlogMiniHeader:
+  other: "blog"
+homeBlogHeaderTextTranslation:
+  other: "Ultimele articole"
+blogListHeaderTextTR:
+  other: "Note și articole"
+viewAllTR:
+  other: "Vezi toate articolele"
+readMoreTR:
+  other: "Citește mai mult"
+onThisPageTR:
+  other: "Pe această pagină"
+referencesTR:
+  other: "Referințe"
+blogSectionNoDataHeaderTr:
+  other: "Articolele vor apărea aici"
+blogSectionNoDataContentTr:
+  other: "Încă nu este publicat niciunul. Între timp, poți citi despre parcursul și abilitățile mele."
+blogSectionNoDataCTATr:
+  other: "Mergi la pagina principală"
+# HERO
+aboutHeroHeaderTextTR:
+  other: "Dezvolt software care modelează peisajul digital prin soluții scalabile"
+aboutHeroSubHeaderTextTR:
+  other: "Eliberez potențialul codului: stimulez inovația și transform realități prin dezvoltarea de software"
+aboutHeroCTAContactTextTR:
+  other: "Contactează-mă"
+aboutHeroCTAWorkTextTR:
+  other: "Explorează proiectele"
+aboutHeroAltImageTextTR:
+  other: "O fotografie cu mine"
+# ABOUT
+aboutAboutSectionHeaderTextTR:
+  other: "despre mine"
+aboutAboutSectionSubHeaderTextTR:
+  other: "Dincolo de aparențe: o privire sinceră asupra parcursului și motivațiilor mele"
+aboutAboutSectionSummaryOneTextTR:
+  other: "Bun venit în spațiul meu digital! Sunt <span class=\"text-body-emphasis fw-medium\">Dan</span>, <span class=\"text-body-emphasis fw-medium\">Software Developer</span> cu pasiune și dedicare, iar misiunea mea este să creez experiențe și soluții digitale remarcabile."
+aboutAboutSectionSummaryTwoTextTR:
+  other: "Experiența mea acoperă domenii diverse, de la <span class=\"text-body-emphasis fw-medium\">dezvoltare web și mobilă</span> la <span class=\"text-body-emphasis fw-medium\">cloud computing</span> și nu numai. Îmi plac provocările complexe și colaborarea cu minți vizionare pentru a transforma concepte ambițioase în realitate. Prin puterea codului, îmi propun să sprijin companii, să îmbunătățesc experiența utilizatorilor și să contribui la un peisaj digital în continuă evoluție."
+aboutAboutSectionSummaryThreeTextTR:
+  other: "Cu o experiență dovedită în îmbinarea capabilităților de backend ale <span class=\"text-body-emphasis fw-medium\">Java</span> cu funcționalitățile dinamice de frontend ale <span class=\"text-body-emphasis fw-medium\">Angular</span>, mă specializez în proiectarea și implementarea de soluții complete care unesc cele două tehnologii. Dincolo de liniile de cod, prețuiesc <span class=\"text-body-emphasis fw-medium\">comunicarea și colaborarea eficiente</span>, pentru că proiectele de succes se nasc din parteneriate solide și viziuni comune."
+aboutAboutSectionSummaryFourTextTR:
+  other: "Hai să pornim împreună pe acest drum, fie că ai nevoie de <span class=\"text-body-emphasis fw-medium\">sprijin de încredere în dezvoltare</span>, de <span class=\"text-body-emphasis fw-medium\">consultanță tehnică</span> sau vrei să explorezi idei inovatoare."
+aboutSkillsEyebrowTR:
+  other: "Competențe"
+resumeWorkSectionSkillsText:
+  other: "abilități"
+# CONTACT
+contactContactSectionHeaderTextTR:
+  other: "contact"
+contactContactSectionSubHeaderTextTR:
+  other: "Hai să vorbim: scrie-mi pentru colaborări, întrebări și oportunități noi"
+contactFormNameLabelTextTR:
+  other: "nume"
+contactFormNamePlaceholderTextTR:
+  other: "Ex.: Dan"
+contactFormCompanyNameLabelTextTR:
+  other: "numele companiei"
+contactFormCompanyNamePlaceholderTextTR:
+  other: "Ex.: NCD"
+contactFormEmailLabelTextTR:
+  other: "e-mail"
+contactFormEmailPlaceholderTextTR:
+  other: "utilizator@example.com"
+contactFormMsgLabelTextTR:
+  other: "mesaj"
+contactFormMsgPlaceholderTextTR:
+  other: "Consultanță, dezvoltare, integrare, testare..."
+contactFormInfoMsgTextTR:
+  other: "Vei primi un răspuns în 2-3 zile lucrătoare."
+contactFormSubmitBtnTextTR:
+  other: "trimite formularul"
+contactFormResetBtnTextTR:
+  other: "resetează formularul"
+contactReachDirectlyTR:
+  other: "Sau contactează-mă direct"
+locationTR:
+  other: "Locație"
+successContactSubmissionHeaderTextTR:
+  other: "Am primit mesajul tău. Mulțumesc că mi-ai scris."
+successContactSubmissionSubHeaderTextTR:
+  other: "Îți voi citi mesajul și îți voi răspunde cât mai curând posibil. Îți mulțumesc pentru interes și abia aștept să discutăm despre posibile oportunități sau să îți răspund la întrebări."
+# RESUME
+resumeResumeHeaderTextTR:
+  other: "CV"
+resumeResumeSubHeaderTextTR:
+  other: "Consultă CV-ul meu detaliat pentru o imagine completă a competențelor și realizărilor mele."
+resumeResumeCTATextTR:
+  other: "descarcă CV-ul"
+resumeResumeFileInfoTextTR:
+  other: "PDF în engleză, 0,42 MB"
+resumeResumeRawDescriptionTextTR:
+  other: "Software Developer cu experiență și specializare în <b>dezvoltare web și mobilă</b>, folosind cu pricepere <b>Angular și Java</b> pentru a construi soluții excepționale. Prin capacitatea de a rezolva probleme și o abordare proactivă, integrez componente de frontend și backend pentru a crea experiențe fluide pentru utilizatori. Împreună cu abilitățile de comunicare și colaborare, acestea îmi oferă versatilitate în lucrul în echipă."
+resumeResumeRawAtTextTR:
+  other: "la"
+resumeResumeRawWorkExperienceHeaderTextTR:
+  other: "experiență profesională"
+resumeResumeRawSkillsHeaderTextTR:
+  other: "competențe"
+resumeResumeRawEducationHeaderTextTR:
+  other: "educație"
+resumeResumeRawLangsHeaderTextTR:
+  other: "limbi"
+resumeJobTitleVlinde:
+  other: "Software Developer"
+resumeJobDescriptionVlinde:
+  other: "Cu rădăcini în Germania, Vlinde este o agenție importantă de web design care pune pe primul loc îmbunătățirea experienței clienților. Iată câteva dintre principalele responsabilități pe care le-am avut:"
+resumeJobBulletVlinde1:
+  other: "Dezvoltarea, întreținerea și îmbunătățirea aplicațiilor și serviciilor existente în PHP / Laravel, rezultând aplicații nu doar mai ușoare, ci și mai sigure și mai rapide."
+resumeJobBulletVlinde2:
+  other: "Proiectarea și dezvoltarea de aplicații mobile scalabile cu Angular, framework-ul Ionic și serviciile Firebase, pentru a obține rapid un MVP aliniat cerințelor clientului și pregătit de lansare."
+resumeJobBulletVlinde3:
+  other: "Crearea de microservicii și instrumente de automatizare cu Python și Docker."
+resumeJobDescriptionBerg:
+  other: "Berg Software este o companie de outsourcing recunoscută, care oferă echipe de dezvoltare specializate și soluții complete de extindere a echipelor pentru companii importante de software. În acest cadru, principalele mele atribuții sunt:"
+resumeJobBulletBerg1:
+  other: "Dezvoltarea, întreținerea, testarea și îmbunătățirea serviciilor REST API existente în Java / Spring, prin reducerea dependențelor și refactorizare cu TDD, pentru o aplicație mai robustă și mai fiabilă."
+resumeJobBulletBerg2:
+  other: "Dezvoltarea și întreținerea de API-uri eficiente, fiabile și ușor de întreținut, care răspund nevoilor clienților interni și externi, folosind framework-ul Neonbee."
+jobPeriodPresentTextTranslation:
+  other: "prezent"
+resumeResumeRawEducationUniversityTR:
+  other: "Licență în Matematică Computațională"
+resumeEducationBachTitleTranslation:
+  other: "Bacalaureat, profil științe"
+resumeResumeRawLangEnTR:
+  other: "engleză"
+resumeResumeRawLangRoTR:
+  other: "română"
+resumeResumeRawLangEsTR:
+  other: "spaniolă"
+resumeLangNativeTranslation:
+  other: "nativ"
+# SOCIALS
+socialLinkTwitterTooltipTR:
+  other: "Hai să ne conectăm și să construim împreună un viitor mai bun! #SoftwareDeveloper #TechJourney"
+socialLinkLinkedinTooltipTR:
+  other: "Urmărește-mi parcursul în timp ce creez soluții inovatoare și colaborez cu alți pasionați de tehnologie."
+socialLinkGithubTooltipTranslation:
+  other: "Descoperă proiectele mele inovatoare, contribuțiile și pasiunea pentru open source."
+# 404
+notFoundHeaderTextTR:
+  other: "Pagina solicitată nu a fost găsită"
+notFoundSubheaderTextTR:
+  other: "Verifică dacă există greșeli în URL și încearcă din nou sau folosește meniul de navigare pentru a găsi ce ai nevoie."
+notFoundCTATextTR:
+  other: "mergi la pagina principală"
+# COOKIES
+cookieDialogTitleTR:
+  other: "Cookie-uri de analiză"
+cookieDialogTextTR:
+  other: "Aș vrea să folosesc Google Analytics ca să văd cum este folosit acest site. Rămâne oprit dacă nu îl accepți."
+cookieDialogDetailsTR:
+  other: "Detalii despre cookie-uri"
+refuseCookiesBtnTextTR:
+  other: "Refuză cookie-urile"
+allowCookiesBtnTextTR:
+  other: "Acceptă cookie-urile"
+cookiePreferencesTR:
+  other: "preferințe cookie-uri"
+# INFO
+infoPageEyebrowTextTR:
+  other: "Info"
+infoPageTitleTextTR:
+  other: "informații despre site"
+infoPageCookiesSectionHeaderTextTR:
+  other: "cookie-uri terțe"
+infoPageCookiesSectionSubHeaderTextTR:
+  other: "Această secțiune descrie utilizarea cookie-urilor terțe de încredere, care contribuie la îmbunătățirea experienței utilizatorilor și la analiza traficului."
+infoPageCookiesSectionDefTextTR:
+  other: "Un cookie este un mic fragment de date pe care un site îl stochează pe dispozitivul utilizatorului, de obicei în browser. Cookie-urile păstrează informații despre interacțiunile și activitatea utilizatorului pe site. Aceste date au diverse scopuri, precum reținerea preferințelor, memorarea datelor de autentificare, înregistrarea comportamentului și oferirea de experiențe personalizate."
+infoPageCookiesSectionFollowingTextTR:
+  other: "Acest site integrează cookie-uri de la următorii terți"
+infoPageCookiesSectionGoogleAnalyticsTextTR:
+  other: "<b>Google Analytics</b>: pentru a obține informații valoroase despre interacțiunea utilizatorilor și performanța site-ului. Această integrare folosește cookie-uri terțe pentru a colecta date anonimizate despre interacțiunile vizitatorilor. Aceste cookie-uri sunt folosite exclusiv în scopuri analitice și ajută la îmbunătățirea conținutului și a experienței utilizatorilor."
+infoPageCookiesSectionGoogleFontsTextTR:
+  other: "<b>Google Web Fonts</b>: pentru a îmbunătăți tipografia și prezentarea vizuală. Reține că această integrare poate implica utilizarea de cookie-uri terțe de pe domeniile Google. Aceste cookie-uri sunt concepute în principal pentru a optimiza livrarea fonturilor și a asigura o afișare uniformă pe toate dispozitivele."
+infoPageStackSectionHeaderTextTR:
+  other: "tehnologii folosite"
+infoPageStackSectionSubHeaderTextTR:
+  other: "Tehnologia din spatele site-ului"
+infoPageStackSectionHugoTextTR:
+  other: "<b>Hugo</b> este un generator dinamic de site-uri statice bazat pe limbajul de programare Go. Cu un singur executabil, Hugo produce pagini HTML rapide, independente de server, cu viteză și performanță excepționale. Accentul pus pe simplitate, extensibilitate și organizarea conținutului permite crearea fără efort a unor site-uri elegante și performante."
+infoPageStackSectionBootstrapTextTR:
+  other: "Framework-ul <b>Bootstrap</b> are un rol esențial în estetica vizuală a site-ului meu. Datorită componentelor versatile și sistemului de grilă responsive, pot crea o experiență îngrijită și coerentă pe diverse dispozitive. Setul său complet de instrumente nu doar accelerează dezvoltarea, ci respectă și principiile moderne de design, permițându-mi să îmi prezint munca într-un mod elegant și accesibil."
+infoPageStackSectionNetlifyTextTR:
+  other: "Platforma <b>Netlify</b> oferă servicii moderne de găzduire care pun pe primul loc performanța, securitatea și publicarea fără complicații. Arhitectura sa modernă permite timpi de încărcare rapizi, scalare automată și integrare continuă, asigurând o experiență optimă pentru utilizatori. Datorită Netlify, mă pot concentra pe prezentarea portofoliului și a experienței mele, având încredere într-o infrastructură robustă și sigură."
+# LISTS & POSTS
+backToBlogTR:
+  other: 'Toate articolele'
+backToProjectsTR:
+  other: 'Toate proiectele'
+postDateFormatTR:
+  other: ':date_long'
+minReadTR:
+  other: 'min de citit'
+paginationLabelTR:
+  other: 'Navigare între pagini'
+paginationPreviousTR:
+  other: 'Anterioară'
+paginationNextTR:
+  other: 'Următoare'
+debugSectionHealthHeaderTr:
+  other: "sănătate"
+# HEALTH PAGE. {name} parts are filled in by the page; One/Few/Other are plural forms (Few: Romanian only)
+healthPageEyebrowTR:
+  other: "Sănătatea mea în cifre"
+healthPageTitleTR:
+  other: "Sănătate"
+healthPageLeadTR:
+  other: "Somn, puls, antrenamente și pași zilnici, preluate în timp real din datele mele de sănătate."
+healthSleepTR:
+  other: "Somn"
+healthHeartTR:
+  other: "Inimă"
+healthTrainingTR:
+  other: "Antrenamente"
+healthStepsTR:
+  other: "Pași"
+healthLoadingTR:
+  other: "Se încarcă datele despre {section}…"
+healthNotConfiguredTR:
+  other: "Sursa datelor de sănătate nu este configurată."
+healthUnavailableTR:
+  other: "Datele de sănătate nu sunt disponibile momentan. Încearcă din nou mai târziu."
+healthRenderErrorTR:
+  other: "Datele despre {section} nu au putut fi afișate."
+healthLastSyncTR:
+  other: "Ultima sincronizare: {date}"
+healthTimezoneNoteTR:
+  other: "Orele sunt afișate în fusul orar {zone} (în prezent {offset})."
+healthNoDataTR:
+  other: "Fără date"
+healthLast12MonthsTR:
+  other: "Ultimele 12 luni"
+healthNoSleepDataTR:
+  other: "Încă nu există date despre somn."
+healthLastNightTR:
+  other: "Ultima noapte"
+healthLastNightOnTR:
+  other: "Ultima noapte: {date}"
+healthTimeAsleepTR:
+  other: "Timp de somn"
+healthAsleepTR:
+  other: "Timp de somn"
+healthBedtimeTR:
+  other: "Ora de culcare"
+healthWakeUpTR:
+  other: "Ora de trezire"
+healthSleepStagesTR:
+  other: "Fazele somnului"
+healthSleepStagesTimelineTR:
+  other: "Cronologia fazelor somnului"
+healthNoStageDataTR:
+  other: "Nu există date despre fazele somnului pentru ultima noapte."
+healthStageAwakeTR:
+  other: "Veghe"
+healthStageRemTR:
+  other: "REM"
+healthStageLightTR:
+  other: "Ușor"
+healthStageDeepTR:
+  other: "Profund"
+healthLast30NightsTR:
+  other: "Ultimele 30 de nopți"
+healthNightsRecordedTR:
+  other: "{n} din 30 de nopți înregistrate"
+healthSleepDurationTR:
+  other: "Durata somnului"
+healthSleepDurationChartTR:
+  other: "Durata somnului, ultimele 30 de nopți"
+healthAverageDurationTR:
+  other: "Durata medie"
+healthAverageTR:
+  other: "Media"
+healthBedtimeAndWakeUpTR:
+  other: "Ora de culcare și de trezire"
+healthBedtimeAndWakeUpChartTR:
+  other: "Ora de culcare și de trezire, ultimele 30 de nopți"
+healthAverageBedtimeTR:
+  other: "Ora medie de culcare"
+healthAverageWakeUpTR:
+  other: "Ora medie de trezire"
+healthTipAsleepTR:
+  other: "Timp de somn: {duration}"
+healthTipBedtimeWakeUpTR:
+  other: "Culcare: {bedtime} · Trezire: {wake}"
+healthNoHeartDataTR:
+  other: "Încă nu există date despre inimă."
+healthRestingHeartRateTR:
+  other: "Puls în repaus"
+healthWalkingHeartRateTR:
+  other: "Puls mediu la mers"
+healthCardioFitnessTR:
+  other: "Capacitate cardiorespiratorie (VO₂ max)"
+healthSleepingHeartRateTR:
+  other: "Puls în timpul somnului"
+healthAverageHeartRateTR:
+  other: "Puls mediu"
+healthBpmTR:
+  other: "bpm"
+healthWeeklyAveragesTR:
+  other: "Medii săptămânale"
+healthWeekOfTR:
+  other: "Săptămâna din {date}"
+healthMetricByWeekTR:
+  other: "{metric} pe săptămâni"
+healthChangeVsPreviousWeekTR:
+  other: "Variație față de săptămâna anterioară"
+healthLatestMeasurementTR:
+  other: "Ultima măsurătoare"
+healthPeriodAverageTR:
+  other: "Media perioadei"
+healthNoWorkoutsTR:
+  other: "Încă nu există antrenamente înregistrate."
+healthNoWorkouts12MonthsTR:
+  other: "Niciun antrenament în ultimele 12 luni."
+healthTrainingSummaryTR:
+  other: "{workouts}, {hours} în 12 luni"
+healthWorkoutsOneTR:
+  other: "{n} antrenament"
+healthWorkoutsFewTR:
+  other: "{n} antrenamente"
+healthWorkoutsOtherTR:
+  other: "{n} de antrenamente"
+healthHoursOneTR:
+  other: "{n} oră"
+healthHoursFewTR:
+  other: "{n} ore"
+healthHoursOtherTR:
+  other: "{n} de ore"
+healthSessionsOneTR:
+  other: "{n} sesiune"
+healthSessionsFewTR:
+  other: "{n} sesiuni"
+healthSessionsOtherTR:
+  other: "{n} de sesiuni"
+healthHoursShortTR:
+  other: "{n} h"
+healthKmTotalTR:
+  other: "{n} km în total"
+healthWorkoutsChartTR:
+  other: "Antrenamente pe zi, ultimele 12 luni"
+healthEveryDayTR:
+  other: "Zi de zi"
+healthRestTR:
+  other: "Repaus"
+healthRestDayTR:
+  other: "Zi de repaus"
+healthTodayTR:
+  other: "Astăzi"
+healthYesterdayTR:
+  other: "Ieri"
+healthRecentActivitiesTR:
+  other: "Activități recente"
+healthRelativeDurationTR:
+  other: "Durata față de cea mai lungă sesiune recentă"
+healthBySportTR:
+  other: "Pe sporturi"
+healthTypeWalkingTR:
+  other: "Mers pe jos"
+healthTypeRunningTR:
+  other: "Alergare"
+healthTypeHikingTR:
+  other: "Drumeție"
+healthTypeCyclingTR:
+  other: "Ciclism"
+healthTypeSwimmingTR:
+  other: "Înot"
+healthTypeWorkoutTR:
+  other: "Antrenament"
+healthNoStepDataTR:
+  other: "Încă nu există date despre pași."
+healthTodaysStepsTR:
+  other: "Pașii de astăzi"
+healthLatestDayTR:
+  other: "Cea mai recentă zi"
+healthPartialTotalTR:
+  other: "Total parțial · poate crește după următoarea sincronizare"
+healthStepsCountOneTR:
+  other: "{n} pas"
+healthStepsCountFewTR:
+  other: "{n} pași"
+healthStepsCountOtherTR:
+  other: "{n} de pași"
+healthDaysOneTR:
+  other: "{n} zi"
+healthDaysFewTR:
+  other: "{n} zile"
+healthDaysOtherTR:
+  other: "{n} de zile"
+healthStepsPerDayTR:
+  other: "{n} pași/zi"
+healthDailyStepsTR:
+  other: "Pași zilnici"
+healthDailyStepsChartTR:
+  other: "Pași zilnici, ultimele 30 de zile complete"
+healthLast30CompletedDaysTR:
+  other: "Ultimele 30 de zile complete"
+healthAverageDailyStepsTR:
+  other: "Media zilnică de pași"
+healthVsPrevious30DaysTR:
+  other: "Față de cele 30 de zile anterioare"
+healthNotEnoughHistoryTR:
+  other: "Istoric insuficient"
+healthTotalStepsTR:
+  other: "Total pași"
+healthHighestDayTR:
+  other: "Ziua cu cei mai mulți pași"
+healthDashNoteTR:
+  other: "O liniuță marchează un zero înregistrat. Spațiile goale indică date lipsă."
+healthGapsNoteTR:
+  other: "Spațiile goale indică date lipsă."
+healthMonthlyStepsTR:
+  other: "Media lunară de pași"
+healthMonthlyStepsChartTR:
+  other: "Media lunară de pași, ultimele 12 luni"
+healthLast12MonthsCompletedTR:
+  other: "Ultimele 12 luni · doar zile complete"
+healthStepHeatmapTR:
+  other: "Harta termică a pașilor zilnici"
+healthStepHeatmapChartTR:
+  other: "Pași zilnici, ultimele 365 de zile"
+healthLast365DaysTR:
+  other: "Ultimele 365 de zile"
+healthDaysRecordedTR:
+  other: "Zile înregistrate"
+healthLessTR:
+  other: "Mai puțin"
+healthSinceTR:
+  other: "Din {date}"

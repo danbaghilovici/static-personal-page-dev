@@ -1,13 +1,11 @@
 {{ define "main" }}
 <main>
   {{- /* ===== Header ===== */ -}}
-  <section class="cds-hero" style="padding-block: clamp(2.5rem, 7vw, 5rem)">
-    <div class="container-xl">
-      <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ i18n "headerContactSectionTr" | default "Contact" | title }}</p>
-      <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ i18n "contactContactSectionHeaderTextTR" | title }}</h1>
-      <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ i18n "contactContactSectionSubHeaderTextTR" | title }}</p>
-    </div>
-  </section>
+  {{ partial "sections/page-header.html" (dict
+    "eyebrow" (i18n "headerContactSectionTr" | default "Contact" | partial "func/title.html")
+    "title" (i18n "contactContactSectionHeaderTextTR" | partial "func/title.html")
+    "lead" (i18n "contactContactSectionSubHeaderTextTR" | partial "func/title.html")
+  ) }}
 
   {{- /* ===== Form + direct links ===== */ -}}
   <section class="container-xl cds-section">
@@ -17,20 +15,20 @@
         <form method="POST" data-netlify="true" id="contactForm" data-netlify-recaptcha="true" action="/{{ .Site.Language }}/contact-success">
           <div class="row g-4">
             <div class="col-12 col-md-6">
-              <label for="userName" class="form-label">{{ i18n "contactFormNameLabelTextTR" | title }}</label>
-              <input type="text" class="form-control" id="userName" name="userName" required minlength="3" placeholder="{{ i18n "contactFormNamePlaceholderTextTR" | title }}">
+              <label for="userName" class="form-label">{{ i18n "contactFormNameLabelTextTR" | partial "func/title.html" }}</label>
+              <input type="text" class="form-control" id="userName" name="userName" required minlength="3" placeholder="{{ i18n "contactFormNamePlaceholderTextTR" | partial "func/title.html" }}">
             </div>
             <div class="col-12 col-md-6">
-              <label for="companyName" class="form-label">{{ i18n "contactFormCompanyNameLabelTextTR" | title }}</label>
-              <input type="text" class="form-control" id="companyName" name="companyName" placeholder="{{ i18n "contactFormCompanyNamePlaceholderTextTR" | title }}">
+              <label for="companyName" class="form-label">{{ i18n "contactFormCompanyNameLabelTextTR" | partial "func/title.html" }}</label>
+              <input type="text" class="form-control" id="companyName" name="companyName" placeholder="{{ i18n "contactFormCompanyNamePlaceholderTextTR" | partial "func/title.html" }}">
             </div>
             <div class="col-12">
-              <label for="userEmail" class="form-label">{{ i18n "contactFormEmailLabelTextTR" | title }}</label>
-              <input type="email" class="form-control" id="userEmail" name="email" required placeholder="{{ i18n "contactFormEmailPlaceholderTextTR" | title }}">
+              <label for="userEmail" class="form-label">{{ i18n "contactFormEmailLabelTextTR" | partial "func/title.html" }}</label>
+              <input type="email" class="form-control" id="userEmail" name="email" required placeholder="{{ i18n "contactFormEmailPlaceholderTextTR" | partial "func/title.html" }}">
             </div>
             <div class="col-12">
-              <label for="userMsg" class="form-label">{{ i18n "contactFormMsgLabelTextTR" | title }}</label>
-              <textarea class="form-control" id="userMsg" rows="5" required minlength="5" name="msg" placeholder="{{ i18n "contactFormMsgPlaceholderTextTR" | title }}"></textarea>
+              <label for="userMsg" class="form-label">{{ i18n "contactFormMsgLabelTextTR" | partial "func/title.html" }}</label>
+              <textarea class="form-control" id="userMsg" rows="5" required minlength="5" name="msg" placeholder="{{ i18n "contactFormMsgPlaceholderTextTR" | partial "func/title.html" }}"></textarea>
             </div>
           </div>
 
@@ -42,23 +40,23 @@
 
           <div class="d-flex flex-wrap gap-3 mt-4">
             <button type="submit" class="btn btn-primary">
-              {{ i18n "contactFormSubmitBtnTextTR" | title }}
+              {{ i18n "contactFormSubmitBtnTextTR" | partial "func/title.html" }}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button type="reset" class="btn btn-outline-secondary">{{ i18n "contactFormResetBtnTextTR" | title }}</button>
+            <button type="reset" class="btn btn-outline-secondary">{{ i18n "contactFormResetBtnTextTR" | partial "func/title.html" }}</button>
           </div>
-          <p class="text-body-secondary small mt-3 mb-0">*{{ i18n "contactFormInfoMsgTextTR" | title }}</p>
+          <p class="text-body-secondary small mt-3 mb-0">*{{ i18n "contactFormInfoMsgTextTR" | partial "func/title.html" }}</p>
         </form>
       </div>
 
       {{- /* Direct links */ -}}
       <div class="col-12 col-lg-5">
-        <p class="cds-eyebrow">{{ i18n "contactReachDirectlyTR" | default "Or reach me directly" }}</p>
+        <p class="cds-eyebrow">{{ i18n "contactReachDirectlyTR" }}</p>
         <ul class="list-group list-group-flush">
           {{ with .Site.Params.ownerEmail }}
           <li class="list-group-item px-0 py-3">
             <a class="cds-link-row" href="mailto:{{ . }}">
-              <span class="label">{{ i18n "contactFormEmailLabelTextTR" | default "Email" | title }}</span>
+              <span class="label">{{ i18n "contactFormEmailLabelTextTR" | default "Email" | partial "func/title.html" }}</span>
               <span class="value">{{ . }}
                 <svg class="cds-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </span>
@@ -78,7 +76,7 @@
           {{ with .Site.Params.ownerLocation }}
           <li class="list-group-item px-0 py-3">
             <div class="cds-link-row">
-              <span class="label">{{ i18n "locationTR" | default "Location" }}</span>
+              <span class="label">{{ i18n "locationTR" }}</span>
               <span class="value">{{ . }}</span>
             </div>
           </li>

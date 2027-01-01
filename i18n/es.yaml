@@ -1,0 +1,491 @@
+# GLOBAL
+siteMetaTitleTR:
+  other: "Dan B. | Transformando ideas en realidades digitales"
+siteMetaDescriptionTR:
+  other: "Software Developer: convierto ideas en realidad. Experiencia en tecnologías web, móviles y en la nube. Colaboremos para crear soluciones innovadoras."
+siteMetaOwnerTitleTR:
+  other: "Software Developer"
+navbarToggleNavigationTR:
+  other: "Abrir o cerrar la navegación"
+themeSwitcherLabelTR:
+  other: "Elegir tema de color"
+languageSwitcherLabelTR:
+  other: "Elegir idioma"
+# HEADER
+headerAboutSectionTr:
+  other: "sobre mí"
+headerPortfolioSectionTr:
+  other: "proyectos"
+headerBlogSectionTr:
+  other: "blog"
+headerResumeSectionTr:
+  other: "currículum"
+headerContactSectionTr:
+  other: "contacto"
+debugSectionDemoHeaderTr:
+  other: "demo"
+# FOOTER
+footerMainSectionTR:
+  other: "principal"
+footerAdditionalSectionTR:
+  other: "más"
+footerSocialsSectionTR:
+  other: "redes sociales"
+# PROJECTS
+googleplaystoredownloadlinktr:
+  other: "Play Store"
+fdroiddownloadlinktr:
+  other: "F-Droid"
+githubdownloadlinktr:
+  other: "GitHub"
+projectsectionsidemenuheaderdownloadstr:
+  other: "enlaces de descarga"
+projectsectionsidemenuheadersourcetr:
+  other: "código fuente"
+projectsectionsidemenuheaderlinkstr:
+  other: "enlaces del proyecto"
+projectsectionlinkmainpagelinktr:
+  other: "sitio web"
+projectsectionlinkdemopagelinktr:
+  other: "demo"
+portfolioListHeaderTextTR:
+  other: "Proyectos y casos de estudio"
+homePortfolioHeaderTextTranslation:
+  other: "Proyectos recientes"
+viewAllProjectsTR:
+  other: "Ver todos los proyectos"
+projectViewCaseStudyTR:
+  other: "Ver caso de estudio"
+caseStudyTR:
+  other: "Caso de estudio"
+tagsTR:
+  other: "Etiquetas"
+projectsSectionNoDataHeaderTr:
+  other: "Los casos de estudio aparecerán aquí"
+projectsSectionNoDataContentTr:
+  other: "Todavía no hay ninguno publicado. Mientras tanto, puedes explorar mi código en GitHub."
+projectsSectionNoDataCTATr:
+  other: "Ver perfil de GitHub"
+# BLOG
+homeBlogMiniHeader:
+  other: "blog"
+homeBlogHeaderTextTranslation:
+  other: "Últimas publicaciones"
+blogListHeaderTextTR:
+  other: "Notas y artículos"
+viewAllTR:
+  other: "Ver todas las publicaciones"
+readMoreTR:
+  other: "Leer más"
+onThisPageTR:
+  other: "En esta página"
+referencesTR:
+  other: "Referencias"
+blogSectionNoDataHeaderTr:
+  other: "Las publicaciones aparecerán aquí"
+blogSectionNoDataContentTr:
+  other: "Todavía no hay ninguna publicada. Mientras tanto, puedes leer sobre mi trayectoria y mis habilidades."
+blogSectionNoDataCTATr:
+  other: "Ir a la página principal"
+# HERO
+aboutHeroHeaderTextTR:
+  other: "Desarrollo software que da forma al panorama digital con soluciones escalables"
+aboutHeroSubHeaderTextTR:
+  other: "Libero el potencial del código: impulso la innovación y transformo realidades mediante el desarrollo de software"
+aboutHeroCTAContactTextTR:
+  other: "Contáctame"
+aboutHeroCTAWorkTextTR:
+  other: "Explora mi trabajo"
+aboutHeroAltImageTextTR:
+  other: "Una foto mía"
+# ABOUT
+aboutAboutSectionHeaderTextTR:
+  other: "sobre mí"
+aboutAboutSectionSubHeaderTextTR:
+  other: "Más allá de la superficie: una mirada sincera a mi trayectoria y mis motivaciones"
+aboutAboutSectionSummaryOneTextTR:
+  other: "Te doy la bienvenida a mi espacio digital. Soy <span class=\"text-body-emphasis fw-medium\">Dan</span>, <span class=\"text-body-emphasis fw-medium\">Software Developer</span> con pasión y dedicación, y mi misión es crear experiencias y soluciones digitales memorables."
+aboutAboutSectionSummaryTwoTextTR:
+  other: "Mi experiencia abarca ámbitos diversos, desde el <span class=\"text-body-emphasis fw-medium\">desarrollo web y móvil</span> hasta la <span class=\"text-body-emphasis fw-medium\">computación en la nube</span> y más allá. Disfruto afrontando retos complejos y colaborando con mentes visionarias para convertir conceptos ambiciosos en realidad. Con el poder del código, aspiro a impulsar empresas, mejorar la experiencia de los usuarios y contribuir a un panorama digital en constante evolución."
+aboutAboutSectionSummaryThreeTextTR:
+  other: "Con una trayectoria demostrada en la integración de las capacidades de backend de <span class=\"text-body-emphasis fw-medium\">Java</span> con las funciones dinámicas de frontend de <span class=\"text-body-emphasis fw-medium\">Angular</span>, me especializo en diseñar e implementar soluciones integrales que unen ambas tecnologías. Más allá de las líneas de código, valoro la <span class=\"text-body-emphasis fw-medium\">comunicación y la colaboración eficaces</span>, porque sé que los proyectos de éxito nacen de alianzas sólidas y visiones compartidas."
+aboutAboutSectionSummaryFourTextTR:
+  other: "Emprendamos juntos este camino, tanto si buscas <span class=\"text-body-emphasis fw-medium\">apoyo fiable para el desarrollo</span> como si <span class=\"text-body-emphasis fw-medium\">necesitas asesoramiento técnico</span> o quieres explorar ideas innovadoras."
+aboutSkillsEyebrowTR:
+  other: "Capacidades"
+resumeWorkSectionSkillsText:
+  other: "habilidades"
+# CONTACT
+contactContactSectionHeaderTextTR:
+  other: "contacto"
+contactContactSectionSubHeaderTextTR:
+  other: "Hablemos: escríbeme para colaboraciones, consultas y nuevas oportunidades"
+contactFormNameLabelTextTR:
+  other: "nombre"
+contactFormNamePlaceholderTextTR:
+  other: "Ej.: Dan"
+contactFormCompanyNameLabelTextTR:
+  other: "nombre de la empresa"
+contactFormCompanyNamePlaceholderTextTR:
+  other: "Ej.: NCD"
+contactFormEmailLabelTextTR:
+  other: "correo electrónico"
+contactFormEmailPlaceholderTextTR:
+  other: "usuario@example.com"
+contactFormMsgLabelTextTR:
+  other: "consulta"
+contactFormMsgPlaceholderTextTR:
+  other: "Consultoría, desarrollo, integración, pruebas..."
+contactFormInfoMsgTextTR:
+  other: "Recibirás una respuesta en 2 o 3 días laborables."
+contactFormSubmitBtnTextTR:
+  other: "enviar formulario"
+contactFormResetBtnTextTR:
+  other: "borrar formulario"
+contactReachDirectlyTR:
+  other: "O contáctame directamente"
+locationTR:
+  other: "Ubicación"
+successContactSubmissionHeaderTextTR:
+  other: "He recibido tu mensaje correctamente. Gracias por escribirme."
+successContactSubmissionSubHeaderTextTR:
+  other: "Revisaré tu consulta y te responderé lo antes posible. Agradezco tu interés y tengo muchas ganas de hablar contigo sobre posibles oportunidades o resolver cualquier duda que tengas."
+# RESUME
+resumeResumeHeaderTextTR:
+  other: "currículum"
+resumeResumeSubHeaderTextTR:
+  other: "Consulta mi currículum detallado para conocer a fondo mis capacidades y logros."
+resumeResumeCTATextTR:
+  other: "descargar currículum"
+resumeResumeFileInfoTextTR:
+  other: "PDF en inglés, 0,42 MB"
+resumeResumeRawDescriptionTextTR:
+  other: "Software Developer con experiencia y especialización en <b>desarrollo web y móvil</b>, con dominio de <b>Angular y Java</b> para diseñar soluciones excepcionales. Gracias a mi capacidad para resolver problemas y a mi enfoque proactivo, integro componentes de frontend y backend para crear experiencias de usuario fluidas. A ello se suman mis habilidades de comunicación y colaboración, que me aportan versatilidad en entornos de trabajo en equipo."
+resumeResumeRawAtTextTR:
+  other: "en"
+resumeResumeRawWorkExperienceHeaderTextTR:
+  other: "experiencia laboral"
+resumeResumeRawSkillsHeaderTextTR:
+  other: "competencias"
+resumeResumeRawEducationHeaderTextTR:
+  other: "formación"
+resumeResumeRawLangsHeaderTextTR:
+  other: "idiomas"
+resumeJobTitleVlinde:
+  other: "Software Developer"
+resumeJobDescriptionVlinde:
+  other: "Con raíces en Alemania, Vlinde es una destacada agencia de diseño web que prioriza la mejora de la experiencia del cliente en sus servicios. Estas son algunas de las principales responsabilidades que asumí:"
+resumeJobBulletVlinde1:
+  other: "Desarrollar, mantener y mejorar aplicaciones y servicios existentes en PHP / Laravel, con aplicaciones no solo más ligeras, sino también más seguras y rápidas."
+resumeJobBulletVlinde2:
+  other: "Diseñar y desarrollar aplicaciones móviles escalables con Angular, el framework Ionic y los servicios de Firebase, para obtener con rapidez un MVP ajustado a los requisitos del cliente y listo para salir al mercado."
+resumeJobBulletVlinde3:
+  other: "Crear microservicios y herramientas de automatización con Python y Docker."
+resumeJobDescriptionBerg:
+  other: "Berg Software es una reconocida empresa de outsourcing que ofrece equipos de desarrollo especializados y soluciones completas de ampliación de equipos a importantes compañías de software. En este marco, mis principales funciones son:"
+resumeJobBulletBerg1:
+  other: "Desarrollar, mantener, probar y mejorar servicios de API REST existentes en Java / Spring, reduciendo dependencias y refactorizando con TDD para que la aplicación sea más robusta y fiable."
+resumeJobBulletBerg2:
+  other: "Desarrollar y mantener API eficientes, fiables y fáciles de mantener, que respondan a las necesidades de clientes internos y externos, con el framework Neonbee."
+jobPeriodPresentTextTranslation:
+  other: "actualidad"
+resumeResumeRawEducationUniversityTR:
+  other: "Grado en Matemática Computacional"
+resumeEducationBachTitleTranslation:
+  other: "Bachillerato en Ciencias"
+resumeResumeRawLangEnTR:
+  other: "inglés"
+resumeResumeRawLangRoTR:
+  other: "rumano"
+resumeResumeRawLangEsTR:
+  other: "español"
+resumeLangNativeTranslation:
+  other: "nativo"
+# SOCIALS
+socialLinkTwitterTooltipTR:
+  other: "¡Conectemos y construyamos juntos un mañana mejor! #SoftwareDeveloper #TechJourney"
+socialLinkLinkedinTooltipTR:
+  other: "Sigue mi trayectoria mientras creo soluciones innovadoras y colaboro con otras personas apasionadas por la tecnología."
+socialLinkGithubTooltipTranslation:
+  other: "Descubre mis proyectos innovadores, mis contribuciones y mi pasión por el código abierto."
+# 404
+notFoundHeaderTextTR:
+  other: "No se ha encontrado la página solicitada"
+notFoundSubheaderTextTR:
+  other: "Comprueba si hay errores en la URL e inténtalo de nuevo, o usa el menú de navegación para encontrar lo que necesitas."
+notFoundCTATextTR:
+  other: "ir a la página principal"
+# COOKIES
+cookieDialogTitleTR:
+  other: "Cookies de análisis"
+cookieDialogTextTR:
+  other: "Me gustaría usar Google Analytics para ver cómo se usa este sitio. No se activa a menos que lo aceptes."
+cookieDialogDetailsTR:
+  other: "Detalles sobre las cookies"
+refuseCookiesBtnTextTR:
+  other: "Rechazar cookies"
+allowCookiesBtnTextTR:
+  other: "Aceptar cookies"
+cookiePreferencesTR:
+  other: "preferencias de cookies"
+# INFO
+infoPageEyebrowTextTR:
+  other: "Info"
+infoPageTitleTextTR:
+  other: "información del sitio web"
+infoPageCookiesSectionHeaderTextTR:
+  other: "cookies de terceros"
+infoPageCookiesSectionSubHeaderTextTR:
+  other: "Esta sección detalla el uso de cookies de terceros de confianza que contribuyen a mejorar la experiencia de usuario y el análisis del tráfico."
+infoPageCookiesSectionDefTextTR:
+  other: "Una cookie es un pequeño fragmento de datos que un sitio web guarda en el dispositivo del usuario, normalmente en su navegador. Las cookies almacenan información sobre las interacciones y la actividad del usuario en el sitio. Estos datos sirven para distintos fines, como guardar preferencias, recordar credenciales de acceso, registrar comportamientos y ofrecer experiencias personalizadas."
+infoPageCookiesSectionFollowingTextTR:
+  other: "Este sitio integra cookies de los siguientes terceros"
+infoPageCookiesSectionGoogleAnalyticsTextTR:
+  other: "<b>Google Analytics</b>: para obtener información valiosa sobre la interacción de los usuarios y el rendimiento del sitio. Esta integración utiliza cookies de terceros para recopilar datos anonimizados sobre las interacciones de los visitantes. Estas cookies se emplean únicamente con fines analíticos y ayudan a mejorar el contenido y la experiencia de usuario."
+infoPageCookiesSectionGoogleFontsTextTR:
+  other: "<b>Google Web Fonts</b>: para mejorar la tipografía y la presentación visual. Ten en cuenta que esta integración puede implicar el uso de cookies de terceros de los dominios de Google. Estas cookies están pensadas principalmente para optimizar la entrega de las fuentes y garantizar una visualización uniforme en todos los dispositivos."
+infoPageStackSectionHeaderTextTR:
+  other: "tecnologías utilizadas"
+infoPageStackSectionSubHeaderTextTR:
+  other: "La tecnología que hay detrás del sitio web"
+infoPageStackSectionHugoTextTR:
+  other: "<b>Hugo</b> es un generador dinámico de sitios estáticos basado en el lenguaje de programación Go. Con un único ejecutable, Hugo genera páginas HTML rápidas e independientes del servidor, con una velocidad y un rendimiento excepcionales. Su enfoque en la sencillez, la extensibilidad y la organización del contenido permite crear sin esfuerzo sitios web elegantes y de alto rendimiento."
+infoPageStackSectionBootstrapTextTR:
+  other: "El framework <b>Bootstrap</b> desempeña un papel clave en la estética visual de mi sitio web. Gracias a sus componentes versátiles y a su sistema de cuadrícula adaptable, puedo crear una experiencia cuidada y coherente en distintos dispositivos. Su completo conjunto de herramientas no solo agiliza el desarrollo, sino que también sigue principios de diseño modernos y me permite mostrar mi trabajo de forma elegante y accesible."
+infoPageStackSectionNetlifyTextTR:
+  other: "La plataforma <b>Netlify</b> ofrece servicios de alojamiento de vanguardia que priorizan el rendimiento, la seguridad y un despliegue sin complicaciones. Su arquitectura moderna permite tiempos de carga rápidos, escalado automático e integración continua para garantizar una experiencia de usuario óptima. Gracias a Netlify, puedo centrarme en presentar mi portafolio y mi experiencia, con la confianza de contar con una infraestructura robusta y segura."
+# LISTS & POSTS
+backToBlogTR:
+  other: 'Todas las publicaciones'
+backToProjectsTR:
+  other: 'Todos los proyectos'
+postDateFormatTR:
+  other: ':date_long'
+minReadTR:
+  other: 'min de lectura'
+paginationLabelTR:
+  other: 'Navegación por páginas'
+paginationPreviousTR:
+  other: 'Anterior'
+paginationNextTR:
+  other: 'Siguiente'
+debugSectionHealthHeaderTr:
+  other: "salud"
+# HEALTH PAGE. {name} parts are filled in by the page; One/Few/Other are plural forms (Few: Romanian only)
+healthPageEyebrowTR:
+  other: "Mi salud en cifras"
+healthPageTitleTR:
+  other: "Salud"
+healthPageLeadTR:
+  other: "Sueño, frecuencia cardíaca, entrenamiento y pasos diarios, obtenidos en directo de mis datos de salud."
+healthSleepTR:
+  other: "Sueño"
+healthHeartTR:
+  other: "Corazón"
+healthTrainingTR:
+  other: "Entrenamiento"
+healthStepsTR:
+  other: "Pasos"
+healthLoadingTR:
+  other: "Cargando datos de {section}…"
+healthNotConfiguredTR:
+  other: "La fuente de datos de salud no está configurada."
+healthUnavailableTR:
+  other: "Los datos de salud no están disponibles en este momento. Inténtalo de nuevo más tarde."
+healthRenderErrorTR:
+  other: "No se han podido mostrar los datos de {section}."
+healthLastSyncTR:
+  other: "Última sincronización: {date}"
+healthTimezoneNoteTR:
+  other: "Horas mostradas en la zona horaria {zone} (actualmente {offset})."
+healthNoDataTR:
+  other: "Sin datos"
+healthLast12MonthsTR:
+  other: "Últimos 12 meses"
+healthNoSleepDataTR:
+  other: "Todavía no hay datos de sueño."
+healthLastNightTR:
+  other: "Última noche"
+healthLastNightOnTR:
+  other: "Última noche: {date}"
+healthTimeAsleepTR:
+  other: "Tiempo dormido"
+healthAsleepTR:
+  other: "Tiempo dormido"
+healthBedtimeTR:
+  other: "Hora de acostarse"
+healthWakeUpTR:
+  other: "Hora de despertar"
+healthSleepStagesTR:
+  other: "Fases del sueño"
+healthSleepStagesTimelineTR:
+  other: "Cronología de las fases del sueño"
+healthNoStageDataTR:
+  other: "No hay datos de las fases de la última noche."
+healthStageAwakeTR:
+  other: "Vigilia"
+healthStageRemTR:
+  other: "REM"
+healthStageLightTR:
+  other: "Ligero"
+healthStageDeepTR:
+  other: "Profundo"
+healthLast30NightsTR:
+  other: "Últimas 30 noches"
+healthNightsRecordedTR:
+  other: "{n} de 30 noches registradas"
+healthSleepDurationTR:
+  other: "Duración del sueño"
+healthSleepDurationChartTR:
+  other: "Duración del sueño, últimas 30 noches"
+healthAverageDurationTR:
+  other: "Duración media"
+healthAverageTR:
+  other: "Media"
+healthBedtimeAndWakeUpTR:
+  other: "Hora de acostarse y de despertar"
+healthBedtimeAndWakeUpChartTR:
+  other: "Hora de acostarse y de despertar, últimas 30 noches"
+healthAverageBedtimeTR:
+  other: "Hora media de acostarse"
+healthAverageWakeUpTR:
+  other: "Hora media de despertar"
+healthTipAsleepTR:
+  other: "Tiempo dormido: {duration}"
+healthTipBedtimeWakeUpTR:
+  other: "Acostarse: {bedtime} · Despertar: {wake}"
+healthNoHeartDataTR:
+  other: "Todavía no hay datos del corazón."
+healthRestingHeartRateTR:
+  other: "Frecuencia cardíaca en reposo"
+healthWalkingHeartRateTR:
+  other: "Frecuencia cardíaca media al caminar"
+healthCardioFitnessTR:
+  other: "Capacidad cardiorrespiratoria (VO₂ máx.)"
+healthSleepingHeartRateTR:
+  other: "Frecuencia cardíaca durante el sueño"
+healthAverageHeartRateTR:
+  other: "Frecuencia cardíaca media"
+healthBpmTR:
+  other: "lpm"
+healthWeeklyAveragesTR:
+  other: "Medias semanales"
+healthWeekOfTR:
+  other: "Semana del {date}"
+healthMetricByWeekTR:
+  other: "{metric} por semana"
+healthChangeVsPreviousWeekTR:
+  other: "Variación respecto a la semana anterior"
+healthLatestMeasurementTR:
+  other: "Última medición"
+healthPeriodAverageTR:
+  other: "Media del periodo"
+healthNoWorkoutsTR:
+  other: "Todavía no hay entrenamientos registrados."
+healthNoWorkouts12MonthsTR:
+  other: "No hay entrenamientos en los últimos 12 meses."
+healthTrainingSummaryTR:
+  other: "{workouts}, {hours} en 12 meses"
+healthWorkoutsOneTR:
+  other: "{n} entrenamiento"
+healthWorkoutsOtherTR:
+  other: "{n} entrenamientos"
+healthHoursOneTR:
+  other: "{n} hora"
+healthHoursOtherTR:
+  other: "{n} horas"
+healthSessionsOneTR:
+  other: "{n} sesión"
+healthSessionsOtherTR:
+  other: "{n} sesiones"
+healthHoursShortTR:
+  other: "{n} h"
+healthKmTotalTR:
+  other: "{n} km en total"
+healthWorkoutsChartTR:
+  other: "Entrenamientos por día, últimos 12 meses"
+healthEveryDayTR:
+  other: "Día a día"
+healthRestTR:
+  other: "Descanso"
+healthRestDayTR:
+  other: "Día de descanso"
+healthTodayTR:
+  other: "Hoy"
+healthYesterdayTR:
+  other: "Ayer"
+healthRecentActivitiesTR:
+  other: "Actividades recientes"
+healthRelativeDurationTR:
+  other: "Duración respecto a la sesión reciente más larga"
+healthBySportTR:
+  other: "Por deporte"
+healthTypeWalkingTR:
+  other: "Caminata"
+healthTypeRunningTR:
+  other: "Carrera"
+healthTypeHikingTR:
+  other: "Senderismo"
+healthTypeCyclingTR:
+  other: "Ciclismo"
+healthTypeSwimmingTR:
+  other: "Natación"
+healthTypeWorkoutTR:
+  other: "Entrenamiento"
+healthNoStepDataTR:
+  other: "Todavía no hay datos de pasos."
+healthTodaysStepsTR:
+  other: "Pasos de hoy"
+healthLatestDayTR:
+  other: "Último día"
+healthPartialTotalTR:
+  other: "Total parcial · puede aumentar tras la próxima sincronización"
+healthStepsCountOneTR:
+  other: "{n} paso"
+healthStepsCountOtherTR:
+  other: "{n} pasos"
+healthDaysOneTR:
+  other: "{n} día"
+healthDaysOtherTR:
+  other: "{n} días"
+healthStepsPerDayTR:
+  other: "{n} pasos/día"
+healthDailyStepsTR:
+  other: "Pasos diarios"
+healthDailyStepsChartTR:
+  other: "Pasos diarios, últimos 30 días completos"
+healthLast30CompletedDaysTR:
+  other: "Últimos 30 días completos"
+healthAverageDailyStepsTR:
+  other: "Media de pasos diarios"
+healthVsPrevious30DaysTR:
+  other: "Frente a los 30 días anteriores"
+healthNotEnoughHistoryTR:
+  other: "No hay suficiente historial"
+healthTotalStepsTR:
+  other: "Pasos totales"
+healthHighestDayTR:
+  other: "Día con más pasos"
+healthDashNoteTR:
+  other: "Un guion indica un cero registrado. Los huecos indican que faltan datos."
+healthGapsNoteTR:
+  other: "Los huecos indican que faltan datos."
+healthMonthlyStepsTR:
+  other: "Media mensual de pasos"
+healthMonthlyStepsChartTR:
+  other: "Media mensual de pasos, últimos 12 meses"
+healthLast12MonthsCompletedTR:
+  other: "Últimos 12 meses · solo días completos"
+healthStepHeatmapTR:
+  other: "Mapa de calor de pasos diarios"
+healthStepHeatmapChartTR:
+  other: "Pasos diarios, últimos 365 días"
+healthLast365DaysTR:
+  other: "Últimos 365 días"
+healthDaysRecordedTR:
+  other: "Días registrados"
+healthLessTR:
+  other: "Menos"
+healthSinceTR:
+  other: "Desde el {date}"

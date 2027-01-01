@@ -6,10 +6,10 @@
       {{ with .Site.GetPage "/portfolio" }}
       <a class="btn btn-link cds-reveal cds-reveal-1" href="{{ .RelPermalink }}" style="min-width:auto">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        {{ i18n "viewAllProjectsTR" | default "All projects" }}
+        {{ i18n "backToProjectsTR" }}
       </a>
       {{ end }}
-      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "caseStudyTR" | default "Case study" | title }}</p>
+      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "caseStudyTR" | partial "func/title.html" }}</p>
       <h1 class="display-4 fw-light cds-reveal cds-reveal-2" style="max-width: 18ch">{{ .Title }}</h1>
       <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ .Description }}</p>
     </div>
@@ -31,18 +31,18 @@
         <div class="cds-article-sidebar">
           {{ with .Params.tags }}
           <dl class="cds-metalist mb-4">
-            <div><dt>{{ i18n "tagsTR" | default "Tags" }}</dt>
+            <div><dt>{{ i18n "tagsTR" }}</dt>
               <dd><div class="d-flex flex-wrap gap-2 mt-1">{{ range . }}<span class="badge">{{ . }}</span>{{ end }}</div></dd>
             </div>
           </dl>
           {{ end }}
           {{ with .Params.projectLinks }}
           {{ range $group, $links := . }}
-          <p class="cds-eyebrow">{{ title (i18n $group) }}</p>
+          <p class="cds-eyebrow">{{ partial "func/title.html" (i18n $group) }}</p>
           <div class="d-flex flex-column gap-2 mb-4">
             {{ range $label, $url := $links }}
             <a class="cds-link-row" href="{{ $url }}">
-              <span class="value">{{ title (i18n $label) }}
+              <span class="value">{{ partial "func/title.html" (i18n $label) }}
                 <svg class="cds-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>
               </span>
             </a>

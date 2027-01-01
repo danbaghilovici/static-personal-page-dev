@@ -1,30 +1,29 @@
-{{define "main"}}
-<section class="container pt-5 min-vh-no-navbar" >
-    <div class="row pt-5">
-        <div class="section-header">
-            <p class="section-header-text">{{i18n "resumeResumeHeaderTextTR" | title }}</p>
-            <p class="small text-body-secondary">{{i18n "resumeResumeSubHeaderTextTR" | strings.FirstUpper}}</p>
-            <a id="resumeDownloadLink" download class="btn btn-outline-primary mb-3"
-               href="cvs/{{.Site.Params.ownerFirstName}}{{.Site.Params.ownerLastname}}CV_en.pdf">
-                <small class="small fs-8">PDF</small><br>
-                {{i18n  "resumeResumeCTATextTR" | title}}
-                <i class="ps-2 bi bi-download"></i>
-                <br>
-                <small class="fw-light fs-8">(0.42MB)</small>
-            </a>
-        </div>
-        <div class="section-content">
-            <div class="col-auto">
-                <iframe
-                        id="resume-iframe"
-                        sandbox
-                        loading="lazy"
-                        class="d-lg-block d-sm-none mb-5 "
-                        src="{{ absLangURL "/" }}resume-raw">
-                </iframe>
-            </div>
+{{ define "main" }}
+<main>
+  {{ partial "sections/page-header.html" (dict
+    "eyebrow" (i18n "headerResumeSectionTr" | partial "func/title.html")
+    "title" (i18n "resumeResumeHeaderTextTR" | partial "func/title.html")
+    "lead" (i18n "resumeResumeSubHeaderTextTR" | strings.FirstUpper)
+  ) }}
 
-        </div>
-    </div>
-</section>
-{{end}}
+  <section class="container-xl cds-section">
+    <a id="resumeDownloadLink" download class="btn btn-primary"
+       href="{{ printf "/cvs/%s%sCV_en.pdf" .Site.Params.ownerFirstName .Site.Params.ownerLastName | relURL }}">
+      {{ i18n "resumeResumeCTATextTR" | partial "func/title.html" }} ({{ i18n "resumeResumeFileInfoTextTR" }})
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>
+    </a>
+    {{- /* Shows the resume as printed: exactly one A4 sheet. Too wide for small
+           screens, which get the PDF only. */ -}}
+    <iframe
+      id="resume-iframe"
+      title="{{ i18n "resumeResumeHeaderTextTR" | partial "func/title.html" }}"
+      sandbox
+      loading="lazy"
+      scrolling="no"
+      style="width: 210mm; height: 297mm; pointer-events: none"
+      class="d-none d-lg-block mt-5"
+      src="{{ absLangURL "/" }}resume-raw">
+    </iframe>
+  </section>
+</main>
+{{ end }}

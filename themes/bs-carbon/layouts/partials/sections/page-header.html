@@ -1,0 +1,9 @@
+{{- /* Carbon page header band, shared by top-level pages.
+       Params: eyebrow, title, lead (optional). */ -}}
+<section class="cds-hero" style="padding-block: clamp(2.5rem, 7vw, 5rem)">
+  <div class="container-xl">
+    <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ .eyebrow }}</p>
+    <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ .title }}</h1>
+    {{ with .lead }}<p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ . }}</p>{{ end }}
+  </div>
+</section>

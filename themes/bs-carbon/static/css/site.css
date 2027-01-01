@@ -1,0 +1,101 @@
+/* Theme additions that are not part of the compiled Bootstrap/Carbon bundle.
+   styles.min.css is overwritten by copy.sh, so keep hand-written rules here. */
+
+/* Empty state — carbondesignsystem.com/patterns/empty-states-pattern
+   One left-aligned block: title, body, action. */
+.cds-empty {
+  max-width: 40rem;
+}
+.cds-empty__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.cds-empty__body {
+  margin-bottom: 2rem;
+  color: var(--bs-secondary-color);
+}
+
+/* Cookie dialog — carbondesignsystem.com/components/modal, without the backdrop and as wide
+   as the screen. Sits below the sticky header (1020) so an open menu covers it. */
+.cds-cookie-dialog {
+  position: fixed;
+  z-index: 1010;
+  inset: auto 0 0;
+  max-height: calc(100vh - var(--cds-header-height));
+  overflow-y: auto;
+  background: var(--cds-layer-01);
+  border-top: 1px solid var(--bs-border-color);
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2);
+  outline: 0;
+}
+.cds-cookie-dialog__content {
+  padding: 1rem 1rem 2rem;
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+.cds-cookie-dialog__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.cds-cookie-dialog__content a {
+  white-space: nowrap;
+}
+.cds-cookie-dialog__actions {
+  display: flex;
+}
+.cds-cookie-dialog__actions .btn {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 4rem;
+  padding: 1rem;
+  border-radius: 0;
+  text-align: left;
+  line-height: 1.29;
+}
+/* The theme's blue outline is invisible on the blue button; white shows on both. */
+.cds-cookie-dialog__actions .btn:focus-visible {
+  outline: 2px solid #fff !important; /* the theme's rule is !important too */
+  outline-offset: -4px;
+}
+@media (min-width: 768px) {
+  .cds-cookie-dialog {
+    display: flex;
+  }
+  .cds-cookie-dialog__content {
+    flex: 1;
+    /* Lines the text up with .container-xl. */
+    padding: 1rem 2rem 1.5rem calc((100% - var(--cookie-dialog-container, 100%)) / 2 + 0.75rem);
+  }
+  .cds-cookie-dialog__actions .btn {
+    flex: 0 0 12rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cds-cookie-dialog {
+    --cookie-dialog-container: 1140px;
+  }
+}
+@media (min-width: 1400px) {
+  .cds-cookie-dialog {
+    --cookie-dialog-container: 1320px;
+  }
+}
+
+/* Room for the dialog while it is open; set by cookie-consent.js. */
+html {
+  scroll-padding-bottom: var(--cookie-dialog-space, 0px);
+}
+.cds-footer {
+  padding-bottom: var(--cookie-dialog-space, 0px);
+}
+@media print {
+  .cds-footer {
+    padding-bottom: 0;
+  }
+}

@@ -6,14 +6,14 @@
       {{ with .Site.GetPage "/blog" }}
       <a class="btn btn-link cds-reveal cds-reveal-1" href="{{ .RelPermalink }}" style="min-width:auto">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        {{ i18n "viewAllTR" | default "All writing" }}
+        {{ i18n "backToBlogTR" }}
       </a>
       {{ end }}
-      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "headerBlogSectionTr" | default "Blog" | title }}</p>
+      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "headerBlogSectionTr" | default "Blog" | partial "func/title.html" }}</p>
       <h1 class="display-4 fw-light cds-reveal cds-reveal-2" style="max-width: 22ch">{{ .Title }}</h1>
       <div class="cds-byline mt-4 cds-reveal cds-reveal-3">
-        <span>{{ .Date.Format "2 January 2006" }}</span>
-        <span>{{ .ReadingTime }} min read</span>
+        <span>{{ .Date | time.Format (i18n "postDateFormatTR") }}</span>
+        <span>{{ .ReadingTime }} {{ i18n "minReadTR" }}</span>
       </div>
     </div>
   </header>
@@ -33,13 +33,13 @@
       <aside class="col-12 col-lg-4">
         <div class="cds-article-sidebar">
           {{ if .TableOfContents }}
-          <p class="cds-eyebrow">{{ i18n "onThisPageTR" | default "On this page" }}</p>
+          <p class="cds-eyebrow">{{ i18n "onThisPageTR" }}</p>
           <nav id="blogToc" class="cds-toc mb-5">{{ .TableOfContents }}</nav>
           {{ end }}
           {{ with .Params.references }}
           <dl class="cds-metalist">
             <div>
-              <dt>{{ i18n "referencesTR" | default "References" }}</dt>
+              <dt>{{ i18n "referencesTR" }}</dt>
               <dd>
                 <ul class="list-unstyled m-0 mt-1">
                   {{ range . }}<li class="mb-2"><a class="small text-break" href="{{ . }}">{{ . }}</a></li>{{ end }}

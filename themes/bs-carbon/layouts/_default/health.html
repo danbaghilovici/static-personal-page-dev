@@ -5,9 +5,9 @@
   {{- /* ===== Header ===== */ -}}
   <section class="cds-hero" style="padding-block: clamp(2.5rem, 7vw, 5rem)">
     <div class="container-xl">
-      <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ i18n "healthPageEyebrowTR" | default "Quantified self" }}</p>
-      <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ i18n "healthPageTitleTR" | default "Health" }}</h1>
-      <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ i18n "healthPageLeadTR" | default "Sleep, heart rate, training and daily steps, pulled live from my health data." }}</p>
+      <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ i18n "healthPageEyebrowTR" }}</p>
+      <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ i18n "healthPageTitleTR" }}</h1>
+      <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ i18n "healthPageLeadTR" }}</p>
       <p class="cds-mono small text-body-secondary mb-0 mt-3 cds-reveal cds-reveal-4" data-hx="sync">&nbsp;</p>
     </div>
   </section>
@@ -15,44 +15,44 @@
   {{- /* ===== Sleep ===== */ -}}
   <section class="container-xl hx-section" aria-labelledby="hx-sleep-title">
     <div class="hx-section-head">
-      <h2 id="hx-sleep-title" class="h1 fw-light mb-0">{{ i18n "healthSleepTR" | default "Sleep" }}</h2>
+      <h2 id="hx-sleep-title" class="h1 fw-light mb-0">{{ i18n "healthSleepTR" }}</h2>
       <p class="hx-meta" data-hx="sleep-meta"></p>
     </div>
     <div data-hx="sleep">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading sleep data…</p><div class="hx-skeleton"></div></div></div>
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthSleepTR")) }}</p><div class="hx-skeleton"></div></div></div>
     </div>
   </section>
 
   {{- /* ===== Heart ===== */ -}}
   <section class="container-xl hx-section" aria-labelledby="hx-heart-title">
     <div class="hx-section-head">
-      <h2 id="hx-heart-title" class="h1 fw-light mb-0">{{ i18n "healthHeartTR" | default "Heart" }}</h2>
+      <h2 id="hx-heart-title" class="h1 fw-light mb-0">{{ i18n "healthHeartTR" }}</h2>
       <p class="hx-meta" data-hx="heart-meta"></p>
     </div>
     <div data-hx="heart">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading heart data…</p><div class="hx-skeleton"></div></div></div>
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthHeartTR")) }}</p><div class="hx-skeleton"></div></div></div>
     </div>
   </section>
 
   {{- /* ===== Training ===== */ -}}
   <section class="container-xl hx-section" aria-labelledby="hx-training-title">
     <div class="hx-section-head">
-      <h2 id="hx-training-title" class="h1 fw-light mb-0">{{ i18n "healthTrainingTR" | default "Training" }}</h2>
+      <h2 id="hx-training-title" class="h1 fw-light mb-0">{{ i18n "healthTrainingTR" }}</h2>
       <p class="hx-meta" data-hx="training-meta"></p>
     </div>
     <div data-hx="training">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading training data…</p><div class="hx-skeleton"></div></div></div>
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthTrainingTR")) }}</p><div class="hx-skeleton"></div></div></div>
     </div>
   </section>
 
   {{- /* ===== Steps ===== */ -}}
   <section class="container-xl hx-section" aria-labelledby="hx-steps-title">
     <div class="hx-section-head">
-      <h2 id="hx-steps-title" class="h1 fw-light mb-0">{{ i18n "healthStepsTR" | default "Steps" }}</h2>
+      <h2 id="hx-steps-title" class="h1 fw-light mb-0">{{ i18n "healthStepsTR" }}</h2>
       <p class="hx-meta" data-hx="steps-meta"></p>
     </div>
     <div data-hx="steps">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">Loading steps data…</p><div class="hx-skeleton"></div></div></div>
+      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthStepsTR")) }}</p><div class="hx-skeleton"></div></div></div>
     </div>
   </section>
 
@@ -60,5 +60,29 @@
     <p class="hx-meta text-lg-end mb-0" data-hx="footnote"></p>
   </section>
 </main>
+{{- /* Texts used by health.js: "noData" here is healthNoDataTR in i18n/*.yaml. Plural forms a language doesn't have are left out. */ -}}
+{{- $texts := dict }}
+{{- range slice
+    "sleep" "heart" "training" "steps" "notConfigured" "unavailable" "renderError" "lastSync" "timezoneNote"
+    "noData" "last12Months" "noSleepData" "lastNight" "lastNightOn" "timeAsleep" "asleep" "bedtime" "wakeUp"
+    "sleepStages" "sleepStagesTimeline" "noStageData" "stageAwake" "stageRem" "stageLight" "stageDeep"
+    "last30Nights" "nightsRecorded" "sleepDuration" "sleepDurationChart" "averageDuration" "average"
+    "bedtimeAndWakeUp" "bedtimeAndWakeUpChart" "averageBedtime" "averageWakeUp" "tipAsleep" "tipBedtimeWakeUp"
+    "noHeartData" "restingHeartRate" "walkingHeartRate" "cardioFitness" "sleepingHeartRate" "averageHeartRate"
+    "bpm" "weeklyAverages" "weekOf" "metricByWeek" "changeVsPreviousWeek" "latestMeasurement" "periodAverage"
+    "noWorkouts" "noWorkouts12Months" "trainingSummary" "workoutsOne" "workoutsFew" "workoutsOther" "hoursOne"
+    "hoursFew" "hoursOther" "sessionsOne" "sessionsFew" "sessionsOther" "hoursShort" "kmTotal" "workoutsChart"
+    "everyDay" "rest" "restDay" "today" "yesterday" "recentActivities" "relativeDuration" "bySport"
+    "typeWalking" "typeRunning" "typeHiking" "typeCycling" "typeSwimming" "typeWorkout" "noStepData"
+    "todaysSteps" "latestDay" "partialTotal" "stepsCountOne" "stepsCountFew" "stepsCountOther" "daysOne"
+    "daysFew" "daysOther" "stepsPerDay" "dailySteps" "dailyStepsChart" "last30CompletedDays"
+    "averageDailySteps" "vsPrevious30Days" "notEnoughHistory" "totalSteps" "highestDay" "dashNote" "gapsNote"
+    "monthlySteps" "monthlyStepsChart" "last12MonthsCompleted" "stepHeatmap" "stepHeatmapChart" "last365Days"
+    "daysRecorded" "less" "since"
+}}
+  {{- $key := . }}
+  {{- with i18n (printf "health%sTR" (strings.FirstUpper .)) }}{{ $texts = merge $texts (dict $key .) }}{{ end }}
+{{- end }}
+<script type="application/json" id="health-i18n">{{ $texts | jsonify | safeJS }}</script>
 <script defer src="{{ "js/health.js" | relURL }}"></script>
 {{ end }}

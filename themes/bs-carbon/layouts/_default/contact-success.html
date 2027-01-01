@@ -1,7 +1,16 @@
-{{define "main"}}
-    {{- partial "components/newsletter"
-        (dict "ctx" .
-        "header" (i18n "successContactSubmissionHeaderTextTR")
-        "description" (i18n "successContactSubmissionSubHeaderTextTR")
-    ) -}}
-{{end}}
+{{ define "main" }}
+<main>
+  {{ partial "sections/page-header.html" (dict
+    "eyebrow" (i18n "headerContactSectionTr" | partial "func/title.html")
+    "title" (i18n "successContactSubmissionHeaderTextTR")
+    "lead" (i18n "successContactSubmissionSubHeaderTextTR")
+  ) }}
+
+  <section class="container-xl cds-section">
+    <a class="btn btn-primary" href="{{ absLangURL "/" }}">
+      {{ i18n "notFoundCTATextTR" | strings.FirstUpper }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+</main>
+{{ end }}

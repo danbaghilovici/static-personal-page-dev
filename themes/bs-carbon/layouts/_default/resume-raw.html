@@ -22,12 +22,20 @@
     li{
       list-style: square;
     }
+    a{
+      color: inherit;
+    }
     #resume{
       width: 210mm;
       height: 297mm;
       border: 1px solid black;
       padding:31px;
     }
+    /* Column proportions of the printed sheet (18ths of the page width). */
+    .cv-name{ flex: 0 0 auto; width: calc(100% * 7 / 18); }
+    .cv-photo{ flex: 0 0 auto; width: calc(100% * 3 / 18); }
+    .cv-main{ flex: 0 0 auto; width: calc(100% * 13 / 18); }
+    .cv-side{ flex: 0 0 auto; width: calc(100% * 5 / 18); }
     #resume-contact a{
       text-decoration: none;
     }
@@ -42,29 +50,29 @@
 <body class="p-0 m-0">
 <div class="container-fluid text-dark m-0" id="resume">
   <div class="row g-0">
-    <div class="col-7">
+    <div class="cv-name">
       <h2 class="fw-medium mb-1">{{ .Site.Params.ownerFirstName | upper }} {{  .Site.Params.ownerLastName | upper}}</h2>
-      <h5 class="fw-normal">{{i18n .Site.Params.ownerTitle | title}}</h5>
+      <h5 class="fw-normal">{{i18n .Site.Params.ownerTitle | partial "func/title.html"}}</h5>
     </div>
     <div class="col p-0">
       <div id="resume-contact" class="row g-0">
         {{ range .Site.Params.ownerPhoneNumbers }}
-        <div class="col-9 ">
+        <div class="col-6">
           <a href="tel:{{.}}" class="p-0 m-0 "><i class="bi bi-telephone"></i> {{.}}</a><br>
         </div>
         {{end}}
-        <div class="col-9 ">
+        <div class="col-6">
           <a class="p-0 m-0 " href="mailto:{{.Site.Params.ownerEmail}}"><i class="bi bi-envelope"></i> {{.Site.Params.ownerEmail}}</a>
         </div>
-        <div class="col p-0 ">
+        <div class="col-6">
           {{ range where .Site.Params.ownerSocialLinks "id" "linkedin"}}
             <a class="p-0 m-0 " href="{{.link}}"><i class="bi bi-linkedin"></i> {{substr .link 8}}</a>
           {{end}}
         </div>
-        <div class="col-9 p-0">
+        <div class="col-6">
           <a href="{{.Site.Params.ownerWebsite}}" class=""><i class="bi bi-globe"></i> {{substr .Site.Params.ownerWebsite 8}}</a>
         </div>
-        <div class="col-9 p-0">
+        <div class="col-6">
           {{ range where .Site.Params.ownerSocialLinks "id" "git"}}
             <a class="p-0 m-0 " href="{{.link}}"><i class="bi bi-github"></i> {{substr .link 8}}</a>
           {{end}}
@@ -79,7 +87,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-3">
+    <div class="cv-photo">
       <picture >
         <source srcset="/img/bgs/me3_cropped.webp" type="image/webp">
         <source srcset="/img/bgs/me3_cropped.jpeg" type="image/jpeg">
@@ -101,10 +109,10 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-13">
-      <h4 class="fw-normal mb-1">{{i18n "resumeResumeRawWorkExperienceHeaderTextTR" | title}}</h4>
+    <div class="cv-main">
+      <h4 class="fw-normal mb-1">{{i18n "resumeResumeRawWorkExperienceHeaderTextTR" | partial "func/title.html"}}</h4>
       {{range sort .Site.Params.OwnerWorkExperience "period.from" "desc"}}
-      <h5 class="fw-medium">{{title (i18n .jobTitle)}} <span class="fw-normal">{{i18n "resumeResumeRawAtTextTR"}}</span>
+      <h5 class="fw-medium">{{partial "func/title.html" (i18n .jobTitle)}} <span class="fw-normal">{{i18n "resumeResumeRawAtTextTR"}}</span>
           <a href="{{.company.website}}" class=""> {{.company.name}}</a>
         </h5>
         <p class="mb-1">{{i18n .description}}</p>
@@ -118,13 +126,13 @@
       {{end}}
 
     </div>
-    <div class="col-5">
+    <div class="cv-side">
       <div class="row g-0">
-        <div class="col">
+        <div class="col-12">
           <div class="card border-0">
             <div class="card-body pt-0 ">
               <div class="">
-                <h4 class="card-title fw-normal text-dark mb-1">{{i18n "resumeResumeRawSkillsHeaderTextTR" | title}}</h4>
+                <h4 class="fw-normal text-dark mb-1">{{i18n "resumeResumeRawSkillsHeaderTextTR" | partial "func/title.html"}}</h4>
                 <div >
                   <ul class="list-group border-0">
                     {{range .Site.Params.ownerSkillsSet}}
@@ -142,16 +150,16 @@
           </div>
         </div>
 
-        <div class="col">
+        <div class="col-12">
           <div class="card border-0">
             <div class="card-body pt-0">
               <div class="">
-                <h4 class="card-title fw-normal text-dark mb-1">{{i18n "resumeResumeRawEducationHeaderTextTR" | title}}</h4>
+                <h4 class="fw-normal text-dark mb-1">{{i18n "resumeResumeRawEducationHeaderTextTR" | partial "func/title.html"}}</h4>
                 <ul class="list-group border-0">
                   {{ range .Site.Params.ownerEducation}}
                     <li class="list-group-item d-flex justify-content-between align-items-start border-0 pt-0 px-0 pb-1">
                       <div class=" me-auto">
-                        <b class="text-dark">{{i18n .title | title}}</b>
+                        <b class="text-dark">{{i18n .title | partial "func/title.html"}}</b>
                         <br>
                         <span class="fw-light text-dark">{{.institution}}
                           <br>{{.period}}
@@ -165,14 +173,14 @@
             </div>
           </div>
         </div>
-        <div class="col">
+        <div class="col-12">
           <div class="card border-0">
             <div class="card-body pt-0">
               <div class="">
-                <h4 class="card-title fw-normal text-dark mb-2">{{i18n "resumeResumeRawLangsHeaderTextTR" | title }}</h4>
+                <h4 class="fw-normal text-dark mb-2">{{i18n "resumeResumeRawLangsHeaderTextTR" | partial "func/title.html" }}</h4>
                 <ul class="ps-3">
                   {{range .Site.Params.OwnerLanguages}}
-                    <li class="text-dark">{{i18n .language | title}}</li>
+                    <li class="text-dark">{{i18n .language | partial "func/title.html"}}</li>
                   {{end}}
                 </ul>
               </div>
