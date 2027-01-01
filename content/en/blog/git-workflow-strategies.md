@@ -11,6 +11,17 @@ tags:
 - DevOps
 - Best Practices
 - Collaboration
+references:
+- title: "A successful Git branching model"
+  url: https://nvie.com/posts/a-successful-git-branching-model/
+- title: "GitHub flow"
+  url: https://docs.github.com/en/get-started/using-github/github-flow
+- title: "Trunk-Based Development"
+  url: https://trunkbaseddevelopment.com/
+- title: "Conventional Commits 1.0.0"
+  url: https://www.conventionalcommits.org/en/v1.0.0/
+- title: "About protected branches"
+  url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
 draft: true
 ---
 

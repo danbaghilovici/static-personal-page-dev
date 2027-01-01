@@ -10,6 +10,17 @@ tags:
 - Docker
 - Development
 - Tutorial
+references:
+- title: "Compose file reference"
+  url: https://docs.docker.com/reference/compose-file/
+- title: "Building best practices"
+  url: https://docs.docker.com/build/building/best-practices/
+- title: "Bind mounts"
+  url: https://docs.docker.com/engine/storage/bind-mounts/
+- title: "Merge Compose files"
+  url: https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+- title: "Manage secrets securely in Docker Compose"
+  url: https://docs.docker.com/compose/how-tos/use-secrets/
 draft: true
 ---
 

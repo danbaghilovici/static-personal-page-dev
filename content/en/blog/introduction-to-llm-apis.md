@@ -11,6 +11,17 @@ tags:
 - Backend
 - Tutorial
 - API
+references:
+- title: "Text generation, OpenAI API"
+  url: https://developers.openai.com/api/docs/guides/text
+- title: "Messages, Claude API"
+  url: https://platform.claude.com/docs/en/api/messages
+- title: "Prompt engineering overview"
+  url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- title: "Streaming messages"
+  url: https://platform.claude.com/docs/en/build-with-claude/streaming
+- title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+  url: https://arxiv.org/abs/2005.11401
 draft: true
 ---
 

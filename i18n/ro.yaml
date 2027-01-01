@@ -258,14 +258,30 @@ infoPageStackSectionBootstrapTextTR:
 infoPageStackSectionNetlifyTextTR:
   other: "Platforma <b>Netlify</b> oferă servicii moderne de găzduire care pun pe primul loc performanța, securitatea și publicarea fără complicații. Arhitectura sa modernă permite timpi de încărcare rapizi, scalare automată și integrare continuă, asigurând o experiență optimă pentru utilizatori. Datorită Netlify, mă pot concentra pe prezentarea portofoliului și a experienței mele, având încredere într-o infrastructură robustă și sigură."
 # LISTS & POSTS
-backToBlogTR:
-  other: 'Toate articolele'
+homeTR:
+  other: "Acasă"
+breadcrumbTR:
+  other: "Cale de navigare"
+codeCopyTR:
+  other: "Copiază codul"
+codeCopiedTR:
+  other: "Copiat"
+relatedPostsTR:
+  other: "Articole similare"
+backToTopTR:
+  other: "Înapoi sus"
 backToProjectsTR:
   other: 'Toate proiectele'
 postDateFormatTR:
   other: ':date_long'
 minReadTR:
   other: 'min de citit'
+paginationPageTR:
+  other: "Pagina"
+paginationPostsTR:
+  other: "Articolele {{ .From }}–{{ .To }} din {{ .Total }}"
+paginationProjectsTR:
+  other: "Proiectele {{ .From }}–{{ .To }} din {{ .Total }}"
 paginationLabelTR:
   other: 'Navigare între pagini'
 paginationPreviousTR:

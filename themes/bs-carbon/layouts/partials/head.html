@@ -15,7 +15,7 @@
       })();
     </script>
 
-    <title itemprop="name">{{ i18n .Site.Params.Title }}</title>
+    <title itemprop="name">{{ (partial "func/page-info.html" .).title }}</title>
     {{ partial "meta" . }}
     {{ partial "links" . }}
 

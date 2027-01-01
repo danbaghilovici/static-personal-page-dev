@@ -10,6 +10,17 @@ tags:
 - Backend
 - Web Development
 - Best Practices
+references:
+- title: "OWASP Top 10:2021"
+  url: https://top10.owasp.org/2021/
+- title: "Authorization Cheat Sheet"
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+- title: "SQL Injection Prevention Cheat Sheet"
+  url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+- title: "SSRF Prevention Cheat Sheet"
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+- title: "Content Security Policy (CSP)"
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
 draft: true
 ---
 

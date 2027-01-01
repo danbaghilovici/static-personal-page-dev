@@ -1,0 +1,17 @@
+{{- /* Carbon code snippet: language name, copy button, highlighted code.
+       Used by the highlight shortcode and by Markdown code blocks.
+       Params: code, lang, options (Hugo highlight options, optional). */ -}}
+{{- $names := dict "javascript" "JavaScript" "js" "JavaScript" "typescript" "TypeScript" "ts" "TypeScript" "tsx" "TSX" "jsx" "JSX"
+  "yaml" "YAML" "json" "JSON" "html" "HTML" "css" "CSS" "sql" "SQL" "ini" "INI" "toml" "TOML" "php" "PHP" -}}
+{{- $lang := .lang | default "text" -}}
+<div class="cds-snippet">
+  <div class="cds-snippet__bar">
+    <span>{{ if ne $lang "text" }}{{ index $names $lang | default (title $lang) }}{{ end }}</span>
+    <span class="cds-snippet__status" role="status"></span>
+    <button type="button" class="cds-snippet__copy" data-copied="{{ i18n "codeCopiedTR" }}" aria-label="{{ i18n "codeCopyTR" }}" title="{{ i18n "codeCopyTR" }}" hidden>
+      <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M28 10v18H10V10h18m0-2H10a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Z"/><path d="M4 18H2V4a2 2 0 0 1 2-2h14v2H4Z"/></svg>
+    </button>
+  </div>
+  {{ highlight (trim .code "\n\r") $lang (.options | default dict) }}
+</div>
+{{- "" -}}

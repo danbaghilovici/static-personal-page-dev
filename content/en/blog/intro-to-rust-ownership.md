@@ -10,6 +10,15 @@ tags:
 - Rust
 - Systems Programming
 - Tutorial
+references:
+- title: "What is ownership?"
+  url: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
+- title: "References and borrowing"
+  url: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html
+- title: "Validating references with lifetimes"
+  url: https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html
+- title: "Smart pointers"
+  url: https://doc.rust-lang.org/book/ch15-00-smart-pointers.html
 draft: true
 ---
 

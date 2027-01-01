@@ -1,56 +1,83 @@
 {{ define "main" }}
+{{- /* Article layout after Carbon for IBM.com: contents on the left, text on the right.
+       Front matter: description, tags, media (cover), references (list of title + url). */ -}}
 <main>
-  {{- /* ===== Article header ===== */ -}}
-  <header class="cds-hero" style="padding-block: clamp(2.5rem, 6vw, 4.5rem)">
+  {{- /* The cover fills the header behind the text, which then uses the dark theme in every theme. */}}
+  <header class="cds-hero cds-article-header{{ with .Params.media }} cds-article-header--cover" data-bs-theme="g100{{ end }}">
+    {{ with .Params.media }}
+    <picture class="cds-article-cover">
+      {{- /* Giphy keeps a still of every GIF; shown to visitors who prefer less motion. */ -}}
+      {{ if strings.HasSuffix . "/giphy.gif" }}<source media="(prefers-reduced-motion: reduce)" srcset="{{ replace . "/giphy.gif" "/giphy_s.gif" }}">{{ end }}
+      <img src="{{ . }}" alt="">
+    </picture>
+    {{ end }}
     <div class="container-xl">
-      {{ with .Site.GetPage "/blog" }}
-      <a class="btn btn-link cds-reveal cds-reveal-1" href="{{ .RelPermalink }}" style="min-width:auto">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(180deg)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        {{ i18n "backToBlogTR" }}
-      </a>
+      <nav aria-label="{{ i18n "breadcrumbTR" }}" class="cds-reveal cds-reveal-1">
+        <ol class="cds-breadcrumb">
+          <li><a href="{{ "/" | relLangURL }}">{{ i18n "homeTR" }}</a></li>
+          {{ with .Site.GetPage "/blog" }}<li><a href="{{ .RelPermalink }}">{{ i18n "headerBlogSectionTr" | partial "func/title.html" }}</a></li>{{ end }}
+        </ol>
+      </nav>
+      {{ with .Params.tags }}
+      <ul class="cds-tags cds-reveal cds-reveal-2" aria-label="{{ i18n "tagsTR" }}">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
       {{ end }}
-      <p class="cds-eyebrow mt-3 cds-reveal cds-reveal-2">{{ i18n "headerBlogSectionTr" | default "Blog" | partial "func/title.html" }}</p>
-      <h1 class="display-4 fw-light cds-reveal cds-reveal-2" style="max-width: 22ch">{{ .Title }}</h1>
-      <div class="cds-byline mt-4 cds-reveal cds-reveal-3">
-        <span>{{ .Date | time.Format (i18n "postDateFormatTR") }}</span>
-        <span>{{ .ReadingTime }} {{ i18n "minReadTR" }}</span>
-      </div>
+      <h1 class="cds-article-title cds-reveal cds-reveal-2">{{ .Title }}</h1>
+      {{ with .Description }}<p class="cds-article-lead cds-reveal cds-reveal-3">{{ . }}</p>{{ end }}
+      <p class="cds-article-meta cds-reveal cds-reveal-4">
+        {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "postDateFormatTR") }}</time> · {{ end -}}
+        {{ .ReadingTime }} {{ i18n "minReadTR" }}
+      </p>
     </div>
   </header>
 
-  {{ with .Params.media }}
-  <div class="container-xl mt-4 mt-lg-5">
-    <div class="cds-feature"><img src="{{ . }}" alt="{{ $.Title }}" loading="eager"></div>
-  </div>
-  {{ end }}
+  <div class="container-xl cds-article">
+    {{- /* On small screens the aside dissolves: contents go above the text, references below it. */ -}}
+    <div class="cds-article__aside">
+      {{ if gt (len (findRE "<li>" .TableOfContents)) 1 }}
+      <details class="cds-contents" id="contents" open>
+        <summary class="cds-aside-title">{{ i18n "onThisPageTR" }}</summary>
+        {{ replace .TableOfContents `<nav id="TableOfContents">` (printf `<nav aria-label="%s">` (i18n "onThisPageTR")) | safeHTML }}
+      </details>
+      <script>if (matchMedia("(max-width: 991.98px)").matches) document.getElementById("contents").open = false;</script>
+      {{ end }}
+      {{ with .Params.references }}
+      <section class="cds-references" aria-labelledby="references-title">
+        <h2 class="cds-aside-title" id="references-title">{{ i18n "referencesTR" }}</h2>
+        <ul>
+          {{ range . }}
+          {{- $url := . }}{{ $title := . }}
+          {{- if reflect.IsMap . }}{{ $url = .url }}{{ $title = .title | default .url }}{{ end }}
+          <li>
+            <a href="{{ $url }}">{{ $title }}&nbsp;<svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M26 28H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10v2H6v20h20V16h2v10a2 2 0 0 1-2 2Z"/><path d="M20 2v2h6.6L18 12.6l1.4 1.4L28 5.4V12h2V2H20Z"/></svg></a>
+            <span>{{ strings.TrimPrefix "www." (urls.Parse $url).Host }}</span>
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    </div>
 
-  {{- /* ===== Body + sidebar ===== */ -}}
-  <section class="container-xl cds-section">
-    <div class="row g-5">
-      <div class="col-12 col-lg-8">
-        <article class="cds-prose">{{ .Content }}</article>
-      </div>
-      <aside class="col-12 col-lg-4">
-        <div class="cds-article-sidebar">
-          {{ if .TableOfContents }}
-          <p class="cds-eyebrow">{{ i18n "onThisPageTR" }}</p>
-          <nav id="blogToc" class="cds-toc mb-5">{{ .TableOfContents }}</nav>
-          {{ end }}
-          {{ with .Params.references }}
-          <dl class="cds-metalist">
-            <div>
-              <dt>{{ i18n "referencesTR" }}</dt>
-              <dd>
-                <ul class="list-unstyled m-0 mt-1">
-                  {{ range . }}<li class="mb-2"><a class="small text-break" href="{{ . }}">{{ . }}</a></li>{{ end }}
-                </ul>
-              </dd>
-            </div>
-          </dl>
-          {{ end }}
-        </div>
-      </aside>
+    <article class="cds-article__body cds-prose">
+      {{- /* Wide tables scroll inside their own box. */ -}}
+      {{ replaceRE `(?s)(<table>.*?</table>)` `<div class="cds-table" tabindex="0">$1</div>` .Content | safeHTML }}
+    </article>
+  </div>
+
+  {{- $related := first 2 (where (.Site.RegularPages.Related .) "Section" "blog") }}
+  {{ if eq (len $related) 2 }}
+  <section class="container-xl cds-article cds-article--related" aria-labelledby="related-title">
+    <h2 class="cds-aside-title" id="related-title">{{ i18n "relatedPostsTR" }}</h2>
+    <div class="row g-3">
+      {{ range $related }}<div class="col-12 col-md-6">{{ partial "components/post-card.html" . }}</div>{{ end }}
     </div>
   </section>
+  {{ end }}
+
+  <a class="cds-back-to-top" href="#top" aria-label="{{ i18n "backToTopTR" }}" title="{{ i18n "backToTopTR" }}">
+    <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 4 6 14l1.4 1.4L15 7.8V28h2V7.8l7.6 7.6L26 14 16 4Z"/></svg>
+  </a>
 </main>
+<script defer src="{{ "js/blog-post.js" | relURL }}"></script>
 {{ end }}

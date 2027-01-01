@@ -258,14 +258,30 @@ infoPageStackSectionBootstrapTextTR:
 infoPageStackSectionNetlifyTextTR:
   other: "La plataforma <b>Netlify</b> ofrece servicios de alojamiento de vanguardia que priorizan el rendimiento, la seguridad y un despliegue sin complicaciones. Su arquitectura moderna permite tiempos de carga rápidos, escalado automático e integración continua para garantizar una experiencia de usuario óptima. Gracias a Netlify, puedo centrarme en presentar mi portafolio y mi experiencia, con la confianza de contar con una infraestructura robusta y segura."
 # LISTS & POSTS
-backToBlogTR:
-  other: 'Todas las publicaciones'
+homeTR:
+  other: "Inicio"
+breadcrumbTR:
+  other: "Ruta de navegación"
+codeCopyTR:
+  other: "Copiar código"
+codeCopiedTR:
+  other: "Copiado"
+relatedPostsTR:
+  other: "Artículos relacionados"
+backToTopTR:
+  other: "Volver arriba"
 backToProjectsTR:
   other: 'Todos los proyectos'
 postDateFormatTR:
   other: ':date_long'
 minReadTR:
   other: 'min de lectura'
+paginationPageTR:
+  other: "Página"
+paginationPostsTR:
+  other: "{{ .From }}–{{ .To }} de {{ .Total }} artículos"
+paginationProjectsTR:
+  other: "{{ .From }}–{{ .To }} de {{ .Total }} proyectos"
 paginationLabelTR:
   other: 'Navegación por páginas'
 paginationPreviousTR:

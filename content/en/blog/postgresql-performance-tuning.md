@@ -11,6 +11,17 @@ tags:
 - Database
 - Performance
 - Backend
+references:
+- title: "Indexes"
+  url: https://www.postgresql.org/docs/current/indexes.html
+- title: "Using EXPLAIN"
+  url: https://www.postgresql.org/docs/current/using-explain.html
+- title: "Routine vacuuming"
+  url: https://www.postgresql.org/docs/current/routine-vacuuming.html
+- title: "Table partitioning"
+  url: https://www.postgresql.org/docs/current/ddl-partitioning.html
+- title: "PgBouncer configuration"
+  url: https://www.pgbouncer.org/config.html
 draft: true
 ---
 

@@ -1,0 +1,2 @@
+{{- /* Replaces Hugo's own highlight shortcode and is used the same way: language first, then options. */ -}}
+{{- partial "components/code-snippet.html" (dict "code" .Inner "lang" (.Get 0) "options" (.Get 1)) -}}

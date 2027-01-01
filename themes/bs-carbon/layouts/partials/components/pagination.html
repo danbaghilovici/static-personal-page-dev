@@ -1,39 +1,38 @@
-<nav aria-label="{{ i18n "paginationLabelTR" }}" >
-    <ul class="pagination justify-content-center">
-        {{if .paginator.HasPrev}}
-            <li class="page-item">
-                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{sub .paginator.PageNumber 1}}" aria-label="{{ i18n "paginationPreviousTR" }}">
-                    <i class="bi bi-caret-left-fill"></i>
-                </a>
-            </li>
-        {{else}}
-            <li class="page-item">
-                <a class="page-link disabled" href="#" aria-label="{{ i18n "paginationPreviousTR" }}">
-                    <i class="bi bi-caret-left-fill"></i>
-                </a>
-            </li>
-        {{end}}
-        {{range (seq .paginator.TotalPages)}}
-            {{if eq . $.paginator.PageNumber}}
-                <li class="page-item"><a class="page-link active" href="{{$.ctx.ctx.Permalink}}page/{{.}}">{{.}}</a></li>
-            {{else}}
-                <li class="page-item"><a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{.}}">{{.}}</a></li>
-            {{end}}
-        {{end}}
-
-        {{if .paginator.HasNext}}
-            <li class="page-item">
-                <a class="page-link" href="{{$.ctx.ctx.Permalink}}page/{{add .paginator.PageNumber 1}}" aria-label="{{ i18n "paginationNextTR" }}">
-                    <i class="bi bi-caret-right-fill"></i>
-                </a>
-            </li>
-        {{else}}
-            <li class="page-item">
-                <a class="page-link disabled" href="#" aria-label="{{ i18n "paginationNextTR" }}">
-                    <i class="bi bi-caret-right-fill"></i>
-                </a>
-            </li>
-        {{end}}
-
-    </ul>
+{{- /* Carbon pagination bar: which items are shown on the left, page numbers on the right.
+       Left out when everything fits on one page.
+       Params: paginator, rangeLabel (i18n key that gets .From, .To and .Total). */ -}}
+{{- $p := .paginator -}}
+{{- if gt $p.TotalPages 1 -}}
+{{- $current := $p.PageNumber -}}
+{{- $to := math.Min (mul $current $p.PageSize) $p.TotalNumberOfElements | int -}}
+<nav class="cds-pagination" aria-label="{{ i18n "paginationLabelTR" }}">
+  <p class="cds-pagination__range">{{ i18n .rangeLabel (dict "From" (add (mul (sub $current 1) $p.PageSize) 1) "To" $to "Total" $p.TotalNumberOfElements) }}</p>
+  <ul class="cds-pagination__pages">
+    <li>
+      {{- if $p.HasPrev }}<a href="{{ $p.Prev.URL }}" rel="prev" aria-label="{{ i18n "paginationPreviousTR" }}">{{ else }}<span aria-hidden="true">{{ end -}}
+      <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 24 10 16 20 8z"/></svg>
+      {{- if $p.HasPrev }}</a>{{ else }}</span>{{ end -}}
+    </li>
+    {{- /* Up to seven pages are all listed; beyond that the first, the last and those around the current one. */ -}}
+    {{- $gap := false -}}
+    {{- range $p.Pagers -}}
+      {{- $n := .PageNumber -}}
+      {{- $near := and (ge $n (sub $current 1)) (le $n (add $current 1)) -}}
+      {{- /* "…" never stands for a single page: show that page instead. */ -}}
+      {{- $single := or (and (eq $n 2) (eq $current 4)) (and (eq $n (sub $p.TotalPages 1)) (eq $current (sub $p.TotalPages 3))) -}}
+      {{- if or $single (le $p.TotalPages 7) (eq $n 1) (eq $n $p.TotalPages) $near -}}
+        {{- $gap = false }}
+    <li><a href="{{ .URL }}" aria-label="{{ i18n "paginationPageTR" }} {{ $n }}"{{ if eq $n $current }} aria-current="page"{{ end }}>{{ $n }}</a></li>
+      {{- else if not $gap -}}
+        {{- $gap = true }}
+    <li><span>…</span></li>
+      {{- end -}}
+    {{- end }}
+    <li>
+      {{- if $p.HasNext }}<a href="{{ $p.Next.URL }}" rel="next" aria-label="{{ i18n "paginationNextTR" }}">{{ else }}<span aria-hidden="true">{{ end -}}
+      <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m12 8 10 8-10 8z"/></svg>
+      {{- if $p.HasNext }}</a>{{ else }}</span>{{ end -}}
+    </li>
+  </ul>
 </nav>
+{{- end -}}

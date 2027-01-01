@@ -11,6 +11,15 @@ tags:
 - Performance
 - Redis
 - Backend
+references:
+- title: "Cache-Aside pattern"
+  url: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+- title: "Caching challenges and strategies"
+  url: https://builder.aws.com/content/3K9TeXp6strMiJ4vhakpRD7BQWO/caching-challenges-and-strategies
+- title: "HTTP caching"
+  url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+- title: "Key eviction in Redis"
+  url: https://redis.io/docs/latest/develop/reference/eviction/
 draft: true
 ---
 
