@@ -14,16 +14,31 @@
     </a>
     {{- /* Shows the resume as printed: exactly one A4 sheet. Too wide for small
            screens, which get the PDF only. */ -}}
-    <iframe
-      id="resume-iframe"
-      title="{{ i18n "resumeResumeHeaderTextTR" | partial "func/title.html" }}"
-      sandbox
-      loading="lazy"
-      scrolling="no"
-      style="width: 210mm; height: 297mm; pointer-events: none"
-      class="d-none d-lg-block mt-5"
-      src="{{ absLangURL "/" }}resume-raw">
-    </iframe>
+    <script>
+      // The skeleton covers the iframe and fades out once the resume is there.
+      function resumeLoaded(iframe) {
+        const skeleton = iframe.nextElementSibling;
+        if (!skeleton) return;
+        iframe.parentElement.removeAttribute("aria-busy");
+        skeleton.animate({ opacity: [1, 0] }, { duration: 400, easing: "cubic-bezier(0.2, 0, 0.38, 0.9)" })
+          .onfinish = () => skeleton.remove();
+      }
+    </script>
+    <div class="d-none d-lg-block position-relative mt-5" style="width: 210mm; height: 297mm" aria-busy="true">
+      <iframe
+        id="resume-iframe"
+        title="{{ i18n "resumeResumeHeaderTextTR" | partial "func/title.html" }}"
+        sandbox
+        loading="lazy"
+        scrolling="no"
+        style="width: 210mm; height: 297mm; pointer-events: none"
+        class="d-block"
+        onload="resumeLoaded(this)"
+        src="{{ absLangURL "/" }}resume-raw">
+      </iframe>
+      {{- partial "components/resume-skeleton.html" . }}
+    </div>
+    <noscript><style>.cds-resume-skeleton { display: none }</style></noscript>
   </section>
 </main>
 {{ end }}

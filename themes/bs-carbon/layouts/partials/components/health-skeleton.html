@@ -1,0 +1,118 @@
+{{- /* Loading state of one health section, shown until js/health.js draws the data.
+       Follows carbondesignsystem.com/patterns/loading-pattern: cards, headings and labels are
+       there from the start, and only the values and charts are skeletons. The grid and sizes
+       match health.js, so nothing moves when the data arrives.
+       Context: "sleep" | "heart" | "training" | "steps". */ -}}
+{{- if eq . "sleep" -}}
+<div class="row g-3 g-lg-4">
+  <div class="col-12 col-lg-5">
+    {{ partial "inline/hx-card.html" (dict "title" "lastNight" "sub" true "hero" "timeAsleep" "stats" (slice (dict "label" "bedtime") (dict "label" "wakeUp"))) }}
+  </div>
+  <div class="col-12 col-lg-7">
+    {{ partial "inline/hx-card.html" (dict "title" "sleepStages" "sub" true "chart" "stages" "legend" true) }}
+  </div>
+</div>
+<div class="hx-sub-head"><h3>{{ partial "inline/hx-text.html" "last30Nights" }}</h3><p class="hx-meta">{{ partial "inline/hx-bar.html" "18rem" }}</p></div>
+<div class="row g-3 g-lg-4">
+  <div class="col-12 col-lg-6">
+    {{ partial "inline/hx-card.html" (dict "title" "sleepDuration" "stats" (slice (dict "label" "averageDuration")) "chart" "xy" "legend" true) }}
+  </div>
+  <div class="col-12 col-lg-6">
+    {{ partial "inline/hx-card.html" (dict "title" "bedtimeAndWakeUp" "stats" (slice (dict "label" "averageBedtime") (dict "label" "averageWakeUp")) "chart" "xy" "legend" true) }}
+  </div>
+</div>
+{{- else if eq . "heart" -}}
+{{- /* Which metrics have data is only known later, so the titles are skeletons too. */ -}}
+<div class="row g-3 g-lg-4">
+  {{- range seq 3 }}
+  <div class="col-12 col-md-6 col-lg-4">
+    {{ partial "inline/hx-card.html" (dict "split" true "stats" (slice (dict "label" "latestMeasurement" "size" "lg" "note" true) (dict "label" "periodAverage")) "chart" "xy") }}
+  </div>
+  {{- end }}
+</div>
+{{- else if eq . "training" -}}
+{{ partial "inline/hx-card.html" (dict "title" "everyDay" "chart" "heat" "legend" true) }}
+<div class="row g-3 g-lg-4 mt-0">
+  <div class="col-12 col-lg-7">
+    <div class="card hx-card"><div class="card-body">
+      <h3 class="hx-card-title">{{ partial "inline/hx-text.html" "recentActivities" }}</h3>
+      <ul class="hx-timeline">
+        {{- range seq 8 }}
+        {{- /* Eight activities usually cover about three days. */ -}}
+        {{- if in (slice 1 4 7) . }}<li class="hx-timeline-day">{{ partial "inline/hx-bar.html" "6rem" }}</li>{{ end }}
+        <li class="hx-activity">
+          <span class="hx-activity-icon cds-skeleton"></span>
+          <span class="d-block"><span class="hx-activity-name d-block">{{ partial "inline/hx-bar.html" "5rem" }}</span><span class="hx-activity-meta">{{ partial "inline/hx-bar.html" "10rem" }}</span></span>
+          <span class="hx-activity-bar"><span class="hx-meter cds-skeleton"></span></span>
+        </li>
+        {{- end }}
+      </ul>
+    </div></div>
+  </div>
+  <div class="col-12 col-lg-5">
+    <div class="card hx-card h-auto"><div class="card-body">
+      <h3 class="hx-card-title">{{ partial "inline/hx-text.html" "bySport" }}</h3>
+      <p class="hx-card-sub">{{ partial "inline/hx-text.html" "last12Months" }}</p>
+      <div class="mt-3">
+        {{- range seq 3 }}
+        <div class="hx-sport">
+          <div class="hx-sport-head"><span class="hx-sport-name">{{ partial "inline/hx-bar.html" "8rem" }}</span><span class="hx-sport-total">{{ partial "inline/hx-bar.html" "3rem" }}</span></div>
+          <div class="hx-meter cds-skeleton"></div>
+          <div class="hx-activity-meta mt-1">{{ partial "inline/hx-bar.html" "5rem" }}</div>
+        </div>
+        {{- end }}
+      </div>
+    </div></div>
+  </div>
+</div>
+{{- else if eq . "steps" -}}
+<div class="row g-3 g-lg-4">
+  <div class="col-12 col-lg-5 d-flex flex-column gap-3 gap-lg-4">
+    <div>{{ partial "inline/hx-card.html" (dict "sub" true "hero" true) }}</div>
+    <div class="flex-grow-1">{{ partial "inline/hx-card.html" (dict "title" "monthlySteps" "subText" "last12MonthsCompleted" "chart" "xy" "note" "gapsNote") }}</div>
+  </div>
+  <div class="col-12 col-lg-7">
+    {{ partial "inline/hx-card.html" (dict "title" "dailySteps" "sub" true "stats" (slice (dict "label" "averageDailySteps" "size" "lg") (dict "label" "vsPrevious30Days") (dict "label" "totalSteps") (dict "label" "highestDay" "note" true)) "chart" "daily" "note" "dashNote") }}
+  </div>
+  <div class="col-12">
+    {{ partial "inline/hx-card.html" (dict "title" "stepHeatmap" "subText" "last365Days" "stats" (slice (dict "label" "averageDailySteps" "size" "lg") (dict "label" "totalSteps") (dict "label" "highestDay" "note" true) (dict "label" "daysRecorded")) "chart" "heat" "legend" true) }}
+  </div>
+</div>
+{{- end -}}
+
+{{- /* A text of the health page: "lastNight" is healthLastNightTR. */ -}}
+{{- define "partials/inline/hx-text.html" }}{{ i18n (printf "health%sTR" (strings.FirstUpper .)) }}{{ end -}}
+
+{{- /* A bar in place of one line of text. Context: its width. */ -}}
+{{- define "partials/inline/hx-bar.html" }}<span class="cds-skeleton cds-skeleton--text" style="width: {{ . }}"></span>{{ end -}}
+
+{{- /* Same markup as card() and stat() in health.js.
+       title, subText, note, hero, stats[].label: text names; sub, legend, split, stats[].note: switches. */ -}}
+{{- define "partials/inline/hx-card.html" -}}
+<div class="card hx-card"><div class="card-body">
+  <h3 class="hx-card-title">{{ with .title }}{{ partial "inline/hx-text.html" . }}{{ else }}{{ partial "inline/hx-bar.html" "10rem" }}{{ end }}</h3>
+  {{- with .subText }}<p class="hx-card-sub">{{ partial "inline/hx-text.html" . }}</p>{{ end }}
+  {{- if .sub }}<p class="hx-card-sub">{{ partial "inline/hx-bar.html" "8rem" }}</p>{{ end }}
+  {{- with .hero }}
+  <div class="mt-3"><div class="hx-stat">
+    <div class="hx-stat-value hx-stat-value--hero">{{ partial "inline/hx-bar.html" "4em" }}</div>
+    {{- if ne . true }}<div class="hx-stat-note">{{ partial "inline/hx-text.html" . }}</div>{{ end }}
+  </div></div>
+  {{- end }}
+  {{- with .stats }}
+  {{- if $.hero }}<div class="hx-divider"></div>{{ end }}
+  <div class="hx-stats{{ if $.hero }} mt-0{{ end }}{{ if $.split }} hx-stats--split{{ end }}">
+    {{- range . }}
+    <div class="hx-stat">
+      <div class="hx-stat-label">{{ partial "inline/hx-text.html" .label }}</div>
+      <div class="hx-stat-value{{ with .size }} hx-stat-value--{{ . }}{{ end }}">{{ partial "inline/hx-bar.html" "2.4em" }}</div>
+      {{- if .note }}<div class="hx-stat-note">{{ partial "inline/hx-bar.html" "7rem" }}</div>{{ end }}
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+  {{- with .chart }}<div class="hx-chart hx-chart--{{ . }} cds-skeleton"></div>{{ end }}
+  {{- with .note }}<p class="hx-card-note">{{ partial "inline/hx-text.html" . }}</p>{{ end }}
+  {{- if .legend }}<div class="hx-legend{{ if eq .chart "heat" }} hx-legend--end{{ end }}">{{ partial "inline/hx-bar.html" "12rem" }}</div>{{ end }}
+</div></div>
+{{- end -}}

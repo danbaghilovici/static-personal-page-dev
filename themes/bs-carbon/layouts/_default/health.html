@@ -8,7 +8,8 @@
       <p class="cds-eyebrow cds-reveal cds-reveal-1">{{ i18n "healthPageEyebrowTR" }}</p>
       <h1 class="display-3 fw-light cds-reveal cds-reveal-2">{{ i18n "healthPageTitleTR" }}</h1>
       <p class="lead text-body-secondary cds-reveal cds-reveal-3" style="max-width: 56ch">{{ i18n "healthPageLeadTR" }}</p>
-      <p class="cds-mono small text-body-secondary mb-0 mt-3 cds-reveal cds-reveal-4" data-hx="sync">&nbsp;</p>
+      <p class="cds-mono small text-body-secondary mb-0 mt-3 cds-reveal cds-reveal-4" data-hx="sync"><span class="cds-skeleton cds-skeleton--text" style="width: 15rem"></span></p>
+      <p class="visually-hidden" role="status" data-hx="status"></p>
     </div>
   </section>
 
@@ -16,10 +17,10 @@
   <section class="container-xl hx-section" aria-labelledby="hx-sleep-title">
     <div class="hx-section-head">
       <h2 id="hx-sleep-title" class="h1 fw-light mb-0">{{ i18n "healthSleepTR" }}</h2>
-      <p class="hx-meta" data-hx="sleep-meta"></p>
+      <p class="hx-meta" data-hx="sleep-meta"><span class="cds-skeleton cds-skeleton--text" style="width: 8rem"></span></p>
     </div>
-    <div data-hx="sleep">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthSleepTR")) }}</p><div class="hx-skeleton"></div></div></div>
+    <div data-hx="sleep" aria-busy="true">
+      {{ partial "components/health-skeleton.html" "sleep" }}
     </div>
   </section>
 
@@ -27,10 +28,10 @@
   <section class="container-xl hx-section" aria-labelledby="hx-heart-title">
     <div class="hx-section-head">
       <h2 id="hx-heart-title" class="h1 fw-light mb-0">{{ i18n "healthHeartTR" }}</h2>
-      <p class="hx-meta" data-hx="heart-meta"></p>
+      <p class="hx-meta" data-hx="heart-meta"><span class="cds-skeleton cds-skeleton--text" style="width: 18rem"></span></p>
     </div>
-    <div data-hx="heart">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthHeartTR")) }}</p><div class="hx-skeleton"></div></div></div>
+    <div data-hx="heart" aria-busy="true">
+      {{ partial "components/health-skeleton.html" "heart" }}
     </div>
   </section>
 
@@ -38,10 +39,10 @@
   <section class="container-xl hx-section" aria-labelledby="hx-training-title">
     <div class="hx-section-head">
       <h2 id="hx-training-title" class="h1 fw-light mb-0">{{ i18n "healthTrainingTR" }}</h2>
-      <p class="hx-meta" data-hx="training-meta"></p>
+      <p class="hx-meta" data-hx="training-meta"><span class="cds-skeleton cds-skeleton--text" style="width: 18rem"></span></p>
     </div>
-    <div data-hx="training">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthTrainingTR")) }}</p><div class="hx-skeleton"></div></div></div>
+    <div data-hx="training" aria-busy="true">
+      {{ partial "components/health-skeleton.html" "training" }}
     </div>
   </section>
 
@@ -49,10 +50,10 @@
   <section class="container-xl hx-section" aria-labelledby="hx-steps-title">
     <div class="hx-section-head">
       <h2 id="hx-steps-title" class="h1 fw-light mb-0">{{ i18n "healthStepsTR" }}</h2>
-      <p class="hx-meta" data-hx="steps-meta"></p>
+      <p class="hx-meta" data-hx="steps-meta"><span class="cds-skeleton cds-skeleton--text" style="width: 10rem"></span></p>
     </div>
-    <div data-hx="steps">
-      <div class="card hx-card"><div class="card-body"><p class="hx-muted mb-3" role="status">{{ replace (i18n "healthLoadingTR") "{section}" (lower (i18n "healthStepsTR")) }}</p><div class="hx-skeleton"></div></div></div>
+    <div data-hx="steps" aria-busy="true">
+      {{ partial "components/health-skeleton.html" "steps" }}
     </div>
   </section>
 
@@ -63,7 +64,7 @@
 {{- /* Texts used by health.js: "noData" here is healthNoDataTR in i18n/*.yaml. Plural forms a language doesn't have are left out. */ -}}
 {{- $texts := dict }}
 {{- range slice
-    "sleep" "heart" "training" "steps" "notConfigured" "unavailable" "renderError" "lastSync" "timezoneNote"
+    "sleep" "heart" "training" "steps" "notConfigured" "loading" "unavailable" "renderError" "lastSync" "timezoneNote"
     "noData" "last12Months" "noSleepData" "lastNight" "lastNightOn" "timeAsleep" "asleep" "bedtime" "wakeUp"
     "sleepStages" "sleepStagesTimeline" "noStageData" "stageAwake" "stageRem" "stageLight" "stageDeep"
     "last30Nights" "nightsRecorded" "sleepDuration" "sleepDurationChart" "averageDuration" "average"
