@@ -1,4 +1,4 @@
-/* Blog post page: copy buttons, current section in the contents, back to top.
+/* Blog post and project pages: copy buttons, current section in the contents, back to top.
    The page is complete without it. */
 (function () {
   "use strict";

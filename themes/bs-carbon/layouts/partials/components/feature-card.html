@@ -1,0 +1,13 @@
+{{- /* Carbon feature card, large: image on the left, text on the right; stacked on phones.
+       Context (.) = a portfolio page. The first tag is the line above the title. */ -}}
+{{- $tags := .Params.tags | default .Params.keywords | default slice -}}
+<a class="card cds-feature-card" href="{{ .RelPermalink }}">
+  {{ with .Params.media }}{{ partial "components/cover.html" (dict "src" . "class" "cds-feature-card__image" "lazy" true) }}{{ end }}
+  <div class="cds-feature-card__content">
+    {{ with first 1 $tags }}<p class="cds-feature-card__eyebrow">{{ index . 0 | strings.FirstUpper }}</p>{{ end }}
+    <h2 class="cds-feature-card__title">{{ .Title }}</h2>
+    {{ with .Description }}<p class="cds-feature-card__copy">{{ . }}</p>{{ end }}
+    {{ if gt (len $tags) 1 }}<div class="cds-feature-card__tags">{{ range first 3 (after 1 $tags) }}<span class="badge">{{ . }}</span>{{ end }}</div>{{ end }}
+    {{ partial "components/card-cta.html" (i18n "projectViewTR") }}
+  </div>
+</a>

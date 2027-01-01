@@ -1,52 +1,68 @@
 ---
+# Mock: the date, the links, "The challenge" and "How it works" are made up.
 title: FitTrack Pro
 slug: fittrack-pro-ionic-app
 description: Cross-platform fitness tracking mobile app built with Ionic and Angular for iOS and Android.
 media: https://media.giphy.com/media/l0HlNQ03J5JxX6lva/giphy.gif
 keywords: [ionic, mobile, angular, fitness, cross-platform]
+date: 2026-01-16
+tags: [Mobile, Ionic, Angular, Fitness]
+projectLinks:
+  projectSectionSideMenuHeaderDownloadsTr:
+    googlePlayStoreDownloadLinkTr: https://example.com/fittrack/play
+  projectSectionSideMenuHeaderLinksTr:
+    projectSectionLinkMainPageLinkTr: https://example.com/fittrack
 draft: true
 ---
 
 ## Overview
 
-FitTrack Pro is a feature-rich fitness tracking application built with Ionic Framework and Angular. The app provides workout tracking, progress analytics, and social features, all from a single codebase deployed to iOS and Android.
+FitTrack Pro is a fitness app for iOS and Android with workout tracking, progress charts and challenges with friends. Both versions come from a single codebase.
 
-## Key Features
+## The challenge
 
-### Workout Tracking
-- 200+ pre-built exercises with video demonstrations
-- Custom workout builder with sets, reps, and rest timers
-- GPS tracking for running, cycling, and outdoor activities
-- Apple Watch and Wear OS companion apps
+Gyms are often in basements, and basements have no signal. Most fitness apps need a connection to save a set, so people went back to writing in notebooks.
 
-### Progress Analytics
-- Visual progress charts for weight, strength, and cardio metrics
-- Weekly and monthly performance summaries
-- Body measurement tracking with photo comparisons
-- Personal records and achievement badges
+The app had to work fully offline, and a small team had to be able to maintain it for two platforms.
 
-### Social Features
-- Challenge friends to weekly fitness competitions
-- Share workouts and achievements to the community feed
-- Join group challenges with global leaderboards
-- In-app messaging and workout buddy matching
+## Features
 
-### Offline Support
-- Full offline functionality with local SQLite storage
-- Background sync when connection is restored
-- Offline workout logging and timer features
+### Workout tracking {.bi-activity}
 
-## Technical Stack
+Over 200 exercises with videos, a builder for your own workouts, and GPS for running and cycling.
 
-- **Framework**: Ionic 7 with Angular 17
-- **State Management**: NgRx for predictable state handling
-- **Backend**: Node.js with Express, PostgreSQL database
-- **Authentication**: Firebase Auth with social login support
-- **Push Notifications**: Firebase Cloud Messaging
-- **Analytics**: Mixpanel for user behavior tracking
+### Progress {.bi-graph-up}
+
+Charts for weight, strength and cardio, weekly summaries and personal records.
+
+### Friends and challenges {.bi-people}
+
+Weekly competitions, shared workouts and group challenges with leaderboards.
+
+### Works offline {.bi-wifi-off}
+
+Everything is saved on the phone first and synchronised when there is a connection.
+
+## How it works
+
+Every change is saved on the phone first, so the app never waits for a connection. A queue keeps the changes that still have to be sent:
+
+1. The set is saved in a local SQLite database
+2. The change is added to the queue
+3. When there is a connection, the queue is sent to the server
+4. If the same workout was edited on two devices, the newest version of each set is kept
 
 ## Results
 
-- 50,000+ downloads across App Store and Google Play
-- 4.7 star average rating from user reviews
-- 85% user retention rate after 30 days
+- **50,000+** downloads on the App Store and Google Play
+- **4.7** stars on average
+- **85%** of users still active after 30 days
+
+## Technology
+
+- **App:** Ionic 7 with Angular 17
+- **State:** NgRx
+- **Backend:** Node.js with Express and PostgreSQL
+- **Sign-in:** Firebase Auth with social login
+- **Notifications:** Firebase Cloud Messaging
+- **Analytics:** Mixpanel

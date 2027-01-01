@@ -73,9 +73,9 @@ footerPrintTr:
 googleplaystoredownloadlinktr:
   other: play store
 fdroiddownloadlinktr:
-  other: f droid
+  other: F-Droid
 githubdownloadlinktr:
-  other: git hub
+  other: GitHub
 projectsectionsidemenuheaderdownloadstr:
   other: download links
 projectsectionsidemenuheadersourcetr:
@@ -335,18 +335,26 @@ contactReachDirectlyTR:
   other: 'Or reach me directly'
 locationTR:
   other: 'Location'
-backToProjectsTR:
-  other: 'All projects'
-caseStudyTR:
-  other: 'Case study'
+projectOverviewTR:
+  other: "Overview"
+projectChallengeTR:
+  other: "The challenge"
+projectFeaturesTR:
+  other: "Features"
+projectHowTR:
+  other: "How it works"
+projectResultsTR:
+  other: "Results"
+projectStackTR:
+  other: "Technology"
 tagsTR:
   other: 'Tags'
 aboutHeroCTAWorkTextTR:
   other: 'Explore my work'
-projectViewCaseStudyTR:
-  other: 'View case study'
 themeSwitcherLabelTR:
   other: 'Choose color theme'
+projectViewTR:
+  other: "View project"
 readMoreTR:
   other: 'Read more'
 viewAllProjectsTR:

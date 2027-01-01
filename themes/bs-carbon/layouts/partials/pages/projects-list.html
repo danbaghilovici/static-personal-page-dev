@@ -24,12 +24,8 @@
 ) }}
 <section class="container-xl cds-section">
   {{ if gt (len $projects) 0 }}
-  {{ $paginator := .ctx.Paginate $projects 9 }}
-  <div class="row g-0">
-    {{ range $paginator.Pages }}
-    <div class="col-12 col-md-6 col-lg-4">{{ partial "components/project-card.html" . }}</div>
-    {{ end }}
-  </div>
+  {{ $paginator := .ctx.Paginate $projects 3 }}
+  {{ range $paginator.Pages }}{{ partial "components/feature-card.html" . }}{{ end }}
   {{- partial "components/pagination" (dict "paginator" $paginator "rangeLabel" "paginationProjectsTR") -}}
   {{ else }}
   {{- $githubURL := "" -}}

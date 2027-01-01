@@ -295,7 +295,7 @@ html {
 .cds-article__body {
   order: 1;
 }
-.cds-references {
+.cds-link-list {
   order: 2;
 }
 .cds-article--related {
@@ -358,27 +358,27 @@ html {
   color: var(--bs-body-color);
   font-weight: 600;
 }
-.cds-references ul {
+.cds-link-list ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.cds-references li {
+.cds-link-list li {
   padding-block: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.29;
 }
-.cds-references a {
+.cds-link-list a {
   color: var(--cds-link);
   text-decoration: none;
 }
-.cds-references a:hover {
+.cds-link-list a:hover {
   text-decoration: underline;
 }
-.cds-references svg {
+.cds-link-list svg {
   vertical-align: text-bottom;
 }
-.cds-references span {
+.cds-link-list span {
   display: block;
   margin-top: 0.125rem;
   color: var(--bs-secondary-color);
@@ -393,7 +393,7 @@ html {
   .cds-contents summary::-webkit-details-marker {
     display: none;
   }
-  .cds-contents + script + .cds-references {
+  .cds-link-list:not(:first-child) {
     margin-top: 2rem;
   }
 }
@@ -662,4 +662,206 @@ html {
   width: 1rem;
   height: 4px;
   background: var(--cds-link);
+}
+
+/* ---------- call to action of every card: components/card-cta.html ---------- */
+.cds-card-link {
+  align-self: flex-end;
+  gap: 0.5rem;
+}
+.cds-card-link .cds-arrow {
+  flex: none;
+}
+
+/* ==========================================================================
+   Feature card — Carbon for IBM.com feature card, large. One per row, stacked
+   without gaps like the card grids. 16:9 instead of Carbon's square image, so
+   two fit on a screen.
+   ========================================================================== */
+.cds-feature-card {
+  isolation: isolate;
+  height: auto;
+  overflow: hidden;
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+.cds-feature-card__image {
+  position: relative;
+  z-index: -1; /* below the focus outline of the card */
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.cds-feature-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cds-feature-card__content {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+.cds-feature-card__eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  line-height: 1.29;
+}
+.cds-feature-card__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.cds-feature-card__copy {
+  max-width: 60ch;
+  margin: 1rem 0 0;
+  line-height: 1.5;
+}
+.cds-feature-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  .cds-feature-card {
+    flex-direction: row;
+  }
+  .cds-feature-card__image {
+    flex: 0 0 50%;
+  }
+  .cds-feature-card__content {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .cds-feature-card__content {
+    padding: 2rem;
+  }
+  .cds-feature-card__title {
+    font-size: 1.75rem;
+    line-height: 1.29;
+  }
+  .cds-feature-card__copy {
+    margin-top: 2rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cds-feature-card__image img {
+    transition: transform 0.4s var(--cds-ease);
+  }
+  .cds-feature-card:hover .cds-feature-card__image img {
+    transform: scale(1.05);
+  }
+}
+
+/* ==========================================================================
+   Project page — the blog post layout, with sections after Carbon for IBM.com:
+   content block, content items with icons, callout data and structured list.
+   The sections are plain Markdown: see layouts/portfolio/single.html.
+   ========================================================================== */
+/* On small screens the links come before the text: they are what visitors look for. */
+.cds-article--project .cds-link-list {
+  order: 0;
+}
+.cds-article--project .cds-article__body section + section {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--bs-border-color);
+}
+.cds-article--project .cds-article__body h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.25;
+}
+.cds-article__body section > * + * {
+  margin-top: 1rem;
+}
+.cds-article__body section > * {
+  margin-bottom: 0;
+}
+.cds-article__body section > h3 {
+  margin-top: 2rem;
+}
+.cds-article__body section > :is(.cds-snippet, .cds-table, blockquote) {
+  margin-block: 1.5rem;
+}
+.cds-article__body section > :last-child {
+  margin-bottom: 0;
+}
+
+/* Features: "### Title {.bi-icon}" and a text, two next to each other. */
+.cds-article__body section > .cds-content-items {
+  display: grid;
+  gap: 2.5rem 2rem;
+  margin-top: 2rem;
+}
+.cds-article__body .cds-content-items > div > * {
+  margin: 0;
+}
+.cds-article__body .cds-content-items > div > * + * {
+  margin-top: 0.5rem;
+}
+.cds-content-items h3[class*="bi-"]::before {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--cds-link);
+  font-size: 2rem;
+}
+
+/* Results: "- **Number** what it means". */
+.cds-article__body .cds-project-results > ul {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.cds-project-results > ul > li {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.29;
+}
+.cds-project-results > ul > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.5rem, 5vw, 3.375rem);
+  line-height: 1.1;
+}
+
+/* Technology: "- **Part:** what it uses". */
+.cds-article__body .cds-project-technology > ul {
+  margin-top: 2rem;
+  padding: 0;
+  border-top: 1px solid var(--bs-border-color);
+  list-style: none;
+}
+.cds-project-technology > ul > li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.cds-project-technology > ul > li > strong:first-child {
+  display: block;
+}
+@media (min-width: 576px) {
+  .cds-article__body section > .cds-content-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cds-article__body .cds-project-results > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cds-project-technology > ul > li {
+    padding-left: 28%;
+  }
+  .cds-project-technology > ul > li > strong:first-child {
+    position: absolute;
+    left: 0;
+    width: 26%;
+  }
 }

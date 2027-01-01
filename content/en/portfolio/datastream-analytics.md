@@ -1,43 +1,71 @@
 ---
+# Mock: the date, the links, "The challenge" and "How it works" are made up.
 title: DataStream Analytics
 slug: datastream-analytics
 description: Real-time data analytics platform for processing and visualizing streaming data at scale.
 media: https://media.giphy.com/media/3oKIPEqDGUULpEU0aQ/giphy.gif
 keywords: [analytics, big-data, visualization, streaming, dashboard]
+date: 2026-05-22
+tags: [Analytics, Streaming, Go, React]
+projectLinks:
+  projectSectionSideMenuHeaderLinksTr:
+    projectSectionLinkMainPageLinkTr: https://example.com/datastream
+  projectSectionSideMenuHeaderSourceTr:
+    githubDownloadLinkTr: https://example.com/datastream/source
 draft: true
 ---
 
 ## Overview
 
-DataStream Analytics is a powerful real-time data platform designed to process, analyze, and visualize streaming data from multiple sources. Built for enterprises that need instant insights from their data pipelines.
+DataStream Analytics processes, analyses and displays streaming data from many sources as it arrives. It is built for companies that can't wait for a nightly report.
 
-## Key Features
+## The challenge
 
-### Stream Processing Engine
-- Process millions of events per second with sub-millisecond latency
-- Support for Apache Kafka, AWS Kinesis, and custom data sources
-- Built-in data transformation and enrichment pipelines
+Reports were built from a copy of the data made every night. By the time someone noticed a problem, it was already a day old.
 
-### Interactive Dashboards
-- Drag-and-drop dashboard builder with 50+ visualization types
-- Real-time chart updates without page refresh
-- Customizable alerts and threshold notifications
+Running the same queries more often wasn't an option, because they slowed down the systems that customers were using.
 
-### Data Connectors
-- Native integrations with PostgreSQL, MongoDB, Elasticsearch, and more
-- REST API for custom data ingestion
-- Automated schema detection and data mapping
+## Features
 
-## Technical Stack
+### Stream processing {.bi-lightning-charge}
 
-- **Backend**: Go microservices with gRPC communication
-- **Stream Processing**: Apache Flink for distributed processing
-- **Storage**: TimescaleDB for time-series data, Redis for caching
-- **Frontend**: React with D3.js for visualizations
-- **Infrastructure**: Kubernetes on AWS with auto-scaling
+Handles millions of events per second from Apache Kafka, AWS Kinesis and custom sources, and cleans them on the way.
+
+### Interactive dashboards {.bi-bar-chart-line}
+
+Build a dashboard by dragging from over 50 chart types. Charts update without reloading the page.
+
+### Data connectors {.bi-plug}
+
+Connects to PostgreSQL, MongoDB and Elasticsearch, and recognises the structure of the data by itself.
+
+### Alerts {.bi-bell}
+
+Set a limit on any chart and get a message when it is crossed.
+
+## How it works
+
+Every event goes through the same four steps:
+
+| Step | What happens | Runs on |
+|------|--------------|---------|
+| Collect | Events arrive and are stored in order | Kafka |
+| Clean | Fields are checked, renamed and completed | Flink |
+| Combine | Totals are updated for each time window | Flink |
+| Show | New totals are sent to open dashboards | Go, WebSocket |
+
+Dashboards read the finished totals and never touch the source systems. That keeps them fast, however many people are looking.
 
 ## Results
 
-- Reduced data latency from minutes to milliseconds for client reporting
-- Processed over 10 billion events daily for enterprise customers
-- 99.99% uptime with zero data loss guarantee
+- **10 billion** events processed every day
+- **99.99%** uptime, with no data lost
+- **< 1 ms** to process an event
+
+## Technology
+
+- **Backend:** Go microservices that communicate over gRPC
+- **Stream processing:** Apache Flink
+- **Storage:** TimescaleDB for time series, Redis for caching
+- **Frontend:** React with D3.js
+- **Infrastructure:** Kubernetes on AWS, scaling automatically

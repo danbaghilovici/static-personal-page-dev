@@ -1,0 +1,7 @@
+{{- /* Cover image of a post or project, decorative. Giphy keeps a still of every GIF;
+       visitors who prefer less motion get that one.
+       Params: src, class, lazy (optional). */ -}}
+<picture class="{{ .class }}">
+  {{ if strings.HasSuffix .src "/giphy.gif" }}<source media="(prefers-reduced-motion: reduce)" srcset="{{ replace .src "/giphy.gif" "/giphy_s.gif" }}">{{ end }}
+  <img src="{{ .src }}" alt=""{{ if .lazy }} loading="lazy"{{ end }}>
+</picture>

@@ -1,52 +1,69 @@
 ---
+# Mock: the date, the links, "The challenge" and "How it works" are made up.
 title: CloudPulse Monitoring
 slug: cloudpulse-monitoring
 description: Real-time cloud infrastructure monitoring platform with intelligent alerting and multi-cloud support.
 media: https://media.giphy.com/media/l0HlHFRbmaZtBRhXG/giphy.gif
 keywords: [cloud, monitoring, devops, aws, kubernetes]
+date: 2026-09-10
+tags: [Cloud, Monitoring, DevOps, Kubernetes, Rust]
+projectLinks:
+  projectSectionSideMenuHeaderLinksTr:
+    projectSectionLinkMainPageLinkTr: https://example.com/cloudpulse
+    projectSectionLinkDemoPageLinkTr: https://example.com/cloudpulse/demo
 draft: true
 ---
 
 ## Overview
 
-CloudPulse is a comprehensive infrastructure monitoring solution that provides real-time visibility into cloud resources across AWS, Azure, and GCP. Designed for DevOps teams who need proactive monitoring and intelligent incident management.
+CloudPulse is an infrastructure monitoring platform that shows the state of cloud resources across AWS, Azure and GCP in real time. It is made for DevOps teams who want to find problems before their users do.
 
-## Key Features
+## The challenge
 
-### Real-time Metrics
-- 500+ pre-built metrics for EC2, RDS, Lambda, Kubernetes, and more
-- Custom metric collection with StatsD and Prometheus support
-- 1-second resolution for critical infrastructure metrics
-- Historical data retention up to 13 months
+Teams that run services on several clouds usually have one monitoring tool for each. When something breaks, they compare dashboards by hand to find out where it started.
 
-### Intelligent Alerting
-- ML-powered anomaly detection to reduce false positives
-- Dynamic thresholds that adapt to traffic patterns
-- PagerDuty, Slack, and OpsGenie integrations
-- Alert correlation to group related incidents
+Most alerts aren't useful either. Fixed limits go off at every traffic peak, so people learn to ignore them, and then miss the one that matters.
 
-### Infrastructure Mapping
-- Auto-discovered topology maps of your infrastructure
-- Dependency visualization between services
-- Real-time health indicators on all components
-- Drill-down from high-level view to individual hosts
+## Features
 
-### Kubernetes Native
-- Full visibility into clusters, pods, and containers
-- Resource utilization and right-sizing recommendations
-- Deployment tracking and rollback detection
-- Integration with Helm and ArgoCD
+### Real-time metrics {.bi-speedometer2}
 
-## Technical Stack
+More than 500 ready-made metrics for EC2, RDS, Lambda and Kubernetes, with one-second resolution and 13 months of history.
 
-- **Data Collection**: Custom agents written in Rust for minimal footprint
-- **Time-series DB**: InfluxDB cluster for metrics storage
-- **Backend**: Python FastAPI services with async processing
-- **Frontend**: Vue.js with real-time WebSocket updates
-- **Infrastructure**: Self-hosted on Kubernetes with Terraform IaC
+### Intelligent alerting {.bi-bell}
+
+Limits adapt to normal traffic, and related alerts become one incident. Works with PagerDuty, Slack and OpsGenie.
+
+### Infrastructure map {.bi-diagram-3}
+
+A map of all services and what they depend on, drawn automatically. Zoom from the whole system down to one host.
+
+### Made for Kubernetes {.bi-boxes}
+
+See clusters, pods and containers, follow deployments and rollbacks, and get advice on the right size.
+
+## How it works
+
+A small agent on every host collects metrics and sends them in batches. The alerting service compares each value with what is normal for that hour and weekday, instead of a fixed limit:
+
+```python
+def is_anomaly(metric: Metric, history: History) -> bool:
+    expected = history.expected(metric.name, metric.time)
+    return abs(metric.value - expected.mean) > 3 * expected.deviation
+```
+
+Alerts that start within the same minute, on services that depend on each other, are grouped into one incident. The map then points to the service where it began.
 
 ## Results
 
-- Reduced mean time to detection (MTTD) by 73%
-- Monitoring 50,000+ hosts across 200+ enterprise accounts
-- 40% reduction in infrastructure costs through optimization insights
+- **73%** less time to detect a problem
+- **50,000+** hosts monitored in over 200 company accounts
+- **40%** lower infrastructure costs
+
+## Technology
+
+- **Data collection:** Agents written in Rust, for a small footprint
+- **Storage:** InfluxDB cluster for the metrics
+- **Backend:** Python services with FastAPI
+- **Frontend:** Vue.js with live updates over WebSocket
+- **Infrastructure:** Kubernetes, managed with Terraform

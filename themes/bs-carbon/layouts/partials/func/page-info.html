@@ -1,9 +1,9 @@
 {{- /* Title, description and image of a page for browsers, search engines and link previews.
-       Blog posts have their own; every other page uses the site's. */ -}}
+       Blog posts and projects have their own; every other page uses the site's. */ -}}
 {{- $title := i18n .Site.Params.Title -}}
 {{- $description := i18n .Site.Params.Description -}}
 {{- $image := .Params.image -}}
-{{- if and .IsPage (eq .Section "blog") -}}
+{{- if and .IsPage (in (slice "blog" "portfolio") .Section) -}}
   {{- $title = printf "%s | %s %s" .Title .Site.Params.ownerFirstName .Site.Params.ownerLastName -}}
   {{- $description = .Description | default $description -}}
   {{- $image = $image | default .Params.media -}}
