@@ -159,6 +159,8 @@ resumeResumeCTATextTR:
   other: "descargar currículum"
 resumeResumeFileInfoTextTR:
   other: "PDF en inglés, 0,42 MB"
+resumePreviewLoadingTR:
+  other: "Cargando la vista previa del currículum…"
 resumeResumeRawDescriptionTextTR:
   other: "Software Developer con experiencia y especialización en <b>desarrollo web y móvil</b>, con dominio de <b>Angular y Java</b> para diseñar soluciones excepcionales. Gracias a mi capacidad para resolver problemas y a mi enfoque proactivo, integro componentes de frontend y backend para crear experiencias de usuario fluidas. A ello se suman mis habilidades de comunicación y colaboración, que me aportan versatilidad en entornos de trabajo en equipo."
 resumeResumeRawAtTextTR:
@@ -288,7 +290,7 @@ healthTrainingTR:
 healthStepsTR:
   other: "Pasos"
 healthLoadingTR:
-  other: "Cargando datos de {section}…"
+  other: "Cargando los datos de salud…"
 healthNotConfiguredTR:
   other: "La fuente de datos de salud no está configurada."
 healthUnavailableTR:

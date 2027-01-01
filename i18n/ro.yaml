@@ -159,6 +159,8 @@ resumeResumeCTATextTR:
   other: "descarcă CV-ul"
 resumeResumeFileInfoTextTR:
   other: "PDF în engleză, 0,42 MB"
+resumePreviewLoadingTR:
+  other: "Se încarcă previzualizarea CV-ului…"
 resumeResumeRawDescriptionTextTR:
   other: "Software Developer cu experiență și specializare în <b>dezvoltare web și mobilă</b>, folosind cu pricepere <b>Angular și Java</b> pentru a construi soluții excepționale. Prin capacitatea de a rezolva probleme și o abordare proactivă, integrez componente de frontend și backend pentru a crea experiențe fluide pentru utilizatori. Împreună cu abilitățile de comunicare și colaborare, acestea îmi oferă versatilitate în lucrul în echipă."
 resumeResumeRawAtTextTR:
@@ -288,7 +290,7 @@ healthTrainingTR:
 healthStepsTR:
   other: "Pași"
 healthLoadingTR:
-  other: "Se încarcă datele despre {section}…"
+  other: "Se încarcă datele de sănătate…"
 healthNotConfiguredTR:
   other: "Sursa datelor de sănătate nu este configurată."
 healthUnavailableTR:

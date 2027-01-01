@@ -99,3 +99,86 @@ html {
     padding-bottom: 0;
   }
 }
+
+/* Skeletons — carbondesignsystem.com/patterns/loading-pattern
+   Colours and animation are Carbon's $skeleton-background, $skeleton-element and skeleton mixin. */
+:root,
+[data-bs-theme="white"],
+[data-bs-theme="g10"] {
+  --cds-skeleton-background: #e8e8e8;
+  --cds-skeleton-element: #c6c6c6;
+}
+[data-bs-theme="g90"] {
+  --cds-skeleton-background: #333333;
+  --cds-skeleton-element: #525252;
+}
+[data-bs-theme="g100"] {
+  --cds-skeleton-background: #292929;
+  --cds-skeleton-element: #393939;
+}
+.cds-skeleton {
+  position: relative;
+  background: var(--cds-skeleton-background);
+  pointer-events: none;
+}
+.cds-skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cds-skeleton-element);
+  animation: cds-skeleton 3000ms ease-in-out infinite;
+}
+/* One line of text: a bar as high as the letters, in the space of a full line. */
+.cds-skeleton--text {
+  display: inline-block;
+  max-width: 100%;
+  height: 1em;
+  margin-block: calc((1lh - 1em) / 2);
+  vertical-align: top;
+}
+@keyframes cds-skeleton {
+  0% { opacity: 0.3; transform: scaleX(0); transform-origin: left; }
+  20% { opacity: 1; transform: scaleX(1); transform-origin: left; }
+  28% { transform: scaleX(1); transform-origin: right; }
+  51% { transform: scaleX(0); transform-origin: right; }
+  58% { transform: scaleX(0); transform-origin: right; }
+  82% { transform: scaleX(1); transform-origin: right; }
+  83% { transform: scaleX(1); transform-origin: left; }
+  96% { transform: scaleX(0); transform-origin: left; }
+  100% { opacity: 0.3; transform: scaleX(0); transform-origin: left; }
+}
+/* Reduced motion: a soft pulse instead of the sweep, so it still reads as loading. */
+@keyframes cds-skeleton-pulse {
+  50% { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cds-skeleton::before {
+    animation: cds-skeleton-pulse 2000ms ease-in-out infinite;
+  }
+}
+
+/* Skeleton of the resume: covers the iframe with an A4 sheet until it has loaded. */
+.cds-resume-skeleton {
+  position: absolute;
+  inset: 0;
+  padding: 32px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #c6c6c6;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cds-resume-skeleton__row {
+  display: flex;
+  gap: 24px;
+}
+.cds-resume-skeleton__row + .cds-resume-skeleton__row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #c6c6c6;
+}
+.cds-resume-skeleton__photo {
+  flex: none;
+  width: 104px;
+  height: 104px;
+}

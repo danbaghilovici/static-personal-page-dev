@@ -1,0 +1,35 @@
+{{- /* Loading state of the resume preview; resume.html removes it when the iframe has loaded.
+       Paper is white in every theme, so its skeletons use the light colours. */ -}}
+<div class="cds-resume-skeleton" data-bs-theme="white">
+  <p class="visually-hidden" role="status">{{ i18n "resumePreviewLoadingTR" }}</p>
+  <div class="cds-resume-skeleton__row">
+    <div style="width: 38%">{{ partial "inline/resume-lines.html" (dict "size" "28px" "widths" (slice "85%")) }}{{ partial "inline/resume-lines.html" (dict "widths" (slice "50%")) }}</div>
+    <div class="flex-grow-1">{{ partial "inline/resume-lines.html" (dict "widths" (slice "90%" "95%" "40%")) }}</div>
+  </div>
+  <div class="cds-resume-skeleton__row">
+    <div class="cds-skeleton cds-resume-skeleton__photo"></div>
+    <div class="flex-grow-1">{{ partial "inline/resume-lines.html" (dict "widths" (slice "100%" "97%" "99%" "90%" "94%" "20%")) }}</div>
+  </div>
+  <div class="cds-resume-skeleton__row">
+    <div style="width: 70%">
+      {{ partial "inline/resume-lines.html" (dict "size" "20px" "widths" (slice "30%")) }}
+      {{- range seq 2 }}
+      {{ partial "inline/resume-lines.html" (dict "size" "16px" "widths" (slice "60%")) }}
+      {{ partial "inline/resume-lines.html" (dict "widths" (slice "95%" "97%" "90%" "15%" "96%" "88%" "45%" "94%" "91%" "20%")) }}
+      {{- end }}
+    </div>
+    <div class="flex-grow-1">
+      {{- range seq 3 }}
+      {{ partial "inline/resume-lines.html" (dict "size" "20px" "widths" (slice "85%")) }}
+      {{ partial "inline/resume-lines.html" (dict "widths" (slice "40%" "65%" "50%" "80%" "35%")) }}
+      {{- end }}
+    </div>
+  </div>
+</div>
+
+{{- /* Lines of text. widths: one per line; size: font size, 14px when left out. */ -}}
+{{- define "partials/inline/resume-lines.html" -}}
+<div class="mb-2"{{ with .size }} style="font-size: {{ . }}"{{ end }}>
+  {{- range .widths }}<div><span class="cds-skeleton cds-skeleton--text" style="width: {{ . }}"></span></div>{{ end -}}
+</div>
+{{- end -}}

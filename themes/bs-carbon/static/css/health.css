@@ -206,14 +206,18 @@ rect.hx-s-sleep, rect.hx-s-steps, rect.hx-s-train, rect.hx-s-heart { stroke: non
 }
 
 /* ---------- states ---------- */
-.hx-skeleton {
-  height: 7rem;
-  background: var(--hx-empty);
-  opacity: .5;
-  animation: hx-pulse 1.4s var(--cds-ease, ease) infinite;
-}
-@keyframes hx-pulse { 50% { opacity: .2; } }
-@media (prefers-reduced-motion: reduce) { .hx-skeleton { animation: none; } }
+/* Chart placeholders, as tall as the charts health.js draws. */
+.hx-chart--xy { height: 180px; }
+.hx-chart--daily { height: 200px; }
+.hx-chart--stages { height: 112px; }
+.hx-chart--heat { height: 104px; }
+@media (min-width: 992px) { .hx-chart--heat { height: 142px; } }
+/* The legend of the sleep stages takes two lines on phones. */
+@media (max-width: 575.98px) { .hx-chart--stages + .hx-legend { min-height: 42px; align-content: flex-start; } }
+.hx-activity-icon.cds-skeleton { border: 0; }
+/* The skeleton while it fades out over the finished content, see reveal() in health.js. */
+.hx-section > [data-hx] { position: relative; display: flow-root; } /* flow-root: the same margins as .hx-leaving */
+.hx-leaving { position: absolute; inset: 0 0 auto; max-height: 100%; overflow: hidden; pointer-events: none; }
 
 /* ---------- tooltip ---------- */
 .hx-tip {

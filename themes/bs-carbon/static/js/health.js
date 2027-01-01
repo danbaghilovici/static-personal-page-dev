@@ -694,26 +694,58 @@
   }
 
   /* ---------------------------------------------------------- boot */
+  var SECTIONS = [["sleep", renderSleep], ["heart", renderHeart], ["training", renderTraining], ["steps", renderSteps]];
+  var TIMEOUT = 20000;
+
+  var FADE = { duration: 400, easing: "cubic-bezier(0.2, 0, 0.38, 0.9)" };
+
+  // Ends the loading state of one section. draw() fills in the content; the skeleton stays on top
+  // of it and fades out, so what is the same in both (cards, titles) doesn't flicker.
+  function reveal(name, draw) {
+    var el = $(name), meta = $(name + "-meta");
+    var skeleton = document.createElement("div");
+    skeleton.className = "hx-leaving";
+    skeleton.setAttribute("aria-hidden", "true");
+    while (el.firstChild) skeleton.appendChild(el.firstChild);
+    meta.textContent = "";
+    draw(el);
+    el.removeAttribute("aria-busy");
+    el.appendChild(skeleton);
+    skeleton.animate({ opacity: [1, 0] }, FADE).onfinish = function () { skeleton.remove(); };
+    fadeIn(meta);
+  }
+  function fadeIn(el) { el.animate({ opacity: [0, 1] }, FADE); }
   function fail(msg) {
-    ["sleep", "heart", "training", "steps"].forEach(function (k) { $(k).innerHTML = empty(msg); });
+    SECTIONS.forEach(function (s) { reveal(s[0], function (el) { el.innerHTML = empty(msg); }); });
+    $("sync").innerHTML = "&nbsp;";
+    $("status").textContent = msg;
   }
 
   if (!ENDPOINT) { fail(tr("notConfigured")); return; }
 
-  fetch(ENDPOINT, { headers: { Accept: "application/json" } })
+  $("status").textContent = tr("loading");
+  // Give up on a stalled connection instead of showing skeletons forever.
+  var abort = new AbortController();
+  setTimeout(function () { abort.abort(); }, TIMEOUT);
+
+  fetch(ENDPOINT, { headers: { Accept: "application/json" }, signal: abort.signal })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (data) {
       if (data.timezone) {
         try { new Intl.DateTimeFormat("en", { timeZone: data.timezone }); TZ = data.timezone; } catch (e) { /* keep UTC */ }
       }
       var today = todayKey();
-      if (data.updatedAt) $("sync").textContent = tr("lastSync", { date: fmtDateTime(data.updatedAt) });
+      $("sync").textContent = data.updatedAt ? tr("lastSync", { date: fmtDateTime(data.updatedAt) }) : "\u00a0";
+      fadeIn($("sync"));
       $("footnote").textContent = tr("timezoneNote", { zone: TZ.replace(/_/g, " "), offset: tzOffset() });
-      [["sleep", renderSleep], ["heart", renderHeart], ["training", renderTraining], ["steps", renderSteps]].forEach(function (s) {
-        try { s[1](data, today); } catch (e) {
-          console.error("health: failed to render " + s[0], e);
-          $(s[0]).innerHTML = empty(tr("renderError", { section: tr(s[0]).toLowerCase() }));
-        }
+      $("status").textContent = "";
+      SECTIONS.forEach(function (s) {
+        reveal(s[0], function (el) {
+          try { s[1](data, today); } catch (e) {
+            console.error("health: failed to render " + s[0], e);
+            el.innerHTML = empty(tr("renderError", { section: tr(s[0]).toLowerCase() }));
+          }
+        });
       });
     })
     .catch(function (e) {

@@ -222,6 +222,8 @@ aboutAboutSectionSummaryThreeTextTR:
 aboutAboutSectionSummaryFourTextTR:
   other: 'Let''s embark on this transformative journey together – whether you seek a <span class="text-body-emphasis fw-medium">reliable development partner</span>, <span class="text-body-emphasis fw-medium">need technical consultations</span>, or wish to explore groundbreaking ideas.'
 # RESUME
+resumePreviewLoadingTR:
+  other: "Loading the resume preview…"
 resumeResumeRawDescriptionTextTR:
   other: 'Experienced software developer with a specialized emphasis on <b>web and mobile development</b>, adeptly using <b>Angular and Java</b> technologies to architect exceptional solutions. With strong problem-solving skills and proactive approach I integrate frontend and backend components to create seamless user experiences. This combined with effective communication and collaboration abilities, positions me as a versatile developer who thrives in team-oriented environments.'
 resumeResumeRawAtTextTR:
@@ -373,7 +375,7 @@ healthTrainingTR:
 healthStepsTR:
   other: "Steps"
 healthLoadingTR:
-  other: "Loading {section} data…"
+  other: "Loading health data…"
 healthNotConfiguredTR:
   other: "Health data source is not configured."
 healthUnavailableTR:
